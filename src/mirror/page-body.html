@@ -13,6 +13,11 @@ html, body.body {
   background-color: var(--adimi-dark) !important;
   color: #fff;
   transition: background-color .45s ease, color .45s ease;
+  /* Cover largest viewport so Safari URL-bar hide doesn't flash a gap */
+  min-height: 100%;
+  min-height: 100dvh;
+  min-height: 100lvh;
+  overflow-x: clip;
 }
 /* Prevent anonymous text/BOM nodes from creating a top gap above the hero */
 .portfolio-host {
@@ -1557,7 +1562,7 @@ body::-webkit-scrollbar,
     gap: 8px !important;
   }
   .adimi-timeline__rail {
-    left: 0 !important; /* flush to journey left edge */
+    left: 16px !important; /* align with item gutter — never screen edge */
     top: 16px !important;
     bottom: 80px !important;
   }
@@ -1823,7 +1828,10 @@ body::-webkit-scrollbar,
     width: 100% !important;
   }
   #hero .hero-w {
+    /* svh/dvh track chrome; lvh floor stops URL-bar dismiss from revealing page bg */
     height: 100svh !important;
+    height: 100dvh !important;
+    min-height: 100lvh !important;
     width: 100% !important;
     position: sticky !important;
     top: 0 !important;
@@ -2383,6 +2391,20 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
     --ease-write: cubic-bezier(0.333, 0, 0.667, 1);
 
     --_100svh: 100vh;
+    --_100svh: 100dvh;
+  }
+
+  /* Desktop + mobile: sticky hero must cover largest viewport (iOS URL bar) */
+  #hero .hero-w {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100lvh;
+  }
+  #hero .hero-w_bg,
+  #hero .hero-w_bg_master,
+  #hero .hero-w_bg_master_img {
+    min-height: 100%;
+    min-height: 100lvh;
   }
 
   html {
@@ -2987,21 +3009,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
   .loc-w_clouds .marquee_list_item:nth-child(even) {
     transform: scaleY(-1);
   }
-</style></div></div><div class="landscape-cover"><div class="landscape-cover_img"><img loading="eager" src="/assets/images/6a068da7ad91b057365bf974_landscape.svg" alt="" class="img contain"/></div><div class="landscape-cover_bg"></div></div><div data-master-preloader="" class="master-preloader theme_on-dark"></div><div data-preloader="" class="preloader theme_on-dark"><div class="adimi-preloader-mark" aria-hidden="true"><div class="adimi-preloader-mark__logo"></div></div><div class="adimi-preloader-load" aria-hidden="true"><div class="adimi-preloader-load__track"><div class="adimi-preloader-load__bar"></div></div></div><div class="preloader_ctn" aria-hidden="true"></div><div class="preloader_bg_arch"><div class="preloader_bg_arch_is-1"></div><div class="preloader_bg_arch_is-2"></div></div><div class="preloader_bg"><div class="preloader_bg_decor"><div data-wf--decor--variant="large" class="decor"><div class="frame_l-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_t-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_r-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_b-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div></div></div></div></div><div class="frame_lb w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
-  width="100%"
-  height="100%"
-  xmlns="http://www.w3.org/2000/svg"
->
-  <line
-    x1="0%"
-    y1="0%"
-    x2="100%"
-    y2="100%"
-    stroke-width="1"
-    stroke="var(--adimi-pl-line, #fff)"
-    vector-effect="non-scaling-stroke"
-  />
-</svg></div></div></div></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+</style></div></div><div class="landscape-cover"><div class="landscape-cover_img"><img loading="eager" src="/assets/images/6a068da7ad91b057365bf974_landscape.svg" alt="" class="img contain"/></div><div class="landscape-cover_bg"></div></div><div data-master-preloader="" class="master-preloader theme_on-dark"></div><div data-preloader="" class="preloader theme_on-dark"><div class="adimi-preloader-mark" aria-hidden="true"><div class="adimi-preloader-mark__logo"></div></div><div class="adimi-preloader-load" aria-hidden="true"><div class="adimi-preloader-load__track"><div class="adimi-preloader-load__bar"></div></div></div><div class="preloader_ctn" aria-hidden="true"></div><div class="preloader_bg_arch"><div class="preloader_bg_arch_is-1"></div><div class="preloader_bg_arch_is-2"></div></div><div class="preloader_bg"><div class="preloader_bg_decor"><div data-wf--decor--variant="large" class="decor"><div class="frame_l-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_t-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_r-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_b-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <path id="adimi-logo-circle" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
   </defs>

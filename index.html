@@ -148,6 +148,12 @@ html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abb
   html[data-adimi-theme="light"] body {
     background-color: #e8f0f5 !important;
   }
+  /* Match largest viewport so iOS chrome collapse never shows a bg strip */
+  html, body {
+    min-height: 100%;
+    min-height: 100dvh;
+    min-height: 100lvh;
+  }
 </style>
   </head>
   <body class="body">
