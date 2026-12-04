@@ -424,7 +424,11 @@ html[data-adimi-reduce-motion="1"] .adimi-arch-bio__rule {
   fill: currentColor !important;
   opacity: 1 !important;
 }
-/* Arabic on WebKit: hide broken textPath; show HTML crown title instead */
+/*
+ * Arabic on WebKit: textPath shaping is broken.
+ * Preferred: [data-adimi-ar-arc] words on the circle (regular <text>).
+ * Fallback: flat .adimi-arch-circle-html if path layout fails.
+ */
 .adimi-arch-circle-html {
   display: none;
   position: absolute;
@@ -446,15 +450,24 @@ html[data-adimi-reduce-motion="1"] .adimi-arch-bio__rule {
   z-index: 3;
   pointer-events: none;
 }
+html[data-adimi-arch-circle="arc"] .section.arch [data-circle-text],
 html[data-adimi-arch-circle="html"] .section.arch [data-circle-text] {
   visibility: hidden !important;
 }
 html[data-adimi-arch-circle="html"] .adimi-arch-circle-html {
   display: block;
 }
+html[data-adimi-arch-circle="arc"] .adimi-arch-circle-html {
+  display: none !important;
+}
+.section.arch [data-adimi-ar-arc] text {
+  fill: currentColor !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+  paint-order: normal;
+}
 html[data-adimi-lang="ar"] .section.arch [data-circle-text],
 html[data-adimi-lang="ar"] .section.arch [data-circle-text] textPath {
-  /* Spacing scrub / word-spacing splits Arabic joining even when path works */
   letter-spacing: 0 !important;
   word-spacing: 0 !important;
 }
@@ -506,10 +519,6 @@ html[data-adimi-lang="ar"] .section.arch [data-circle-text] textPath {
     letter-spacing: 0 !important;
     word-spacing: 0.1em !important;
   }
-  /*
-   * iOS Safari / WebKit: SVG textPath cannot shape Arabic (isolated glyphs).
-   * HTML crown title is shown instead via [data-adimi-arch-circle="html"].
-   */
   .adimi-arch-circle-html {
     top: 5.5%;
     width: min(82vw, 340px);

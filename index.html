@@ -16,7 +16,7 @@ try {
   if (l !== 'en' && l !== 'fr' && l !== 'ar') l = 'en';
   document.documentElement.setAttribute('lang', l);
   document.documentElement.setAttribute('data-adimi-lang', l);
-  /* WebKit SVG textPath cannot shape Arabic — switch to HTML crown early. */
+  /* WebKit SVG textPath cannot shape Arabic — hide path text until JS arcs words. */
   if (l === 'ar') {
     var ua = navigator.userAgent || '';
     var webkitBroken =
@@ -24,7 +24,7 @@ try {
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
       (/Safari/i.test(ua) && !/Chrome|Chromium|Edg|Android|CriOS|FxiOS/i.test(ua));
     if (webkitBroken) {
-      document.documentElement.setAttribute('data-adimi-arch-circle', 'html');
+      document.documentElement.setAttribute('data-adimi-arch-circle', 'arc');
     }
   }
 } catch (e) {

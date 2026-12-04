@@ -345,14 +345,15 @@ function initScrollBarMobile() {
   }, 250);
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+
 /**
- * WebKit SVG textPath does not apply Arabic joining — glyphs render isolated
- * and often reversed (iPhone Safari). Use an HTML crown title instead.
+ * WebKit (all iOS browsers + desktop Safari) cannot shape Arabic on SVG
+ * textPath — glyphs render isolated/reversed. Regular <text> is fine.
  */
 function webkitBreaksArabicTextPath() {
   const ua = navigator.userAgent || "";
   if (/iP(hone|ad|od)/i.test(ua)) return true;
-  // iPadOS 13+ reports as MacIntel with touch
   if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) {
     return true;
   }
@@ -361,14 +362,147 @@ function webkitBreaksArabicTextPath() {
   return isSafari;
 }
 
-function syncArchCirclePresentation(lang: AdimiLang) {
-  const useHtml = lang === "ar" && webkitBreaksArabicTextPath();
-  document.documentElement.dataset.adimiArchCircle = useHtml ? "html" : "svg";
-  const htmlTitle = document.querySelector<HTMLElement>(".adimi-arch-circle-html");
-  if (htmlTitle) {
-    htmlTitle.setAttribute("aria-hidden", useHtml ? "false" : "true");
+function clearArabicArchWords() {
+  document.querySelectorAll("[data-adimi-ar-arc]").forEach((el) => el.remove());
+}
+
+function measureArchWordWidth(
+  svg: SVGSVGElement,
+  word: string,
+  fontSize: string,
+  fontWeight: string,
+  fontFamily: string,
+) {
+  const probe = document.createElementNS(SVG_NS, "text");
+  probe.textContent = word;
+  probe.setAttribute("font-size", fontSize);
+  probe.setAttribute("font-weight", fontWeight);
+  probe.style.fontFamily = fontFamily;
+  probe.setAttribute("visibility", "hidden");
+  probe.setAttribute("direction", "rtl");
+  svg.appendChild(probe);
+  const width = probe.getBBox().width;
+  probe.remove();
+  return width;
+}
+
+/**
+ * Lay whole Arabic words (joined) along the circle as regular SVG <text>
+ * nodes — same arch as textPath, without WebKit's textPath shaping bug.
+ */
+function layoutArabicArchCircle(text: string) {
+  clearArabicArchWords();
+  const mobile = window.matchMedia("(max-width: 991px)").matches;
+  const targets: Array<{ svgSel: string; pathSel: string }> = mobile
+    ? [{ svgSel: ".benefits-intro-s_title_svg.b-mob svg", pathSel: "#circle-mob" }]
+    : [
+        {
+          svgSel: ".benefits-intro-s_title_svg.b-desk svg",
+          pathSel: "#circle-desk",
+        },
+      ];
+
+  let laid = false;
+  for (const { svgSel, pathSel } of targets) {
+    const svg = document.querySelector<SVGSVGElement>(svgSel);
+    const path = svg?.querySelector<SVGPathElement>(pathSel);
+    if (!svg || !path) continue;
+
+    const sample = svg.querySelector<SVGTextElement>("[data-circle-text]");
+    const cs = sample ? getComputedStyle(sample) : null;
+    const fontSize = cs?.fontSize || (mobile ? "20px" : "72px");
+    const fontWeight = cs?.fontWeight || "700";
+    const fontFamily = cs?.fontFamily || "inherit";
+
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) continue;
+
+    const gap = mobile ? 8 : 24;
+    const widths = words.map((w) =>
+      measureArchWordWidth(svg, w, fontSize, fontWeight, fontFamily),
+    );
+    const totalW =
+      widths.reduce((sum, w) => sum + w, 0) + gap * Math.max(0, words.length - 1);
+
+    const pathLen = path.getTotalLength();
+    // Match English textPath startOffset="25%" (top of circle, middle anchor).
+    const center = pathLen * 0.25;
+    // Path runs LTR across the crown; place words right→left for RTL reading.
+    const visualWords = [...words].reverse();
+    const visualWidths = [...widths].reverse();
+
+    let cursor = center - totalW / 2;
+    const g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("data-adimi-ar-arc", "");
+    g.setAttribute("fill", "currentColor");
+    g.setAttribute("aria-label", text);
+    g.setAttribute("role", "img");
+    g.style.fontFamily = fontFamily;
+
+    visualWords.forEach((word, i) => {
+      const w = visualWidths[i] ?? 0;
+      const mid = cursor + w / 2;
+      const clamped = Math.max(0, Math.min(pathLen, mid));
+      const p0 = path.getPointAtLength(clamped);
+      const p1 = path.getPointAtLength(Math.min(pathLen, clamped + 1));
+      const angle = (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI;
+
+      const el = document.createElementNS(SVG_NS, "text");
+      el.setAttribute(
+        "transform",
+        `translate(${p0.x},${p0.y}) rotate(${angle})`,
+      );
+      el.setAttribute("text-anchor", "middle");
+      el.setAttribute("dominant-baseline", "central");
+      el.setAttribute("direction", "rtl");
+      el.setAttribute("unicode-bidi", "isolate");
+      el.setAttribute("font-size", fontSize);
+      el.setAttribute("font-weight", fontWeight);
+      el.textContent = word;
+      g.appendChild(el);
+      cursor += w + gap;
+    });
+
+    svg.appendChild(g);
+    laid = true;
   }
-  // Letter/word-spacing scrub splits Arabic joining — freeze metrics on AR.
+  return laid;
+}
+
+let archArcResizeBound = false;
+
+function applyArabicArchCircleLayout() {
+  const htmlTitle = document.querySelector<HTMLElement>(".adimi-arch-circle-html");
+  const copy = messages.ar["arch.circle"] || "";
+  const ok = layoutArabicArchCircle(copy);
+  document.documentElement.dataset.adimiArchCircle = ok ? "arc" : "html";
+  if (htmlTitle) {
+    htmlTitle.setAttribute("aria-hidden", ok ? "true" : "false");
+    if (!ok) htmlTitle.textContent = copy;
+  }
+}
+
+function syncArchCirclePresentation(lang: AdimiLang) {
+  const needsArc = lang === "ar" && webkitBreaksArabicTextPath();
+  const htmlTitle = document.querySelector<HTMLElement>(".adimi-arch-circle-html");
+
+  if (needsArc) {
+    applyArabicArchCircleLayout();
+    // Re-measure after webfonts settle so arc spacing matches the crown.
+    const fonts = document.fonts;
+    if (fonts?.ready) {
+      fonts.ready.then(() => {
+        if (document.documentElement.dataset.adimiLang === "ar") {
+          applyArabicArchCircleLayout();
+        }
+      }).catch(() => undefined);
+    }
+  } else {
+    clearArabicArchWords();
+    document.documentElement.dataset.adimiArchCircle = "svg";
+    if (htmlTitle) htmlTitle.setAttribute("aria-hidden", "true");
+  }
+
   if (lang === "ar") {
     const gsap = window.gsap;
     const texts = document.querySelectorAll("[data-circle-text]");
@@ -376,6 +510,16 @@ function syncArchCirclePresentation(lang: AdimiLang) {
       gsap.killTweensOf(Array.from(texts));
       gsap.set(Array.from(texts), { wordSpacing: "0px", letterSpacing: "0px" });
     }
+  }
+
+  if (!archArcResizeBound) {
+    archArcResizeBound = true;
+    let raf = 0;
+    window.addEventListener("resize", () => {
+      if (document.documentElement.dataset.adimiArchCircle !== "arc") return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => applyArabicArchCircleLayout());
+    });
   }
 }
 
