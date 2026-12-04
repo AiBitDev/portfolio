@@ -1,0 +1,1549 @@
+import { messages, type AdimiLang } from "../i18n/messages";
+
+const SCRIPT_SRCS = [
+  "/assets/vendor/jquery/jquery-3.5.1.min.js",
+  "/assets/vendor/webflow/webflow.js",
+  "/assets/vendor/barba/barba-core.js",
+  "/assets/vendor/gsap/gsap.min.js",
+  "/assets/vendor/gsap/ScrollTrigger.min.js",
+  "/assets/vendor/gsap/SplitText.min.js",
+  "/assets/vendor/gsap/CustomEase.min.js",
+  "/assets/vendor/lenis/lenis.min.js",
+  // Lottie only powered ERA .credits hover — omitted to cut ~300KB; Slater no-ops without .credits
+] as const;
+
+const LENIS_CSS = "/assets/vendor/lenis/lenis.css";
+const SLATER_MODULE = "/assets/vendor/slater/20164.f515250f.js";
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function loadStylesheet(href: string) {
+  if (document.querySelector(`link[href="${href}"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  document.head.appendChild(link);
+}
+
+function loadScript(src: string) {
+  return new Promise<void>((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) {
+      resolve();
+      return;
+    }
+    const el = document.createElement("script");
+    el.src = src;
+    el.async = false;
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.body.appendChild(el);
+  });
+}
+
+function loadSlaterModule() {
+  return new Promise<void>((resolve, reject) => {
+    if (document.querySelector(`script[src="${SLATER_MODULE}"]`)) {
+      resolve();
+      return;
+    }
+    const el = document.createElement("script");
+    el.type = "module";
+    el.src = SLATER_MODULE;
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error(`Failed to load ${SLATER_MODULE}`));
+    document.body.appendChild(el);
+  });
+}
+
+/** Preloader finished: master gone and [data-preloader] hidden or absent. */
+function waitForMirrorReady(timeoutMs = 15000) {
+  return new Promise<void>((resolve) => {
+    const ready = () => {
+      if (document.querySelector("[data-master-preloader]")) return false;
+      const pre = document.querySelector<HTMLElement>("[data-preloader]");
+      if (!pre) return Boolean(window.gsap);
+      return getComputedStyle(pre).display === "none" && Boolean(window.gsap);
+    };
+    if (ready()) {
+      resolve();
+      return;
+    }
+    const id = window.setInterval(() => {
+      if (ready()) {
+        window.clearInterval(id);
+        resolve();
+      }
+    }, 100);
+    window.setTimeout(() => {
+      window.clearInterval(id);
+      resolve();
+    }, timeoutMs);
+  });
+}
+
+let started = false;
+
+type GsapTimelineLike = {
+  set: (
+    target: Element | NodeListOf<Element> | Element[] | null | undefined,
+    vars: Record<string, unknown>,
+  ) => GsapTimelineLike;
+  fromTo: (
+    target: Element | NodeListOf<Element> | Element[],
+    fromVars: Record<string, unknown>,
+    toVars: Record<string, unknown>,
+    position?: string | number,
+  ) => GsapTimelineLike;
+  to: (
+    target: Element | NodeListOf<Element> | Element[],
+    vars: Record<string, unknown>,
+    position?: string | number,
+  ) => GsapTimelineLike;
+};
+
+declare global {
+  interface Window {
+    gsap?: {
+      registerPlugin: (...args: unknown[]) => void;
+      utils: { toArray: (selector: string) => Element[] };
+      from: (
+        target: Element | NodeListOf<Element> | Element[],
+        vars: Record<string, unknown>,
+      ) => void;
+      fromTo: (
+        target: Element | NodeListOf<Element> | Element[],
+        fromVars: Record<string, unknown>,
+        toVars: Record<string, unknown>,
+      ) => void;
+      timeline: (vars?: Record<string, unknown>) => GsapTimelineLike;
+      killTweensOf: (target: Element | NodeListOf<Element> | Element[]) => void;
+      set: (
+        target: Element | NodeListOf<Element> | Element[],
+        vars: Record<string, unknown>,
+      ) => void;
+      to: (
+        target: Element | NodeListOf<Element> | Element[],
+        vars: Record<string, unknown>,
+      ) => unknown;
+      ticker: {
+        add: (fn: (time: number, deltaTime: number) => void) => void;
+      };
+    };
+    ScrollTrigger?: {
+      create: (vars: Record<string, unknown>) => { kill: () => void };
+      refresh: () => void;
+      getAll: () => Array<{
+        trigger: Element | null;
+        animation?: { getChildren?: (...args: unknown[]) => unknown[]; kill?: () => void };
+        vars?: Record<string, unknown>;
+        kill: () => void;
+      }>;
+    };
+    __adimiLogoSpin?: boolean;
+    __adimiScrollBar?: boolean;
+    __adimiThemeReady?: boolean;
+    lottie?: {
+      loadAnimation: (opts?: unknown) => { goToAndStop: (...args: unknown[]) => void };
+    };
+  }
+}
+
+/**
+ * Mobile: fade the corner logo out while the hero zooms and the arch rises.
+ * Fully gone by the time the arch crown reaches the logo band; burger stays.
+ */
+function initMobileHeaderLogoExit() {
+  if (prefersReducedMotion()) return;
+
+  const tryInit = () => {
+    if (!window.matchMedia("(max-width: 991px)").matches) return true;
+
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    const logo = document.querySelector<HTMLElement>(".header-logo");
+    const arch = document.querySelector<HTMLElement>(".section.arch");
+    if (!gsap || !ScrollTrigger || !logo || !arch) return false;
+    if (logo.dataset.adimiFadeReady === "1") return true;
+    logo.dataset.adimiFadeReady = "1";
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.set(logo, {
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      transformOrigin: "center center",
+    });
+
+    gsap.fromTo(
+      logo,
+      { opacity: 1, scale: 1, filter: "blur(0px)", y: 0 },
+      {
+        opacity: 0,
+        scale: 0.78,
+        filter: "blur(8px)",
+        y: -10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: arch,
+          // Arch enters while hero is still zooming
+          start: "top 92%",
+          // Arch crown reaches the fixed logo band → logo fully gone
+          end: "top 10%",
+          scrub: 0.55,
+          onUpdate: (self: { progress: number }) => {
+            const gone = self.progress >= 0.92;
+            logo.classList.toggle("is-arch-hidden", gone);
+            logo.setAttribute("aria-hidden", gone ? "true" : "false");
+            logo.tabIndex = gone ? -1 : 0;
+          },
+        },
+      },
+    );
+
+    return true;
+  };
+
+  if (tryInit()) return;
+  let attempts = 0;
+  const id = window.setInterval(() => {
+    if (tryInit() || ++attempts > 48) window.clearInterval(id);
+  }, 250);
+}
+
+/**
+ * Same spin logic as Slater desktop: GSAP ticker rotation on the visible
+ * .header-logo_bg (b-desk on desktop, b-mob on mobile). No-op if already spinning.
+ */
+function initHeaderLogoSpinGuard() {
+  if (prefersReducedMotion()) return;
+
+  const attachSpin = (
+    visibleBg: HTMLElement,
+    gsap: NonNullable<Window["gsap"]>,
+  ) => {
+    if (window.__adimiLogoSpin || visibleBg.dataset.adimiSpin === "1") return;
+    window.__adimiLogoSpin = true;
+    visibleBg.dataset.adimiSpin = "1";
+    const speed = 30;
+    let angle = 0;
+    gsap.ticker.add((_t, delta) => {
+      const dt = Math.min(delta, 100);
+      angle += speed * (dt / 1000);
+      gsap.set(visibleBg, { rotation: angle, transformOrigin: "center center" });
+    });
+  };
+
+  const probe = () => {
+    const gsap = window.gsap;
+    const root = document.querySelector(".header-logo");
+    if (!gsap || !root) return false;
+
+    const visibleBg = [...root.querySelectorAll(".header-logo_bg")].find(
+      (el) => getComputedStyle(el).display !== "none",
+    ) as HTMLElement | undefined;
+    if (!visibleBg) return false;
+    if (window.__adimiLogoSpin || visibleBg.dataset.adimiSpin === "1") return true;
+
+    const before = getComputedStyle(visibleBg).transform;
+    window.setTimeout(() => {
+      if (window.__adimiLogoSpin || visibleBg.dataset.adimiSpin === "1") return;
+      const after = getComputedStyle(visibleBg).transform;
+      if (before !== after && after !== "none") {
+        window.__adimiLogoSpin = true;
+        visibleBg.dataset.adimiSpin = "1";
+        return;
+      }
+      attachSpin(visibleBg, gsap);
+    }, 500);
+    return true;
+  };
+
+  let attempts = 0;
+  const id = window.setInterval(() => {
+    if (probe() || ++attempts > 48) window.clearInterval(id);
+  }, 250);
+}
+
+/**
+ * Slater only wires [data-s-bar] inside min-width 992 matchMedia — mobile never updates.
+ */
+function initScrollBarMobile() {
+  const tryInit = () => {
+    if (!window.matchMedia("(max-width: 991px)").matches) return true;
+    if (window.__adimiScrollBar) return true;
+
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    const bar = document.querySelector<HTMLElement>("[data-s-bar]");
+    if (!gsap || !ScrollTrigger || !bar) return false;
+
+    gsap.registerPlugin(ScrollTrigger);
+    window.__adimiScrollBar = true;
+    const label = bar.querySelector("[data-s-bar-label]");
+
+    ScrollTrigger.create({
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self: { progress: number }) => {
+        const p = self.progress;
+        bar.style.setProperty("--progress", `${p * 100}%`);
+        if (label) {
+          label.textContent = String(Math.round(p * 100)).padStart(2, "0");
+        }
+      },
+    });
+    return true;
+  };
+
+  if (tryInit()) return;
+  let attempts = 0;
+  const id = window.setInterval(() => {
+    if (tryInit() || ++attempts > 48) window.clearInterval(id);
+  }, 250);
+}
+
+/**
+ * Replace Slater's arch scrub (0→10rem wordSpacing — huge unreadable gaps)
+ * with a subtle px scrub on all breakpoints.
+ */
+function initArchCircleTextMobileScrub() {
+  if (prefersReducedMotion()) return;
+
+  const tryInit = () => {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    const biw = document.querySelector(".benefits-intro-w");
+    if (!gsap || !ScrollTrigger || !biw) return false;
+
+    const texts = biw.querySelectorAll("[data-circle-text]");
+    if (!texts.length) return false;
+
+    const slaterSts = ScrollTrigger.getAll().filter(
+      (st) =>
+        st.trigger === biw &&
+        st.vars?.scrub === true &&
+        st.vars?.start === "top bottom",
+    );
+    if (!slaterSts.length) return false;
+
+    slaterSts.forEach((st) => st.kill());
+    gsap.killTweensOf(Array.from(texts));
+
+    const mobile = window.matchMedia("(max-width: 991px)").matches;
+    const endPx = mobile
+      ? `${Math.round(Math.min(18, Math.max(6, window.innerWidth * 0.028)))}px`
+      : `${Math.round(Math.min(24, Math.max(8, window.innerWidth * 0.012)))}px`;
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: biw,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      })
+      .fromTo(
+        Array.from(texts),
+        { wordSpacing: "0px", letterSpacing: "0px" },
+        {
+          wordSpacing: endPx,
+          letterSpacing: mobile ? "0px" : "-0.01em",
+          ease: "none",
+        },
+      );
+
+    return true;
+  };
+
+  if (tryInit()) return;
+  let attempts = 0;
+  const id = window.setInterval(() => {
+    if (tryInit() || ++attempts > 48) window.clearInterval(id);
+  }, 250);
+}
+
+function initArchBioReveal() {
+  if (prefersReducedMotion()) return;
+
+  const tryInit = () => {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    const root = document.querySelector<HTMLElement>("[data-adimi-arch-bio]");
+    if (!gsap || !ScrollTrigger || !root) return false;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const rule = root.querySelector(".adimi-arch-bio__rule");
+    const bits = root.querySelectorAll(
+      ".adimi-arch-bio__eyebrow, .adimi-arch-bio__lead, .adimi-arch-bio__body p, .adimi-arch-bio__social",
+    );
+
+    const bitEls = Array.from(bits);
+    gsap.set(bitEls, { opacity: 0, y: 28 });
+    if (rule) gsap.set(rule, { scaleX: 0, opacity: 0.85 });
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: root,
+        start: "top 78%",
+        once: true,
+      },
+    });
+
+    tl.to(bitEls, {
+      opacity: 1,
+      y: 0,
+      duration: 0.75,
+      stagger: 0.08,
+      ease: "power3.out",
+    });
+    if (rule) {
+      tl.to(rule, { scaleX: 1, duration: 0.55, ease: "power2.out" }, "-=0.55");
+    }
+
+    return true;
+  };
+
+  if (tryInit()) return;
+  let attempts = 0;
+  const id = window.setInterval(() => {
+    if (tryInit() || ++attempts > 48) window.clearInterval(id);
+  }, 250);
+}
+
+/**
+ * Cinematic journey timeline — rail beacon + per-chapter film reveals.
+ * Matches the preloader's staged, ease-driven energy (not a generic fade-up).
+ */
+function initAdimiTimeline() {
+  if (prefersReducedMotion()) return;
+
+  const tryInit = () => {
+    const { gsap, ScrollTrigger } = window;
+    const root = document.querySelector<HTMLElement>("[data-adimi-timeline]");
+    if (!gsap || !ScrollTrigger || !root) return false;
+    if (root.dataset.adimiTimelineReady === "1") return true;
+
+    gsap.registerPlugin(ScrollTrigger);
+    root.dataset.adimiTimelineReady = "1";
+    root.classList.add("adimi-timeline--cinematic");
+
+    const rail = root.querySelector<HTMLElement>(".adimi-timeline__rail");
+    const progress = root.querySelector<HTMLElement>("[data-timeline-progress]");
+    let head = root.querySelector<HTMLElement>("[data-timeline-head]");
+    if (rail && !head) {
+      head = document.createElement("div");
+      head.className = "adimi-timeline__rail-head";
+      head.setAttribute("data-timeline-head", "");
+      head.setAttribute("aria-hidden", "true");
+      rail.appendChild(head);
+    }
+
+    if (progress) {
+      gsap.fromTo(
+        progress,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 55%",
+            end: "bottom 45%",
+            scrub: 0.55,
+          },
+        },
+      );
+    }
+
+    if (head && progress) {
+      gsap.set(head, { top: "0%", opacity: 0, scale: 0.4 });
+      ScrollTrigger.create({
+        trigger: root,
+        start: "top 55%",
+        end: "bottom 45%",
+        scrub: 0.55,
+        onUpdate: (self: { progress: number }) => {
+          const p = self.progress;
+          gsap.set(head, {
+            top: `${p * 100}%`,
+            opacity: p > 0.01 && p < 0.995 ? 1 : 0,
+            scale: 0.75 + p * 0.35,
+          });
+        },
+      });
+    }
+
+    const items = gsap.utils.toArray(
+      "[data-timeline-item]",
+    ) as HTMLElement[];
+
+    items.forEach((item, index) => {
+      const meta = item.querySelectorAll(".adimi-timeline__meta .l1");
+      const kicker = item.querySelector(".adimi-timeline__kicker");
+      const title = item.querySelector(".adimi-timeline__card .h2");
+      const body = item.querySelector(".adimi-timeline__card .p1");
+      const mediaWraps = item.querySelectorAll<HTMLElement>(
+        ".adimi-timeline__media, .adimi-timeline__gallery .adimi-timeline__shot",
+      );
+      const mediaImgs = item.querySelectorAll<HTMLElement>(
+        ".adimi-timeline__media .img, .adimi-timeline__gallery .img",
+      );
+      const card = item.querySelector(".adimi-timeline__card");
+      const odd = index % 2 === 1;
+
+      const mobile = window.matchMedia("(max-width: 991px)").matches;
+
+      gsap.set(item, { opacity: 1 });
+      if (meta.length) {
+        gsap.set(meta, {
+          opacity: 0,
+          y: 28,
+          filter: mobile ? "none" : "blur(8px)",
+        });
+      }
+      if (kicker)
+        gsap.set(kicker, {
+          opacity: 0,
+          y: 16,
+          clipPath: "inset(0 100% 0 0)",
+        });
+      if (title) {
+        gsap.set(title, {
+          opacity: 0,
+          y: 40,
+          rotateX: mobile ? 0 : 12,
+        });
+      }
+      if (body) gsap.set(body, { opacity: 0, y: 24 });
+      if (card && item.classList.contains("is-flagship")) {
+        gsap.set(card, { "--tl-glow": 0 } as Record<string, unknown>);
+      }
+      // Mobile: avoid blur/filter (often stuck invisible) + simpler clip
+      mediaWraps.forEach((wrap) => {
+        gsap.set(wrap, {
+          clipPath: mobile
+            ? "inset(14% 8% 14% 8%)"
+            : "inset(18% 12% 18% 12% round 1rem)",
+        });
+      });
+      mediaImgs.forEach((img) => {
+        // Rest at 1.2 so ±yPercent parallax never shows the frame edge
+        gsap.set(img, { scale: 1.32 });
+      });
+
+      /*
+       * Scrubbed per-chapter reveal — progress is locked to THIS item's
+       * scroll window, so the next chapter can't finish while you're
+       * still reading the previous one.
+       */
+      const enter = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: item,
+          start: mobile ? "top 78%" : "top 70%",
+          end: mobile ? "top 42%" : "top 32%",
+          scrub: mobile ? 0.55 : 0.75,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      enter.to(
+        item,
+        { "--tl-dot": 1, duration: 0.35 } as Record<string, unknown>,
+        0,
+      );
+
+      if (meta.length) {
+        enter.fromTo(
+          Array.from(meta),
+          {
+            opacity: 0,
+            y: 28,
+            filter: mobile ? "none" : "blur(8px)",
+          },
+          {
+            opacity: 1,
+            y: 0,
+            filter: "none",
+            duration: 0.45,
+            stagger: 0.06,
+          },
+          0,
+        );
+      }
+
+      if (kicker) {
+        enter.fromTo(
+          kicker,
+          { opacity: 0, y: 16, clipPath: "inset(0 100% 0 0)" },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(0 0% 0 0)",
+            duration: 0.5,
+          },
+          0.08,
+        );
+      }
+      if (title) {
+        enter.fromTo(
+          title,
+          {
+            opacity: 0,
+            y: 40,
+            rotateX: mobile ? 0 : 12,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            duration: 0.55,
+          },
+          0.12,
+        );
+      }
+
+      // Image is the hero beat — after title, before description
+      if (mediaWraps.length) {
+        enter.fromTo(
+          Array.from(mediaWraps),
+          {
+            clipPath: mobile
+              ? "inset(14% 8% 14% 8%)"
+              : "inset(18% 12% 18% 12% round 1rem)",
+          },
+          {
+            clipPath: mobile
+              ? "inset(0% 0% 0% 0%)"
+              : "inset(0% 0% 0% 0% round 1rem)",
+            duration: 0.7,
+            stagger: 0.08,
+          },
+          0.28,
+        );
+      }
+      if (mediaImgs.length) {
+        enter.fromTo(
+          Array.from(mediaImgs),
+          { scale: 1.32 },
+          { scale: 1.2, duration: 0.75, stagger: 0.08 },
+          0.28,
+        );
+
+        gsap.fromTo(
+          Array.from(mediaImgs),
+          { yPercent: odd ? 5 : -4 },
+          {
+            yPercent: odd ? -5 : 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: item,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+      }
+
+      if (body) {
+        enter.fromTo(
+          body,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.45 },
+          0.55,
+        );
+      }
+
+      ScrollTrigger.create({
+        trigger: item,
+        start: mobile ? "top 55%" : "top 48%",
+        end: "bottom 40%",
+        onEnter: () => item.classList.add("is-active"),
+        onEnterBack: () => item.classList.add("is-active"),
+        onLeave: () => item.classList.remove("is-active"),
+        onLeaveBack: () => item.classList.remove("is-active"),
+      });
+    });
+
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return true;
+  };
+
+  if (tryInit()) return;
+  let attempts = 0;
+  const id = window.setInterval(() => {
+    if (tryInit() || ++attempts > 80) window.clearInterval(id);
+  }, 250);
+}
+
+type AdimiTheme = "dark" | "light";
+
+/** Site theme + hero day/night background (dark→night, light→day). */
+function initAdimiThemeToggle() {
+  let syncing = false;
+
+  /** Direct day/night swap — does not depend on Slater click wiring. */
+  const applyHeroTab = (wanted: "day" | "night") => {
+    const root = document.querySelector("[data-tabs-hero]");
+    if (!root) return;
+
+    const triggers = [
+      ...root.querySelectorAll<HTMLElement>("[data-tab-trigger]"),
+    ];
+    const contents = [
+      ...root.querySelectorAll<HTMLElement>("[data-tab-content]"),
+    ];
+    if (!contents.length) return;
+
+    const activeContent = contents.find((el) =>
+      el.classList.contains("is-active"),
+    );
+    const nextContent = contents.find(
+      (el) => el.getAttribute("data-tab-content") === wanted,
+    );
+    if (!nextContent) return;
+    if (activeContent === nextContent) {
+      triggers.forEach((t) =>
+        t.classList.toggle(
+          "is-active",
+          t.getAttribute("data-tab-trigger") === wanted,
+        ),
+      );
+      return;
+    }
+
+    const gsap = window.gsap;
+    const nextImg = nextContent.querySelector<HTMLElement>('[data-tab="img"]');
+
+    triggers.forEach((t) =>
+      t.classList.toggle(
+        "is-active",
+        t.getAttribute("data-tab-trigger") === wanted,
+      ),
+    );
+
+    const prev = activeContent ?? contents.find((el) => el !== nextContent);
+
+    if (gsap && nextImg) {
+      const killTargets = prev ? [...contents, nextImg, prev] : [...contents, nextImg];
+      gsap.killTweensOf(killTargets);
+      const tl = gsap.timeline();
+      tl.set(nextContent, { display: "block", position: "relative", zIndex: 1 });
+      if (prev) {
+        tl.set(prev, {
+          display: "block",
+          position: "absolute",
+          zIndex: 0,
+        });
+      }
+      tl.fromTo(
+        nextImg,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.45, ease: "power2.inOut", overwrite: true },
+      );
+      if (prev) tl.set(prev, { display: "none" });
+    } else {
+      contents.forEach((el) => {
+        const on = el.getAttribute("data-tab-content") === wanted;
+        el.style.display = on ? "block" : "none";
+      });
+    }
+
+    contents.forEach((el) => {
+      el.classList.toggle(
+        "is-active",
+        el.getAttribute("data-tab-content") === wanted,
+      );
+    });
+
+    const divider = root.querySelector(".hero-s_tabs_divider");
+    if (divider) {
+      divider.className = divider.className.replace(/\bis-\S+/g, "").trim();
+      divider.classList.add(`is-${wanted}`);
+    }
+  };
+
+  const syncHeroBackground = (theme: AdimiTheme) => {
+    const wanted = theme === "light" ? "day" : "night";
+    syncing = true;
+    applyHeroTab(wanted);
+    window.setTimeout(() => {
+      syncing = false;
+    }, 120);
+  };
+
+  const apply = (theme: AdimiTheme, opts?: { syncHero?: boolean }) => {
+    document.documentElement.dataset.adimiTheme = theme;
+    try {
+      localStorage.setItem("adimi-theme", theme);
+    } catch {
+      /* ignore */
+    }
+    document.querySelectorAll("[data-adimi-theme-toggle]").forEach((btn) => {
+      btn.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+      );
+    });
+    syncPreloaderDecorStroke(theme);
+    if (opts?.syncHero === false) return;
+    if (!window.__adimiThemeReady) return;
+    syncHeroBackground(theme);
+  };
+
+  let theme: AdimiTheme = "dark";
+  try {
+    const saved = localStorage.getItem("adimi-theme");
+    if (saved === "light" || saved === "dark") theme = saved;
+  } catch {
+    /* ignore */
+  }
+  apply(theme, { syncHero: false });
+
+  document.querySelectorAll("[data-adimi-theme-toggle]").forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const current =
+        document.documentElement.dataset.adimiTheme === "light"
+          ? "light"
+          : "dark";
+      const next: AdimiTheme = current === "light" ? "dark" : "light";
+      apply(next);
+    });
+  });
+
+  document.querySelectorAll("[data-tab-trigger]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (syncing) return;
+      const which = tab.getAttribute("data-tab-trigger");
+      if (which === "day") apply("light", { syncHero: false });
+      if (which === "night") apply("dark", { syncHero: false });
+    });
+  });
+
+  return {
+    syncAfterReady: () => {
+      window.__adimiThemeReady = true;
+      const current = (): AdimiTheme =>
+        document.documentElement.dataset.adimiTheme === "light"
+          ? "light"
+          : "dark";
+      // One sync after boot — extra delayed retries caused a visible theme blink
+      // right as interaction unlocked.
+      const run = () => syncHeroBackground(current());
+      if (document.querySelector("[data-preloader]")) {
+        const wait = window.setInterval(() => {
+          const pre = document.querySelector<HTMLElement>("[data-preloader]");
+          if (!pre || getComputedStyle(pre).display === "none") {
+            window.clearInterval(wait);
+            run();
+          }
+        }, 50);
+        window.setTimeout(() => {
+          window.clearInterval(wait);
+          run();
+        }, 5000);
+      } else {
+        run();
+      }
+    },
+  };
+}
+
+function getContactModal() {
+  return document.querySelector<HTMLElement>(
+    '[data-modal-cta="book-a-call"]',
+  );
+}
+
+function getFocusable(container: HTMLElement) {
+  return [
+    ...container.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+    ),
+  ].filter(
+    (el) =>
+      !el.hasAttribute("disabled") &&
+      el.getAttribute("aria-hidden") !== "true" &&
+      getComputedStyle(el).display !== "none",
+  );
+}
+
+type ContactModalHost = HTMLElement & {
+  __adimiPrevFocus?: HTMLElement | null;
+  __adimiContactBusy?: boolean;
+};
+
+function contactModalParts(modal: HTMLElement) {
+  const backdrop = modal.querySelector<HTMLElement>(
+    ".adimi-contact-modal__backdrop",
+  );
+  const dialog =
+    modal.querySelector<HTMLElement>(".adimi-contact-modal__dialog") ||
+    modal.querySelector<HTMLElement>('[role="dialog"]');
+  const bits = [
+    ...modal.querySelectorAll<HTMLElement>(
+      ".adimi-contact-modal__close, .adimi-contact-card__eyebrow, .adimi-contact-card__intro, .adimi-contact-list > li",
+    ),
+  ];
+  const intro = modal.querySelector<HTMLElement>(".adimi-contact-card__intro");
+  return { backdrop, dialog, bits, intro };
+}
+
+function finishCloseContactModal(modal: ContactModalHost) {
+  modal.hidden = true;
+  modal.classList.remove("is-active", "is-animating");
+  modal.removeAttribute("data-active");
+  modal.style.display = "none";
+  modal.style.visibility = "hidden";
+  modal.style.opacity = "0";
+  modal.style.pointerEvents = "none";
+  document.documentElement.classList.remove("adimi-contact-open");
+  modal.__adimiContactBusy = false;
+
+  const prev = modal.__adimiPrevFocus;
+  if (prev && typeof prev.focus === "function") {
+    prev.focus({ preventScroll: true });
+  }
+}
+
+function openContactModal(modal: HTMLElement) {
+  const host = modal as ContactModalHost;
+  if (host.__adimiContactBusy && modal.classList.contains("is-active")) return;
+
+  const previouslyFocused = document.activeElement as HTMLElement | null;
+  host.__adimiPrevFocus = previouslyFocused;
+
+  modal.hidden = false;
+  modal.classList.add("is-active", "is-animating");
+  modal.setAttribute("data-active", "true");
+  modal.style.display = "flex";
+  modal.style.visibility = "visible";
+  modal.style.opacity = "1";
+  modal.style.pointerEvents = "auto";
+  document.documentElement.classList.add("adimi-contact-open");
+
+  const dialog =
+    modal.querySelector<HTMLElement>('[role="dialog"]') || modal;
+  const focusables = getFocusable(modal);
+  (focusables[0] || dialog).focus({ preventScroll: true });
+
+  const { backdrop, dialog: panel, bits, intro } = contactModalParts(modal);
+  const gsap = window.gsap;
+
+  if (!gsap || prefersReducedMotion() || !backdrop || !panel) {
+    // Drop is-animating on next frame so CSS enter transitions can run.
+    requestAnimationFrame(() => {
+      modal.classList.remove("is-animating");
+    });
+    return;
+  }
+
+  host.__adimiContactBusy = true;
+  gsap.killTweensOf([backdrop, panel, ...bits]);
+  gsap.set(backdrop, { opacity: 0 });
+  gsap.set(panel, { opacity: 0, y: 28, scale: 0.94 });
+  if (bits.length) gsap.set(bits, { opacity: 0, y: 16 });
+
+  const tl = gsap.timeline({
+    defaults: { ease: "power3.out" },
+    onComplete: () => {
+      modal.classList.remove("is-animating");
+      host.__adimiContactBusy = false;
+      gsap.set([backdrop, panel, ...bits], {
+        clearProps: "transform,opacity,scale",
+      });
+    },
+  });
+  tl.to(backdrop, { opacity: 1, duration: 0.48, ease: "power2.out" }, 0).to(
+    panel,
+    { opacity: 1, y: 0, scale: 1, duration: 0.62 },
+    0.04,
+  );
+  const rest = intro ? bits.filter((bit) => bit !== intro) : bits;
+  if (rest.length) {
+    tl.to(
+      rest,
+      { opacity: 1, y: 0, duration: 0.48, stagger: 0.055, ease: "power2.out" },
+      0.16,
+    );
+  }
+  if (intro) {
+    tl.to(
+      intro,
+      { opacity: 0.7, y: 0, duration: 0.48, ease: "power2.out" },
+      0.2,
+    );
+  }
+}
+
+function closeContactModal(modal: HTMLElement) {
+  const host = modal as ContactModalHost;
+  if (!modal.classList.contains("is-active") && modal.hidden) return;
+  if (host.__adimiContactBusy && modal.classList.contains("is-closing")) return;
+
+  const { backdrop, dialog: panel, bits } = contactModalParts(modal);
+  const gsap = window.gsap;
+
+  if (!gsap || prefersReducedMotion() || !backdrop || !panel) {
+    finishCloseContactModal(host);
+    return;
+  }
+
+  host.__adimiContactBusy = true;
+  modal.classList.add("is-animating", "is-closing");
+  gsap.killTweensOf([backdrop, panel, ...bits]);
+
+  const tl = gsap.timeline({
+    defaults: { ease: "power2.in" },
+    onComplete: () => {
+      modal.classList.remove("is-closing");
+      gsap.set([backdrop, panel, ...bits], {
+        clearProps: "transform,opacity,scale",
+      });
+      finishCloseContactModal(host);
+    },
+  });
+  if (bits.length) {
+    tl.to(
+      bits,
+      { opacity: 0, y: -10, duration: 0.22, stagger: 0.03 },
+      0,
+    );
+  }
+  tl.to(
+    panel,
+    { opacity: 0, y: 18, scale: 0.96, duration: 0.34 },
+    bits.length ? 0.04 : 0,
+  ).to(backdrop, { opacity: 0, duration: 0.32 }, 0.08);
+}
+
+/**
+ * Slater toggles menu via GSAP display + `.btn-menu_label.is-active`.
+ * Our CSS X morph needs `.btn-menu.is-open` / `html.adimi-menu-open`.
+ */
+function initAdimiMenuBurger() {
+  const btn = document.querySelector<HTMLElement>(
+    "[data-adimi-burger], .btn-menu",
+  );
+  const modal = document.querySelector<HTMLElement>('[data-modal-menu="mob"]');
+  if (!btn || !modal) return;
+
+  const isOpen = () => {
+    const labels = [...btn.querySelectorAll(".btn-menu_label")];
+    // After Slater open: Close label (2nd) becomes is-active
+    if (labels[1]?.classList.contains("is-active")) return true;
+
+    const style = getComputedStyle(modal);
+    if (style.display === "none" || style.visibility === "hidden") return false;
+    if (modal.classList.contains("is-active")) return true;
+    if (modal.getAttribute("data-active") === "true") return true;
+    return Number.parseFloat(style.opacity || "0") > 0.05 && style.display !== "none";
+  };
+
+  const sync = () => {
+    const open = isOpen();
+    btn.classList.toggle("is-open", open);
+    document.documentElement.classList.toggle("adimi-menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  const observer = new MutationObserver(() => sync());
+  observer.observe(modal, {
+    attributes: true,
+    attributeFilter: ["style", "class", "data-active", "hidden"],
+  });
+  btn.querySelectorAll(".btn-menu_label").forEach((label) => {
+    observer.observe(label, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  });
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+      if (
+        target.closest("[data-modal-menu-btn]") ||
+        target.closest('[data-modal-close="mob"]') ||
+        target.closest(".modal.menu [data-modal-close]") ||
+        target.closest(".modal.menu [data-modal-over]")
+      ) {
+        window.setTimeout(sync, 30);
+        window.setTimeout(sync, 120);
+        window.setTimeout(sync, 420);
+      }
+    },
+    true,
+  );
+
+  sync();
+}
+
+function initGetInTouchFallback() {
+  const modal = getContactModal();
+  if (!modal) return;
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      const openBtn = target.closest(
+        '[data-modal-cta-btn="book-a-call"]',
+      ) as HTMLElement | null;
+      if (openBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        openContactModal(modal);
+        return;
+      }
+
+      const closeBtn = target.closest(
+        ".adimi-contact-modal [data-modal-close]",
+      ) as HTMLElement | null;
+      if (closeBtn) {
+        event.preventDefault();
+        event.stopPropagation();
+        closeContactModal(modal);
+      }
+    },
+    true,
+  );
+
+  document.addEventListener("keydown", (event) => {
+    if (!modal.classList.contains("is-active")) return;
+
+    if (event.key === "Escape") {
+      closeContactModal(modal);
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const focusables = getFocusable(modal);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement as HTMLElement | null;
+
+    if (event.shiftKey && active === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+/** Wrap plain button/link text in the desktop Get-in-touch dual-line hover. */
+function enhanceDualLineHover(el: HTMLElement) {
+  if (el.dataset.adimiSwap === "1") return;
+  if (el.closest("[data-preloader], [data-master-preloader]")) return;
+
+  if (
+    el.querySelector(
+      ':scope > .nav-item_label [hover="text"], :scope > .adimi-swap-label [hover="text"]',
+    )
+  ) {
+    el.setAttribute("hover-nav-item-l2", "");
+    el.dataset.adimiSwap = "1";
+    return;
+  }
+
+  const hostKey = el.getAttribute("data-i18n");
+  const keepOutside = el.querySelector(
+    ":scope > .adimi-arch-bio__ico, :scope > .adimi-contact-ico",
+  );
+  const wrapTargets: Node[] = [];
+
+  if (keepOutside) {
+    const copy = el.querySelector(
+      ":scope > .adimi-contact-copy, :scope > [data-i18n], :scope > span:not(.adimi-arch-bio__ico):not(.adimi-contact-ico)",
+    );
+    if (copy) wrapTargets.push(copy);
+    else {
+      [...el.childNodes].forEach((node) => {
+        if (node === keepOutside) return;
+        if (node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()) return;
+        if (
+          node.nodeType === Node.ELEMENT_NODE ||
+          node.nodeType === Node.TEXT_NODE
+        ) {
+          wrapTargets.push(node);
+        }
+      });
+    }
+  } else if (el.childNodes.length) {
+    const hasComplexChrome =
+      !!el.querySelector("svg") &&
+      !el.querySelector("[data-i18n]") &&
+      el.children.length > 1;
+    if (hasComplexChrome) {
+      el.dataset.adimiSwap = "1";
+      return;
+    }
+    [...el.childNodes].forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE && !node.textContent?.trim()) return;
+      wrapTargets.push(node);
+    });
+  }
+
+  if (!wrapTargets.length) {
+    el.dataset.adimiSwap = "1";
+    return;
+  }
+
+  const label = document.createElement("span");
+  label.className = "nav-item_label adimi-swap-label";
+
+  const line1 = document.createElement("span");
+  line1.className = "nav-item_label_text";
+  line1.setAttribute("hover", "text");
+
+  const line2 = document.createElement("span");
+  line2.className = "nav-item_label_text is-2";
+  line2.setAttribute("hover", "text");
+
+  const fragment = document.createDocumentFragment();
+  wrapTargets.forEach((node) => fragment.appendChild(node));
+  line1.appendChild(fragment);
+  line2.innerHTML = line1.innerHTML;
+
+  // Keep i18n on the swap lines so language updates do not wipe the structure.
+  if (hostKey) {
+    el.removeAttribute("data-i18n");
+    line1.setAttribute("data-i18n", hostKey);
+    line2.setAttribute("data-i18n", hostKey);
+  }
+
+  label.appendChild(line1);
+  label.appendChild(line2);
+
+  if (keepOutside && keepOutside.parentElement === el) {
+    keepOutside.after(label);
+  } else {
+    el.appendChild(label);
+  }
+
+  el.setAttribute("hover-nav-item-l2", "");
+  el.dataset.adimiSwap = "1";
+}
+
+function initDualLineHoverButtons() {
+  const selectors = [
+    ".adimi-footer__links a",
+    ".adimi-arch-bio__btn",
+    ".adimi-lang button",
+    ".adimi-menu-lang button",
+    ".adimi-contact-list a",
+  ];
+  document.querySelectorAll<HTMLElement>(selectors.join(",")).forEach((el) => {
+    enhanceDualLineHover(el);
+  });
+}
+
+const SPLIT_REVEAL_SEL =
+  '[data-scroll-reveal="p"], [data-scroll-reveal="h"], [data-scroll-reveal="a"], [data-scroll-reveal="slide"]';
+
+function flattenSplitHost(host: HTMLElement, key: string, text: string) {
+  const gsap = window.gsap;
+  if (gsap) {
+    try {
+      gsap.killTweensOf(host);
+      gsap.killTweensOf(host.querySelectorAll("*"));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  host.innerHTML = "";
+  host.removeAttribute("aria-hidden");
+  host.style.visibility = "visible";
+  host.style.opacity = "1";
+  host.style.transform = "none";
+  host.style.translate = "none";
+  host.style.overflow = "visible";
+
+  const span = document.createElement("span");
+  span.setAttribute("data-i18n", key);
+  span.textContent = text;
+  host.appendChild(span);
+  host.setAttribute("aria-label", text);
+}
+
+function syncLangSwitcherUI(lang: AdimiLang) {
+  document.querySelectorAll("[data-adimi-lang-switch] [data-lang]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+  });
+}
+
+function applyLanguage(lang: AdimiLang) {
+  const dict = messages[lang] || messages.en;
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.adimiLang = lang;
+  // Keep shell LTR — full RTL would break Slater/Webflow layout & motion.
+  // Arabic copy still gets correct glyphs; unicode-bidi isolates punctuation.
+  document.documentElement.dir = "ltr";
+
+  const flattenedHosts = new Set<HTMLElement>();
+
+  document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (!key || !(key in dict)) return;
+    const text = dict[key];
+
+    if (el.closest("svg")) {
+      el.textContent = text;
+      return;
+    }
+
+    const host = el.closest<HTMLElement>(SPLIT_REVEAL_SEL);
+    if (host) {
+      if (flattenedHosts.has(host)) return;
+      flattenedHosts.add(host);
+      flattenSplitHost(host, key, text);
+      return;
+    }
+
+    if (
+      el.querySelector(".split-line, .split-line-mask, .split-word, .split-char")
+    ) {
+      el.textContent = text;
+      el.style.visibility = "visible";
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      return;
+    }
+
+    el.textContent = text;
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (!key || !(key in dict)) return;
+    el.setAttribute("aria-label", dict[key]);
+  });
+
+  syncLangSwitcherUI(lang);
+
+  try {
+    localStorage.setItem("adimi-lang", lang);
+  } catch {
+    /* ignore */
+  }
+}
+
+function readSavedLang(): AdimiLang {
+  try {
+    const saved = localStorage.getItem("adimi-lang");
+    if (saved === "en" || saved === "fr" || saved === "ar") return saved;
+  } catch {
+    /* ignore */
+  }
+  return "en";
+}
+
+function initAdimiI18n() {
+  const switchers = [
+    ...document.querySelectorAll<HTMLElement>("[data-adimi-lang-switch]"),
+  ];
+
+  // Desktop bar must stay on <body> so position:fixed is never trapped.
+  // Keep the menu switcher inside the mobile menu (do not move that one).
+  switchers.forEach((switcher) => {
+    if (switcher.classList.contains("adimi-lang")) {
+      if (switcher.parentElement !== document.body) {
+        document.body.appendChild(switcher);
+      }
+    }
+  });
+
+  const onSwitchClick = (event: Event) => {
+    const target = event.target as HTMLElement | null;
+    const btn = target?.closest?.("[data-lang]") as HTMLElement | null;
+    if (!btn) return;
+    const next = btn.getAttribute("data-lang");
+    if (next === "en" || next === "fr" || next === "ar") applyLanguage(next);
+  };
+
+  switchers.forEach((switcher) => {
+    switcher.addEventListener("click", onSwitchClick);
+  });
+
+  const lang = readSavedLang();
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.adimiLang = lang;
+  syncLangSwitcherUI(lang);
+
+  return {
+    /** Apply after Slater SplitText / preloader so we do not fight first paint. */
+    applyWhenReady: async () => {
+      await waitForMirrorReady();
+      if (lang !== "en") applyLanguage(lang);
+      else syncLangSwitcherUI(lang);
+    },
+  };
+}
+
+/** Soften first visit for reduced-motion users — short Slater preloader path. */
+function prepareReducedMotionSession() {
+  if (!prefersReducedMotion()) return;
+  try {
+    sessionStorage.setItem("hasVisited", "true");
+  } catch {
+    /* ignore */
+  }
+  document.documentElement.dataset.adimiReduceMotion = "1";
+}
+
+/** Keep preloader frame strokes on the theme CSS variable. */
+function syncPreloaderDecorStroke(theme: "dark" | "light") {
+  const stroke =
+    theme === "light" ? "#101a2e" : "rgba(255,255,255,0.82)";
+  const width = theme === "light" ? "1.5" : "1";
+  const root = document.querySelector<HTMLElement>(".preloader");
+  if (root) {
+    root.style.setProperty("--adimi-pl-line", stroke);
+    root.style.setProperty("--adimi-pl-line-w", width);
+    root.style.setProperty("--_colors---base-1000--line", stroke);
+  }
+  document
+    .querySelectorAll<SVGLineElement>(
+      ".preloader .preloader_bg_decor line, .preloader .decor line",
+    )
+    .forEach((line) => {
+      line.setAttribute("stroke", "var(--adimi-pl-line, #fff)");
+      line.setAttribute("stroke-width", width);
+      line.style.stroke = "";
+      line.style.strokeWidth = "";
+      line.style.color = "";
+    });
+}
+
+/**
+ * Hold overflow only while the Slater preloader is on screen.
+ * Release as soon as it hides — do not wait on hero decode (that left the
+ * page unscrollable/unclickable until a later theme/hero sync “blink”).
+ */
+function hardenPreloaderHandoff() {
+  const html = document.documentElement;
+  html.classList.add("adimi-boot-lock");
+
+  const preloaderGone = () => {
+    const pre = document.querySelector<HTMLElement>("[data-preloader]");
+    if (!pre) return true;
+    return getComputedStyle(pre).display === "none";
+  };
+
+  let released = false;
+  const release = () => {
+    if (released) return;
+    released = true;
+    html.classList.remove("adimi-boot-lock");
+    // Keep preloader dead even if index.html's display:block fights GSAP.
+    html.classList.add("adimi-preloader-done");
+    html.style.removeProperty("overflow");
+    document.body.style.removeProperty("overflow");
+    document.body.style.removeProperty("padding-right");
+    html.style.removeProperty("--scrollbar-width");
+
+    const pre = document.querySelector<HTMLElement>("[data-preloader]");
+    if (pre) {
+      pre.style.pointerEvents = "none";
+      pre.style.display = "none";
+    }
+    document.querySelector("[data-master-preloader]")?.remove();
+
+    // Slater unlockScroll() may have run while boot-lock still forced
+    // overflow:hidden — ensure Lenis is actually running again.
+    try {
+      const lenis = (window as Window & { lenis?: { start?: () => void } })
+        .lenis;
+      lenis?.start?.();
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const tick = () => {
+    if (released) return;
+    if (preloaderGone()) {
+      // One frame after hide so GSAP display:none settles.
+      window.requestAnimationFrame(release);
+      return;
+    }
+    window.requestAnimationFrame(tick);
+  };
+
+  // Warm hero decode in the background (does not gate interaction).
+  document
+    .querySelectorAll<HTMLImageElement>("#hero .hero-img, #hero img.img")
+    .forEach((img) => {
+      try {
+        if (!img.complete) void img.decode?.();
+      } catch {
+        /* ignore */
+      }
+    });
+
+  window.requestAnimationFrame(tick);
+  window.setTimeout(release, 4500);
+}
+
+/** Load classic libs in order, then Slater (same as the static extract). */
+export async function loadMirrorRuntime() {
+  if (started) return;
+  started = true;
+
+  prepareReducedMotionSession();
+  document.documentElement.classList.add("adimi-boot-lock");
+  loadStylesheet(LENIS_CSS);
+
+  for (const src of SCRIPT_SRCS) {
+    await loadScript(src);
+  }
+
+  // Slater's initTFTLjson references global `lottie` only if .credits exists.
+  // Stub so a stray credits node cannot throw after we dropped the ~300KB lib.
+  if (!window.lottie) {
+    window.lottie = {
+      loadAnimation: () => ({ goToAndStop: () => undefined }),
+    };
+  }
+
+  await loadSlaterModule();
+
+  const themeApi = initAdimiThemeToggle();
+  syncPreloaderDecorStroke(
+    document.documentElement.dataset.adimiTheme === "light" ? "light" : "dark",
+  );
+  hardenPreloaderHandoff();
+  initGetInTouchFallback();
+  initAdimiMenuBurger();
+  initDualLineHoverButtons();
+  const i18nApi = initAdimiI18n();
+  initAdimiTimeline();
+  initArchBioReveal();
+  initArchCircleTextMobileScrub();
+  initHeaderLogoSpinGuard();
+  initMobileHeaderLogoExit();
+  initScrollBarMobile();
+
+  await i18nApi.applyWhenReady();
+  // Re-run after i18n so cloned swap lines pick up translated copy when needed.
+  initDualLineHoverButtons();
+  themeApi.syncAfterReady();
+}

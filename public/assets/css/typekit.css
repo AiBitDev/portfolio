@@ -1,0 +1,31 @@
+/*
+ * The Typekit service used to deliver this font or fonts for use on websites
+ * is provided by Adobe and is subject to these Terms of Use
+ * /_cdn/www_adobe_com/products/eulas/tou_typekit.js. For font license
+ * information, see the list below.
+ *
+ * ambroise-francois-std:
+ *   - /_cdn/typekit_com/eulas/0000000000000000773598f9.js
+ * sloop-script-three:
+ *   - /_cdn/typekit_com/eulas/00000000000000007758dac7.js
+ *
+ * © 2009-2026 Adobe Systems Incorporated. All Rights Reserved.
+ */
+/*{"last_published":"2026-07-06 13:16:29 UTC"}*/
+
+@import url("/assets/css/p.ce91f33f.css");
+
+@font-face {
+font-family:"ambroise-francois-std";
+src:url("/assets/fonts/l.85be9c62.woff2") format("woff2"),url("/assets/fonts/d.85be9c62.woff") format("woff"),url("/assets/fonts/a.85be9c62.otf") format("opentype");
+font-display:swap;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+@font-face {
+font-family:"sloop-script-three";
+src:url("/assets/fonts/l.85be9c62-2.woff2") format("woff2"),url("/assets/fonts/d.85be9c62-2.woff") format("woff"),url("/assets/fonts/a.85be9c62.ttf") format("opentype");
+font-display:swap;font-style:normal;font-weight:400;font-stretch:normal;
+}
+
+.tk-ambroise-francois-std { font-family: "ambroise-francois-std",serif; }
+.tk-sloop-script-three { font-family: "sloop-script-three",sans-serif; }

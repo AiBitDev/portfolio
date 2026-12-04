@@ -1,0 +1,3533 @@
+<div data-barba="wrapper" class="transition-wrapper"><style id="adimi-brand-css">
+:root{
+  --adimi-orange:#f47321;
+  --adimi-orange-deep:#d85f12;
+  --adimi-ink:#17233b;
+  --adimi-dark:#140e0b;
+  /* Light mode: cool light blue (not peach/pink) */
+  --adimi-light:#e8f0f5;
+  --adimi-light-2:#d7e5ef;
+  --_global-colors---brand-500--velvet-plum:var(--adimi-dark) !important;
+}
+html, body.body {
+  background-color: var(--adimi-dark) !important;
+  color: #fff;
+  transition: background-color .45s ease, color .45s ease;
+}
+/* Prevent anonymous text/BOM nodes from creating a top gap above the hero */
+.era-mirror-host {
+  display: flow-root;
+}
+.era-mirror-host > .transition-wrapper {
+  margin-top: 0 !important;
+}
+html[data-adimi-theme="light"],
+html[data-adimi-theme="light"] body.body {
+  background-color: var(--adimi-light) !important;
+  color: var(--adimi-ink);
+}
+
+/* Force page chrome to follow theme (not only hero) */
+html[data-adimi-theme="dark"] .theme_on-dark,
+html[data-adimi-theme="dark"] .theme_on-color,
+html[data-adimi-theme="dark"] .theme_on-brand,
+html[data-adimi-theme="dark"] .section,
+html[data-adimi-theme="dark"] .master-preloader,
+html[data-adimi-theme="dark"] .preloader,
+html[data-adimi-theme="dark"] .body {
+  --_colors---other--bg: var(--adimi-dark);
+  --_colors---base-0--primary: var(--adimi-dark);
+  --_colors---base-1000--primary: #fff;
+  color: #fff;
+}
+html[data-adimi-theme="light"] .theme_on-dark,
+html[data-adimi-theme="light"] .theme_on-brand,
+html[data-adimi-theme="light"] .section:not(#hero),
+html[data-adimi-theme="light"] .master-preloader,
+html[data-adimi-theme="light"] .preloader,
+html[data-adimi-theme="light"] .body,
+html[data-adimi-theme="light"] [data-bg="light"],
+html[data-adimi-theme="light"] [data-bg="color"] {
+  --_colors---other--bg: var(--adimi-light);
+  --_colors---base-0--primary: var(--adimi-light);
+  --_colors---base-1000--primary: var(--adimi-ink);
+  color: var(--adimi-ink);
+}
+html[data-adimi-theme="light"] .section.arch,
+html[data-adimi-theme="light"] #journey {
+  background: var(--adimi-light-2) !important;
+}
+html[data-adimi-theme="dark"] .section.arch,
+html[data-adimi-theme="dark"] #journey {
+  background: var(--adimi-dark) !important;
+}
+
+/* Hero stays white text/lines always (photo backgrounds — do not theme to ink) */
+#hero,
+#hero .h1,
+#hero .h5,
+#hero .a2,
+#hero .l1,
+#hero .l2,
+#hero .btn-circle,
+#hero .nav-item,
+#hero .hero-s_title,
+#hero .hero-s_title .span,
+#hero .s-bar,
+#hero .s-bar_thumb,
+#hero [hover="text"] {
+  color: #fff !important;
+}
+#hero .btn-circle [data-arc],
+#hero .btn-circle svg circle,
+#hero .s-bar svg,
+#hero .s-bar path,
+#hero .s-bar line {
+  stroke: #fff !important;
+  color: #fff !important;
+}
+#hero .hero-s_title .a-left .span,
+#hero .hero-s_title .a-right .span {
+  color: #fff !important;
+}
+
+/* Fixed chrome: always white — never flip on scroll / theme_on-light */
+.header-logo,
+.header-logo.theme_on-light,
+.header-logo.theme_on-color,
+.header-nav,
+.header-nav.theme_on-light,
+.header-nav.theme_on-color,
+.s-bar-w,
+.s-bar-w.theme_on-light,
+.s-bar-w.theme_on-color,
+.header-logo_bg,
+.header-logo text,
+.header-logo.theme_on-light text,
+.header-nav .l2,
+.header-nav .h6,
+.header-nav .nav-item,
+.header-nav [hover="text"],
+.adimi-theme-toggle,
+.header-nav.theme_on-light .l2,
+.header-nav.theme_on-light .h6,
+.header-nav.theme_on-light .adimi-theme-toggle,
+.s-bar-w .l1,
+.s-bar-w .l2,
+.s-bar-w svg,
+.btn-menu,
+.btn-menu .l2 {
+  color: #fff !important;
+  fill: currentColor;
+}
+.s-bar-w svg,
+.s-bar-w path,
+.s-bar-w line,
+.header-logo_bg path,
+.header-logo_bg text {
+  stroke: #fff !important;
+  fill: #fff !important;
+  color: #fff !important;
+}
+
+/* Brand orange for timeline accents only (not hero roles) */
+.adimi-brand-text,
+.adimi-timeline__kicker,
+.adimi-timeline__meta .l1:last-child,
+.adimi-ext-link:hover,
+.c1 {
+  color: var(--adimi-orange) !important;
+}
+.adimi-timeline__item::before,
+.adimi-timeline__rail-progress {
+  background: var(--adimi-orange) !important;
+}
+/* modal safety */
+.modal,
+[data-modal-cta],
+.modal_cta {
+  visibility: visible;
+}
+[data-modal-cta].is-active,
+.modal.is-active,
+.modal[data-active="true"] {
+  pointer-events: auto;
+}
+
+.adimi-ext-link { color: inherit; text-decoration: none; transition: color .3s ease; }
+
+.logo,
+.logo.w-embed,
+.logo_symbol {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+}
+.logo img,
+.logo_symbol img,
+.adimi-logo {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center center;
+}
+
+/* Header logo: lock fixed corner — never shift during preloader/modal */
+.header-logo {
+  position: fixed !important;
+  top: var(--_special-units---offset-l, 1.5rem) !important;
+  left: var(--_special-units---offset-l, 1.5rem) !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  inset: auto auto auto auto;
+  z-index: 1200 !important;
+}
+.header-logo .logo_symbol.header {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  translate: none !important;
+}
+.header-logo .logo.w-embed {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.header-logo .adimi-logo-stack {
+  position: absolute !important;
+  inset: 12% !important;
+  width: auto !important;
+  height: auto !important;
+  display: block;
+}
+.header-logo .adimi-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+.header-logo .adimi-logo--white { opacity: 1 !important; }
+.header-logo .adimi-logo--orange-light { opacity: 0 !important; }
+.header-logo_bg {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none;
+  overflow: visible !important;
+}
+.header-logo_bg svg,
+.header-logo_bg text {
+  overflow: visible !important;
+}
+
+.preloader .logo_symbol,
+.modal .logo_symbol {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+}
+.preloader .logo.w-embed,
+.modal .logo.w-embed,
+.section.arch .logo_symbol .logo.w-embed {
+  width:100% !important;
+  height:100% !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
+.preloader .logo_symbol img,
+.modal .logo_symbol img,
+.section.arch .logo_symbol img {
+  width: 85% !important;
+  height: 85% !important;
+  margin: auto;
+  object-fit: contain;
+  object-position: center center;
+}
+/* Arch bio + social — fills the dome under the circle title */
+.adimi-arch-bio {
+  position: relative;
+  z-index: 3;
+  width: min(42rem, 90vw);
+  margin: 0 auto;
+  /* Clear the upper arc title, then sit in the dome */
+  padding: clamp(7rem, 22vw, 12rem) 1.1rem clamp(2.75rem, 6vw, 4rem);
+  text-align: center;
+  color: inherit;
+}
+.adimi-arch-bio__eyebrow {
+  margin: 0 0 0.85rem;
+  font-size: clamp(11px, 1.1vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--adimi-orange) !important;
+}
+.adimi-arch-bio__lead {
+  margin: 0 auto 1.15rem;
+  max-width: 34rem;
+  font-size: clamp(18px, 2.35vw, 28px);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+.adimi-arch-bio__rule {
+  width: 2.75rem;
+  height: 2px;
+  margin: 0 auto 1.25rem;
+  background: var(--adimi-orange);
+  opacity: 0.85;
+  transform-origin: center;
+}
+.adimi-arch-bio__body {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 auto 1.75rem;
+  max-width: 36rem;
+}
+.adimi-arch-bio__body p {
+  margin: 0;
+  font-size: clamp(13px, 1.35vw, 16px);
+  line-height: 1.65;
+  opacity: 0.78;
+}
+.adimi-arch-bio__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+.adimi-arch-bio__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 8px; /* px — rem collapses under html{font-size:1vw} */
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color .28s ease, background-color .28s ease, color .28s ease, transform .28s ease;
+}
+.adimi-arch-bio__btn:hover,
+.adimi-arch-bio__btn:focus-visible {
+  border-color: var(--adimi-orange);
+  color: var(--adimi-orange) !important;
+  transform: translateY(-1px);
+  outline: none;
+}
+.adimi-arch-bio__btn--primary {
+  background: var(--adimi-orange);
+  border-color: var(--adimi-orange);
+  color: #140e0b !important;
+}
+.adimi-arch-bio__btn--primary:hover,
+.adimi-arch-bio__btn--primary:focus-visible {
+  background: var(--adimi-orange-deep);
+  border-color: var(--adimi-orange-deep);
+  color: #fff !important;
+}
+.adimi-arch-bio__ico {
+  display: inline-flex;
+  line-height: 0;
+}
+html[data-adimi-reduce-motion="1"] .adimi-arch-bio,
+html[data-adimi-reduce-motion="1"] .adimi-arch-bio__rule {
+  opacity: 1 !important;
+  transform: none !important;
+}
+/*
+ * Arch circle title — Webflow places .benefits-intro-s_title absolute at top:0.
+ * Keep that; give it an explicit square so the SVG (height:100%) does not collapse
+ * after Work/Progress was removed from the flow.
+ */
+.section.arch .benefits-intro-s {
+  position: relative !important;
+  min-height: min(100svh, 920px) !important;
+  padding-bottom: 1rem !important;
+}
+.section.arch .benefits-intro-s_title {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: 100vw !important;
+  height: 100vw !important;
+  max-width: none !important;
+  aspect-ratio: 1 / 1 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.section.arch .benefits-intro-s_title_svg {
+  max-width: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  margin-inline: auto;
+}
+.section.arch .benefits-intro-s_title_svg svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+.section.arch [data-circle-text],
+.section.arch [data-circle-text] textPath {
+  /* px — Webflow rem scale shrinks rem-based type here */
+  font-size: 58px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  word-spacing: 0.12em !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+}
+@media (min-width: 992px) {
+  .section.arch .benefits-intro-s_title_svg.b-desk {
+    display: block !important;
+  }
+  .section.arch .benefits-intro-s_title_svg.b-mob {
+    display: none !important;
+  }
+  .section.arch [data-circle-text],
+  .section.arch [data-circle-text] textPath {
+    font-size: 72px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    word-spacing: 0.08em !important;
+  }
+}
+@media (max-width: 991px) {
+  /*
+   * Arch — mobile SVG + layout.
+   * Never override .benefits-intro-w margin-top (Webflow pull-up).
+   * Word-spacing scrub rebound to px in loadMirrorRuntime.
+   */
+  .section.arch .benefits-intro-s_title_svg.b-desk {
+    display: none !important;
+  }
+  .section.arch .benefits-intro-s_title_svg.b-mob {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .section.arch {
+    border-top-left-radius: 50vw !important;
+    border-top-right-radius: 50vw !important;
+    /* Content-sized — 100svh was leaving a huge void before the journey */
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  #journey {
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+  .section.arch [data-circle-text],
+  .section.arch [data-circle-text] textPath {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    word-spacing: 0.1em !important;
+  }
+  .adimi-arch-bio {
+    /* Extra top clearance under curved title — px so 1vw rem root can't crush it */
+    padding-top: clamp(120px, 38vw, 188px) !important;
+    padding-bottom: 8px !important;
+    width: 100%;
+    max-width: none;
+  }
+  .adimi-arch-bio__eyebrow {
+    margin-top: 8px;
+  }
+  .adimi-arch-bio__lead {
+    margin-top: 32px !important; /* breathing room under arc / eyebrow */
+    font-size: clamp(17px, 4.6vw, 22px);
+  }
+  .adimi-arch-bio__body {
+    margin-bottom: 1.25rem !important;
+  }
+  .adimi-arch-bio__body p {
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .adimi-arch-bio__btn {
+    padding: 0.5rem 0.8rem;
+    font-size: 11px;
+  }
+  .section.arch .benefits-intro-s {
+    min-height: auto !important;
+  }
+}
+
+/* Hero stack — fill viewport height so content isn't stuck in the top third */
+#hero .hero-s {
+  height: 100% !important;
+  min-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  padding-top: clamp(0.15rem, 1.2vh, 0.85rem) !important;
+  /* Name top / roles middle / AIBITDEV bottom */
+  padding-bottom: clamp(2.5rem, 8vh, 5rem) !important;
+}
+#hero .hero-s > .u-48 {
+  flex: 0 0 auto !important;
+  height: clamp(0.35rem, 1.6vh, 1.1rem) !important;
+  min-height: 0 !important;
+}
+#hero .hero-s > .grid {
+  flex: 0 0 auto !important;
+}
+/* Roles sit in the vertical middle between name and CTA */
+#hero .hero-s > .grid:has(.hero-s_title),
+#hero .hero-s_title-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+#hero .hero-s_b {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  top: auto !important;
+  width: 100%;
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  pointer-events: none;
+}
+#hero .hero-s_btn,
+#hero .hero-s_btn .e-auto,
+#hero .btn-circle {
+  pointer-events: auto;
+}
+#hero .btn-circle {
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  padding: 0.95rem 2.1rem !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+#hero .btn-circle_bg {
+  border-radius: 9999px !important;
+  border: 1.5px solid currentColor !important;
+  border-width: 1.5px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  inset: 0 !important;
+}
+#hero .btn-circle_bg svg {
+  display: none !important;
+}
+#hero .btn-circle .btn-circle_label {
+  position: relative !important;
+  z-index: 1;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#hero .btn-circle .nav-item_label {
+  position: relative !important;
+  overflow: clip !important;
+  height: auto !important;
+  display: block !important;
+}
+#hero .btn-circle .nav-item_label_text {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+}
+#hero .btn-circle .nav-item_label_text.is-2 {
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  display: block !important;
+}
+.btn-circle .btn-circle_label .l1,
+.btn-circle .nav-item_label_text .l1 {
+  font-size: clamp(15px, 1.55vw, 22px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: none;
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow: visible !important;
+}
+.btn-circle:hover,
+.btn-circle:focus-within,
+[hover-btn-circle]:hover,
+[hover-btn-circle]:hover .btn-circle {
+  color: var(--adimi-orange) !important;
+}
+.btn-circle:hover .btn-circle_label,
+.btn-circle:hover .l1,
+.btn-circle:focus-within .l1,
+[hover-btn-circle]:hover .l1,
+[hover-btn-circle]:hover .nav-item_label_text .l1 {
+  color: var(--adimi-orange) !important;
+}
+.btn-circle:hover .btn-circle_bg,
+.btn-circle:focus-within .btn-circle_bg,
+[hover-btn-circle]:hover .btn-circle_bg {
+  border-color: var(--adimi-orange) !important;
+}
+
+/* Theme toggle — same pill language as hero aibitdev.com CTA */
+.adimi-theme-toggle__row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+/* Desktop: stack toggle + Get in touch on one center axis (text under pill) */
+.header-nav_list.f-desk {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: max-content !important;
+  max-width: 100%;
+  margin-left: auto !important;
+  text-align: center !important;
+}
+.header-nav_list.f-desk .adimi-theme-toggle {
+  display: inline-flex !important;
+}
+.header-nav_list.f-desk > .nav-item,
+.header-nav_list.f-desk > .nav-item .nav-item_label,
+.header-nav_list.f-desk > .nav-item .l2 {
+  text-align: center !important;
+}
+.header-nav_list.f-desk > .nav-item {
+  display: inline-flex !important;
+  justify-content: center !important;
+  width: max-content !important;
+}
+.adimi-theme-toggle,
+.adimi-theme-toggle--pill {
+  appearance: none;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  font: inherit;
+  line-height: 1;
+  overflow: clip;
+  transition: color .3s ease, border-color .3s ease;
+}
+.adimi-theme-toggle:hover,
+.adimi-theme-toggle:focus-visible,
+.adimi-theme-toggle--pill:hover,
+.adimi-theme-toggle--pill:focus-visible {
+  border-color: var(--adimi-orange) !important;
+  color: var(--adimi-orange) !important;
+}
+.adimi-theme-toggle__ico {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+  flex-shrink: 0;
+}
+.adimi-theme-toggle__label {
+  font-size: clamp(13px, 1.2vw, 16px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.adimi-theme-toggle__face.nav-item_label {
+  display: block;
+  position: relative;
+  overflow: clip;
+  line-height: 1;
+}
+.adimi-theme-toggle__face .nav-item_label_text {
+  display: inline-flex;
+  align-items: center;
+}
+.adimi-theme-toggle [data-when] { display: none !important; }
+html[data-adimi-theme="dark"] .adimi-theme-toggle [data-when="dark"] { display: block !important; }
+html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display: block !important; }
+
+/* Hero type — large, readable; script sits under AIMEN (not covering it) */
+#hero .hero-s_logo {
+  position: relative !important;
+}
+#hero .hero-s_logo .h1 {
+  font-size: clamp(3.6rem, 8.5vw, 7.25rem) !important;
+  line-height: 0.9 !important;
+}
+#hero .hero-s_logo_a {
+  margin-top: 0.05em !important;
+  margin-left: -0.35rem !important;
+  margin-bottom: 0 !important;
+  transform: rotate(-10deg) !important;
+  position: relative !important;
+  z-index: 1;
+}
+#hero .hero-s_logo .a2 {
+  font-size: clamp(2.6rem, 6.2vw, 5.25rem) !important;
+  line-height: 0.95 !important;
+  display: block !important;
+}
+#hero .hero-s_title.adimi-hero-roles,
+#hero .hero-s_title {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(0.35rem, 1vh, 0.75rem) !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+#hero .hero-s_title .a-left,
+#hero .hero-s_title .a-right,
+#hero .hero-s_title .a-role {
+  width: auto !important;
+  text-align: center !important;
+  display: block !important;
+}
+#hero .hero-s_title .adimi-role-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35em !important;
+  width: 100% !important;
+  max-width: min(720px, 92vw) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#hero .hero-s_title .span,
+#hero .hero-s_title .a-role .span,
+#hero .hero-s_title [data-i18n^="hero.role"],
+#hero .hero-s_title .split-line,
+#hero .hero-s_title .split-word,
+#hero .hero-s_title .split-char {
+  /* px — Webflow mobile rem (~4px) crushes rem clamps */
+  font-size: clamp(28px, 3.8vw, 48px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  white-space: normal !important;
+  max-width: none !important;
+  color: #fff !important;
+  text-align: center !important;
+  display: block !important;
+}
+#hero .btn-circle .l1,
+#hero .btn-circle .nav-item_label_text .l1 {
+  text-transform: none !important;
+  letter-spacing: 0.08em !important;
+}
+/* Day/night triggers kept off-screen for Slater + theme sync — not visible UI */
+.adimi-hero-tabs-sr {
+  position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+@media (min-width: 992px) {
+  #hero .hero-s > .u-48 {
+    height: clamp(0.65rem, 2.2vh, 1.5rem) !important;
+    min-height: 0 !important;
+  }
+  #hero .hero-s {
+    padding-bottom: clamp(3rem, 9vh, 5.5rem) !important;
+  }
+  #hero .hero-s_b {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  #hero .btn-circle {
+    padding: 1rem 2.25rem !important;
+  }
+}
+
+/*
+ * One chrome column: bar + Scroll cue on the same axis.
+ * --adimi-scroll-gap = bar↔text AND text↔arrow (after -90deg rotate).
+ * Extra chrome gap clears the rotated cue so the bar stays shorter / non-overlapping.
+ */
+.adimi-scroll-chrome {
+  --adimi-scroll-gap: 1.25rem;
+  --adimi-scroll-cue-clear: 2.75rem; /* ~half of rotated cue length */
+  position: fixed !important;
+  right: 10px !important;
+  top: 18% !important;
+  bottom: 10% !important;
+  width: 28px !important;
+  z-index: 1200 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: calc(var(--adimi-scroll-gap) + var(--adimi-scroll-cue-clear)) !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+/* Scroll progress — flexes above the cue; chrome gap shortens it so it won’t overlap */
+.s-bar-w {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: 28px !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  height: auto !important;
+  z-index: auto !important;
+  pointer-events: none !important;
+}
+.s-bar {
+  display: flex !important;
+  height: 100% !important;
+  width: 100% !important;
+  pointer-events: auto !important;
+}
+.s-bar_track {
+  background: color-mix(in srgb, var(--adimi-orange) 28%, transparent) !important;
+  width: 2px !important;
+}
+.s-bar_fill {
+  background: var(--adimi-orange) !important;
+  width: 2px !important;
+}
+.s-bar_thumb {
+  color: var(--adimi-orange) !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+.s-bar_thumb .l1 {
+  color: var(--adimi-orange) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em;
+}
+
+/*
+ * Scroll cue — row [arrow][Scroll] + rotate(-90deg)
+ * → “Scroll” on top, arrow under. gap matches bar↔text.
+ */
+.s-down {
+  position: relative !important;
+  inset: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: auto !important;
+  flex-flow: row nowrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--adimi-scroll-gap) !important;
+  transform: rotate(-90deg) !important;
+  transform-origin: center center !important;
+  color: #fff !important;
+  pointer-events: none !important;
+}
+.s-down_arrow {
+  /* keep Webflow size — do not resize */
+  height: var(--_units---u-12) !important;
+  aspect-ratio: 48 / 12 !important;
+  width: auto !important;
+  color: #fff !important;
+  flex: 0 0 auto !important;
+  /* local +X becomes screen up after parent -90deg */
+  animation: adimi-scroll-arrow-bob 1.35s ease-in-out infinite;
+}
+.s-down .l2 {
+  color: #fff !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  flex: 0 0 auto !important;
+}
+@keyframes adimi-scroll-arrow-bob {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-down_arrow {
+    animation: none !important;
+  }
+  html[data-adimi-reduce-motion="1"] .header-logo {
+    filter: none !important;
+  }
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__item,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__rail-progress,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__rail-head,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__media,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__gallery .adimi-timeline__shot,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__media .img,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__gallery .img,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__kicker,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__card .h2,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__card .p1,
+  html[data-adimi-reduce-motion="1"] .adimi-timeline__meta .l1 {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Professional hero title — stacked roles */
+.hero-s_title.adimi-hero-roles {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+.hero-s_title.adimi-hero-roles .span {
+  color: #fff !important;
+}
+
+/* Hide ERA pins / glowing dots */
+.pins-cms,
+.pins-cms_list_item,
+.floating-tip,
+.floating-tips {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Career timeline */
+.adimi-timeline {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 0 8rem;
+}
+.adimi-timeline__rail {
+  position: absolute;
+  left: 1.1rem;
+  top: 4rem;
+  bottom: 8rem;
+  width: 1px;
+}
+@media (min-width: 992px) {
+  .adimi-timeline__rail { left: 7.25rem; }
+}
+.adimi-timeline__rail-track {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.adimi-timeline__rail-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--adimi-orange) 55%, transparent),
+    var(--adimi-orange)
+  );
+  transform-origin: top center;
+  transform: scaleY(0);
+}
+.adimi-timeline__rail-head {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-left: -0.425rem;
+  margin-top: -0.425rem;
+  border-radius: 50%;
+  background: var(--adimi-orange);
+  box-shadow:
+    0 0 0 0.28rem color-mix(in srgb, var(--adimi-orange) 22%, transparent),
+    0 0 1.4rem color-mix(in srgb, var(--adimi-orange) 55%, transparent);
+  pointer-events: none;
+  z-index: 2;
+  will-change: top, transform, opacity;
+}
+.adimi-timeline__item {
+  --tl-dot: 0;
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  /* Extra scroll room so the next chapter can't scrub in while this one is focus */
+  padding: 0 0 7.5rem 2.75rem;
+  perspective: 900px;
+  transition: filter 0.45s ease;
+}
+@media (min-width: 992px) {
+  .adimi-timeline__item {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 2rem;
+    padding-left: 0;
+    padding-bottom: 9rem;
+  }
+}
+.adimi-timeline__item::before {
+  content: none !important;
+  display: none !important;
+}
+.adimi-timeline__rail-head {
+  display: none !important;
+}
+@media (min-width: 992px) {
+  .adimi-timeline__item::before { left: 7rem; }
+}
+.adimi-timeline__item.is-active::before {
+  box-shadow:
+    0 0 0 0.45rem color-mix(in srgb, var(--adimi-orange) 28%, transparent),
+    0 0 1.25rem color-mix(in srgb, var(--adimi-orange) 45%, transparent);
+}
+.adimi-timeline--cinematic .adimi-timeline__card .h2 {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.adimi-timeline--cinematic .adimi-timeline__media,
+.adimi-timeline--cinematic .adimi-timeline__gallery .adimi-timeline__shot {
+  will-change: clip-path;
+}
+.adimi-timeline--cinematic .adimi-timeline__media .img,
+.adimi-timeline--cinematic .adimi-timeline__gallery .img {
+  will-change: transform;
+  transform-origin: center center;
+}
+.adimi-timeline__item.is-active .adimi-timeline__card {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease;
+}
+.adimi-timeline__item.is-active.is-flagship .adimi-timeline__card {
+  border-color: color-mix(in srgb, var(--adimi-orange) 55%, transparent);
+  transform: translateY(-2px);
+}
+.adimi-timeline__item.is-active .adimi-timeline__kicker {
+  letter-spacing: 0.22em;
+  transition: letter-spacing 0.55s ease;
+}
+.adimi-timeline__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.2rem;
+}
+.adimi-timeline__meta .l1:last-child {
+  opacity: 0.9;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Avoid rem/em crush under html{font-size:1vw} */
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--adimi-orange) !important;
+}
+.adimi-timeline__kicker {
+  margin: 0 0 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  color: var(--adimi-orange) !important;
+}
+.adimi-timeline__card .h2 { margin: 0 0 1.1rem; }
+.adimi-timeline__card .adimi-timeline__media,
+.adimi-timeline__card .adimi-timeline__gallery {
+  margin: 0 0 1.25rem;
+}
+.adimi-timeline__card .p1 {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+.adimi-timeline__media,
+.adimi-timeline__gallery .adimi-timeline__shot {
+  overflow: hidden;
+  border-radius: 16px; /* px — rem collapses under html{font-size:1vw} */
+  background: transparent;
+}
+/* Fixed frame + cover crop — no letterbox grey; ~20% vertical overscan for parallax */
+.adimi-timeline__media {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+.adimi-timeline__media .img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.2);
+  transform-origin: center center;
+}
+.adimi-timeline__gallery {
+  display: grid;
+  gap: 1rem;
+  align-items: stretch;
+}
+@media (min-width: 900px) {
+  .adimi-timeline__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.adimi-timeline__gallery figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  overflow: visible;
+}
+.adimi-timeline__gallery .adimi-timeline__shot {
+  width: 100%;
+  flex: none;
+}
+.adimi-timeline__gallery .img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  flex: none;
+  transform: scale(1.2);
+  transform-origin: center center;
+}
+.adimi-timeline__gallery figcaption {
+  margin: 1rem 0 0;
+  padding-top: 0.15rem;
+  opacity: 0.7;
+  line-height: 1.45;
+  flex: 1;
+  min-height: 3.2rem;
+  position: relative;
+  z-index: 1;
+}
+.adimi-timeline__item.is-flagship .adimi-timeline__card {
+  padding: 1.25rem 1.35rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--adimi-orange) 28%, transparent);
+  border-radius: 20px; /* px — rem collapses under html{font-size:1vw} */
+  background: color-mix(in srgb, var(--adimi-orange) 8%, transparent);
+}
+
+/* Site footer */
+.adimi-footer {
+  position: relative;
+  padding: 4.5rem 0 3rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.adimi-footer__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 900px) {
+  .adimi-footer__inner {
+    grid-template-columns: 1.4fr 1fr 1fr;
+    align-items: start;
+  }
+}
+.adimi-footer__brand {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.05;
+  margin: 0 0 0.65rem;
+}
+.adimi-footer__role {
+  color: var(--adimi-orange);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin: 0 0 1rem;
+}
+.adimi-footer__copy {
+  opacity: 0.65;
+  max-width: 28rem;
+  margin: 0;
+  line-height: 1.55;
+}
+.adimi-footer__label {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  opacity: 0.5;
+  margin: 0 0 0.85rem;
+}
+.adimi-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.adimi-footer__links a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .25s ease;
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+}
+.adimi-footer__links a:hover { color: var(--adimi-orange); }
+.adimi-swap-label.nav-item_label {
+  display: block;
+  position: relative;
+  overflow: clip;
+  line-height: 1.25;
+}
+.adimi-swap-label .nav-item_label_text {
+  display: block;
+}
+.adimi-lang button,
+.adimi-menu-lang button {
+  overflow: clip;
+}
+.adimi-lang button .adimi-swap-label,
+.adimi-menu-lang button .adimi-swap-label {
+  display: block;
+  position: relative;
+  overflow: clip;
+  line-height: 1;
+}
+.adimi-arch-bio__btn {
+  overflow: clip;
+}
+.adimi-arch-bio__btn .adimi-swap-label {
+  display: inline-block;
+  position: relative;
+  overflow: clip;
+  line-height: 1.2;
+}
+.adimi-contact-list a .adimi-swap-label {
+  display: block;
+  position: relative;
+  overflow: clip;
+  flex: 1;
+  min-width: 0;
+}
+.adimi-footer__bottom {
+  max-width: 72rem;
+  margin: 2.5rem auto 0;
+  padding: 1.25rem 1.25rem 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  opacity: 0.55;
+  font-size: 0.85rem;
+}
+
+/* Hide ERA copy; keep logo + progress for a real loading beat */
+.preloader_title-l,
+.preloader_title-r,
+.preloader_logo,
+.preloader_b .s_title > p,
+.preloader_a {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Plain preloader field — remove ERA script/bg artwork (keep arch cutout + frame lines) */
+.preloader_bg_a,
+.preloader_bg_a img {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Frame / decor lines — CSS var so SVG stroke= works in both themes */
+.preloader {
+  --adimi-pl-line: rgba(255, 255, 255, 0.82);
+  --adimi-pl-line-w: 1;
+}
+html[data-adimi-theme="light"] .preloader {
+  /* Dark ink at high opacity — 1px AA washes out on --adimi-light, so go fuller + thicker */
+  --adimi-pl-line: color-mix(in srgb, var(--adimi-ink) 92%, #000);
+  --adimi-pl-line-w: 1.5;
+  --_colors---base-1000--line: var(--adimi-pl-line);
+}
+.preloader .preloader_bg_decor,
+.preloader .preloader_bg_decor .decor,
+.preloader .decor {
+  color: var(--adimi-pl-line) !important;
+}
+.preloader .preloader_bg_decor line,
+.preloader .decor line {
+  stroke: var(--adimi-pl-line) !important;
+  stroke-width: var(--adimi-pl-line-w) !important;
+  color: var(--adimi-pl-line) !important;
+}
+/* Light: keep frame lines visible through the whole dismiss (GSAP fades this node) */
+html[data-adimi-theme="light"] .preloader .preloader_bg_decor {
+  opacity: 1 !important;
+}
+html[data-adimi-theme="light"] .preloader,
+html[data-adimi-theme="light"] .master-preloader {
+  background-color: var(--adimi-light) !important;
+}
+
+/* Watermark — large, centered; tinted near the preloader field (not brand orange) */
+.adimi-preloader-mark {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+.adimi-preloader-mark__logo {
+  width: min(68vw, 520px);
+  height: min(68vw, 520px);
+  margin: 0;
+  border: 0;
+  /* Dark field: soft lift off --adimi-dark */
+  background-color: color-mix(in srgb, #fff 11%, var(--adimi-dark));
+  -webkit-mask-image: url("/assets/images/aibitdev-mark.svg");
+  mask-image: url("/assets/images/aibitdev-mark.svg");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-mode: luminance;
+  mask-mode: luminance;
+}
+html[data-adimi-theme="light"] .adimi-preloader-mark__logo {
+  /* Light field: soft ink into --adimi-light */
+  background-color: color-mix(in srgb, var(--adimi-ink) 12%, var(--adimi-light));
+}
+.adimi-preloader-load {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, 6vh);
+  z-index: 6;
+  width: min(240px, 56vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.adimi-preloader-load__track {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  overflow: hidden;
+}
+.adimi-preloader-load__bar {
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--adimi-orange);
+  transform-origin: left center;
+  animation: adimi-preloader-sheen 1.05s ease-in-out infinite;
+}
+@keyframes adimi-preloader-sheen {
+  0% { transform: translateX(-130%) scaleX(0.45); opacity: 0.4; }
+  40% { transform: translateX(35%) scaleX(1); opacity: 1; }
+  100% { transform: translateX(240%) scaleX(0.35); opacity: 0.3; }
+}
+html[data-adimi-reduce-motion="1"] .adimi-preloader-load__bar {
+  animation: none;
+  width: 70%;
+  opacity: 0.85;
+  transform: none;
+}
+/* Soft pulse on watermark + logo while waiting */
+.adimi-preloader-mark__logo {
+  animation: adimi-preloader-breathe 1.7s ease-in-out infinite;
+}
+.preloader .s_logo {
+  position: relative;
+  z-index: 5;
+  animation: adimi-preloader-breathe 1.6s ease-in-out infinite;
+}
+@keyframes adimi-preloader-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1); }
+}
+html[data-adimi-reduce-motion="1"] .adimi-preloader-mark__logo,
+html[data-adimi-reduce-motion="1"] .preloader .s_logo {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Hold scroll until Slater dismisses the preloader */
+html.adimi-boot-lock,
+html.adimi-boot-lock body {
+  overflow: hidden !important;
+}
+/* index.html forces [data-preloader]{display:block} — kill it for good after handoff */
+html.adimi-preloader-done [data-preloader],
+html.adimi-preloader-done [data-master-preloader] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+/* Keep Slater/Webflow shell LTR — full RTL breaks motion/layout.
+   Isolate Arabic copy so punctuation/numbers render correctly. */
+html[lang="ar"],
+html[data-adimi-lang="ar"],
+html[data-adimi-lang="ar"] body {
+  direction: ltr !important;
+}
+html[data-adimi-lang="ar"] [data-i18n],
+html[data-adimi-lang="ar"] .adimi-timeline__card .p1,
+html[data-adimi-lang="ar"] .adimi-timeline__kicker,
+html[data-adimi-lang="ar"] .adimi-footer__copy,
+html[data-adimi-lang="ar"] .adimi-contact-card__intro {
+  unicode-bidi: plaintext;
+}
+
+/* Hide native window scrollbar — custom .s-bar only */
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
+}
+
+/* Language switcher — bottom left on desktop, always white */
+.adimi-lang {
+  position: fixed;
+  left: 1.25rem;
+  right: auto;
+  bottom: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.4rem;
+  border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #000 45%, transparent);
+  backdrop-filter: blur(8px);
+  pointer-events: auto !important;
+}
+.adimi-lang button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff !important;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  line-height: 1;
+}
+.adimi-lang button.is-active,
+.adimi-lang button:hover {
+  background: color-mix(in srgb, #fff 16%, transparent);
+}
+
+/* —— Mobile: hamburger only; theme / contact / lang live inside the menu —— */
+@media (max-width: 991px) {
+  /*
+   * Mobile gutters — html{font-size:1vw} makes rem unusable; force px.
+   * Journey: flush left (rail at edge), extra right clearance for scroll chrome.
+   */
+  html,
+  body.body {
+    --_special-units---offset-l: 16px !important;
+    --_special-units---offset-r: 16px !important;
+  }
+  .container,
+  .section > .container,
+  .section.arch > .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  #journey > .container {
+    padding-left: 0 !important;
+    padding-right: 26px !important; /* half prior inset — still clears scroll chrome */
+    max-width: none !important;
+    width: 100% !important;
+  }
+  .adimi-footer__inner {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  /* Footer — rem is crushed by html{font-size:1vw}; readable px scale */
+  .adimi-footer {
+    padding: 48px 0 40px !important;
+  }
+  .adimi-footer__inner {
+    gap: 28px !important;
+  }
+  .adimi-footer__brand {
+    font-size: 28px !important;
+    line-height: 1.1 !important;
+    margin: 0 0 10px !important;
+  }
+  .adimi-footer__role {
+    font-size: 13px !important;
+    letter-spacing: 0.1em !important;
+    margin: 0 0 14px !important;
+  }
+  .adimi-footer__copy {
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    max-width: none !important;
+  }
+  .adimi-footer__label {
+    font-size: 12px !important;
+    letter-spacing: 0.12em !important;
+    margin: 0 0 10px !important;
+  }
+  .adimi-footer__links {
+    gap: 12px !important;
+  }
+  .adimi-footer__links a {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+  }
+  .adimi-footer__bottom {
+    font-size: 13px !important;
+    margin-top: 28px !important;
+    padding: 16px 16px 0 !important;
+    gap: 10px 16px !important;
+  }
+  .adimi-timeline {
+    max-width: none !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 16px 0 80px 0 !important; /* ~16–24px under arch bio */
+  }
+  .adimi-timeline__item {
+    padding-left: 16px !important; /* rail + node only — minimal left inset */
+    padding-right: 0 !important;
+    gap: 8px !important;
+  }
+  .adimi-timeline__rail {
+    left: 0 !important; /* flush to journey left edge */
+    top: 16px !important;
+    bottom: 80px !important;
+  }
+  .adimi-timeline__meta {
+    gap: 2px !important;
+    padding-top: 0 !important;
+  }
+  /* Months/years crushed by Webflow rem — hard px, readable on phone */
+  .adimi-timeline__meta .l1 {
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+    letter-spacing: 0.02em !important;
+    font-weight: 600 !important;
+  }
+  .adimi-timeline__meta .l1:last-child {
+    font-size: 15px !important;
+    letter-spacing: 0.06em !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+  }
+  .adimi-timeline__kicker {
+    font-size: 11px !important;
+  }
+  .adimi-timeline__card .p1 {
+    max-width: none !important;
+  }
+  .adimi-timeline__item.is-flagship .adimi-timeline__card {
+    padding: 1rem 0.95rem 1.15rem !important;
+  }
+  .adimi-arch-bio {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 20px !important; /* extra right clearance from scroll chrome */
+  }
+  .adimi-arch-bio__lead,
+  .adimi-arch-bio__body {
+    max-width: none !important;
+  }
+
+  /* —— Chrome: hamburger; theme/contact/lang live in the menu —— */
+  .header-logo {
+    top: 10px !important;
+    left: 8px !important;
+    width: 96px !important;
+    height: 96px !important;
+    will-change: opacity, transform, filter;
+    transition: none;
+  }
+  .header-logo.is-arch-hidden {
+    pointer-events: none !important;
+  }
+  /* Force mob ring visible — same GSAP spin as desktop (Slater / runtime guard) */
+  .header-logo .header-logo_bg.b-desk {
+    display: none !important;
+  }
+  .header-logo .header-logo_bg.b-mob {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    transform-origin: 50% 50% !important;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  .header-logo .header-logo_bg.b-mob svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform-origin: 50% 50% !important;
+    overflow: visible !important;
+  }
+  .header-nav {
+    top: 14px !important;
+    right: 14px !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+  }
+  .header-nav_list.f-mob {
+    display: flex !important;
+    justify-content: flex-end;
+    margin: 0 !important;
+  }
+  .header-nav_list.f-desk { display: none !important; }
+  .adimi-lang { display: none !important; }
+
+  .btn-menu {
+    position: relative !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    background: rgba(0,0,0,0.55) !important;
+    /* blur is expensive on mobile scroll — solid fill instead */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+  }
+  .btn-menu .btn-menu_label,
+  .btn-menu .l2,
+  .btn-menu .ico-24 { display: none !important; }
+  .btn-menu::before,
+  .btn-menu::after,
+  .btn-menu .adimi-burger-mid {
+    content: "";
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform .35s ease, top .35s ease, opacity .25s ease;
+  }
+  .btn-menu::before { top: 17px; }
+  .btn-menu::after { top: 29px; }
+  .btn-menu .adimi-burger-mid {
+    top: 23px;
+    content: none;
+    display: block !important;
+    width: auto;
+    left: 13px;
+    right: 13px;
+    pointer-events: none;
+  }
+  .btn-menu.is-open::before,
+  html.adimi-menu-open .btn-menu::before { top: 23px; transform: rotate(45deg); }
+  .btn-menu.is-open::after,
+  html.adimi-menu-open .btn-menu::after { top: 23px; transform: rotate(-45deg); }
+  .btn-menu.is-open .adimi-burger-mid,
+  html.adimi-menu-open .btn-menu .adimi-burger-mid {
+    opacity: 0 !important;
+    transform: scaleX(0) !important;
+  }
+
+  /* Full-viewport menu: links + tools only (no title header / bottom logo) */
+  .modal.menu,
+  .modal.menu .modal_c,
+  .modal.menu .modal_menu {
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+  .modal.menu .modal_menu {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding-top: calc(5.5rem + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .modal.menu .modal_menu_t {
+    display: none !important;
+  }
+  .modal.menu .modal_menu_b {
+    display: none !important;
+  }
+  .modal.menu .modal_menu_c,
+  .modal.menu .modal_menu_list {
+    overflow: visible !important;
+  }
+  .modal.menu .adimi-menu-tools {
+    position: relative !important;
+    flex-shrink: 0;
+    margin-top: 1.75rem !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .adimi-menu-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: min(100%, 22rem);
+    margin: 1.5rem auto 0;
+    padding: 0 1.25rem;
+  }
+  .adimi-menu-tools .adimi-theme-toggle {
+    width: auto;
+    min-width: min(100%, 14rem);
+    align-self: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.9rem 1.85rem !important;
+    border: 1.5px solid rgba(255,255,255,0.85) !important;
+    background: transparent !important;
+    color: #fff !important;
+  }
+  .adimi-menu-tools .adimi-theme-toggle:hover,
+  .adimi-menu-tools .adimi-theme-toggle:focus-visible {
+    border-color: var(--adimi-orange) !important;
+    color: var(--adimi-orange) !important;
+  }
+  .adimi-menu-tools .adimi-theme-toggle__label { font-size: 14px !important; }
+  .adimi-menu-tools .adimi-theme-toggle__ico { width: 18px !important; height: 18px !important; }
+  .adimi-menu-lang { display: flex; gap: 8px; justify-content: center; }
+  .adimi-menu-lang button {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: transparent;
+    color: #fff;
+    min-height: 44px;
+    min-width: 56px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .adimi-menu-lang button.is-active,
+  .adimi-menu-lang button:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: var(--adimi-orange);
+  }
+  /* Light menu: white controls vanish on --adimi-light — use ink */
+  html[data-adimi-theme="light"] .adimi-menu-tools .adimi-theme-toggle {
+    border-color: color-mix(in srgb, var(--adimi-ink) 70%, transparent) !important;
+    color: var(--adimi-ink) !important;
+  }
+  html[data-adimi-theme="light"] .adimi-menu-tools .adimi-theme-toggle:hover,
+  html[data-adimi-theme="light"] .adimi-menu-tools .adimi-theme-toggle:focus-visible {
+    border-color: var(--adimi-orange) !important;
+    color: var(--adimi-orange) !important;
+  }
+  html[data-adimi-theme="light"] .adimi-menu-lang button {
+    border-color: color-mix(in srgb, var(--adimi-ink) 40%, transparent) !important;
+    color: var(--adimi-ink) !important;
+    background: transparent !important;
+  }
+  html[data-adimi-theme="light"] .adimi-menu-lang button.is-active,
+  html[data-adimi-theme="light"] .adimi-menu-lang button:hover {
+    background: color-mix(in srgb, var(--adimi-ink) 8%, transparent) !important;
+    border-color: var(--adimi-orange) !important;
+    color: var(--adimi-ink) !important;
+  }
+  html[data-adimi-theme="light"] .modal.menu .modal_menu_list .h6,
+  html[data-adimi-theme="light"] .modal.menu .modal_menu_list .link {
+    color: var(--adimi-ink) !important;
+  }
+  .modal_menu_list a[aria-label="Select an Apartment"] { display: none !important; }
+
+  /*
+   * Hero — same desktop content/system.
+   * Only fix Webflow mobile collapses (hidden tabs, short img parent, rem crush).
+   */
+  #hero > .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  /* Same pin runway idea as desktop (~5.8× viewport); sticky frame stays one screen */
+  #hero .hero-scroll-area {
+    height: 580svh !important;
+    min-height: 580svh !important;
+    width: 100% !important;
+  }
+  #hero .hero-w {
+    height: 100svh !important;
+    width: 100% !important;
+    position: sticky !important;
+    top: 0 !important;
+    overflow: hidden !important;
+  }
+  #hero .hero-w_bg,
+  #hero .hero-w_bg_master,
+  #hero .hero-w_bg_master_img,
+  #hero .hero-w_bg [data-tab-content],
+  #hero .hero-w_bg .img-w {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+  }
+  #hero .hero-w_bg .hero-img,
+  #hero .hero-w_bg img.img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    max-width: none !important;
+  }
+  #hero .hero-s {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    /* Top clears burger only; sides stay tight (logo fades away) */
+    padding: 4.75rem 16px 3rem !important;
+    gap: 0.75rem !important;
+  }
+  #hero .hero-s > .u-48,
+  #hero .hero-s > .u-272.b-mob { display: none !important; }
+  #hero .hero-s > .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    grid-template-columns: none !important;
+  }
+  #hero .hero-s_logo,
+  #hero .hero-s_title,
+  #hero .hero-s_title.h5 {
+    grid-area: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  #hero .hero-s_logo { align-items: center !important; }
+  #hero .hero-s_logo .h1 {
+    font-size: clamp(48px, 14vw, 64px) !important;
+    line-height: 0.9 !important;
+    text-align: center !important;
+  }
+  #hero .hero-s_logo .a2 {
+    font-size: clamp(32px, 10vw, 44px) !important;
+    line-height: 1 !important;
+    text-align: center !important;
+  }
+  #hero .hero-s_logo_a {
+    margin-top: 0.3em !important;
+    margin-left: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+  #hero .hero-s > .grid:has(.hero-s_title) {
+    flex: 1 1 auto !important;
+  }
+  #hero .hero-s_title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.45rem !important;
+    text-align: center !important;
+  }
+  #hero .hero-s_title .a-left,
+  #hero .hero-s_title .a-right,
+  #hero .hero-s_title .a-role {
+    width: auto !important;
+    text-align: center !important;
+  }
+  #hero .hero-s_title .adimi-role-stack,
+  #hero .hero-s_title .a-role.adimi-role-stack {
+    gap: 0.4em !important;
+    max-width: calc(100vw - 32px) !important;
+    padding-inline: 0 !important;
+  }
+  #hero .hero-s_title.h5,
+  #hero .hero-s_title .span,
+  #hero .hero-s_title .a-role .span,
+  #hero .hero-s_title [data-i18n^="hero.role"],
+  #hero .hero-s_title .split-line,
+  #hero .hero-s_title .split-word,
+  #hero .hero-s_title .split-char {
+    /* Hard px floor — Webflow rem root makes rem sizes unreadable on phones */
+    font-size: clamp(30px, 8vw, 40px) !important;
+    line-height: 1.28 !important;
+    letter-spacing: 0.01em !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+  #hero .hero-s_b {
+    margin-top: 0 !important;
+    margin-bottom: 0.25rem !important;
+    display: flex !important;
+    visibility: visible !important;
+  }
+  #hero .btn-circle {
+    padding: 0.85rem 1.75rem !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    visibility: visible !important;
+  }
+  #hero .btn-circle .l1,
+  #hero .btn-circle .nav-item_label_text .l1 {
+    font-size: 14px !important;
+  }
+  /* Full-bleed photo + day/night + AIBITDEV stay in the first sticky frame */
+  #hero .hero-w_bg_master_img {
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+  #hero .hero-s {
+    height: 100% !important;
+    min-height: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /*
+   * Same bar↔text / text↔arrow spacing as desktop, but in px —
+   * Webflow mobile rem (~4px) crushed rem gaps so the bar still overlapped.
+   */
+  .adimi-scroll-chrome {
+    --adimi-scroll-gap: 18px;
+    --adimi-scroll-cue-clear: 44px;
+    right: 6px !important;
+    top: 16% !important;
+    bottom: 8% !important;
+    width: 24px !important;
+    gap: calc(var(--adimi-scroll-gap) + var(--adimi-scroll-cue-clear)) !important;
+  }
+  .s-bar-w {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    width: 24px !important;
+    min-height: 0 !important;
+  }
+  .s-bar_thumb {
+    width: 24px !important;
+  }
+  .s-down {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    gap: 10px !important;
+    transform: rotate(-90deg) !important;
+  }
+  /* Compact cue — Webflow rem units read oversized on mid/tablet widths */
+  .s-down .l2 {
+    font-size: 11px !important;
+    letter-spacing: 0.14em !important;
+  }
+  .s-down_arrow {
+    height: 8px !important;
+    width: auto !important;
+    aspect-ratio: 48 / 12 !important;
+    animation: adimi-scroll-arrow-bob 1.35s ease-in-out infinite;
+  }
+  .adimi-scroll-chrome {
+    --adimi-scroll-cue-clear: 28px;
+  }
+}
+
+/* Tablet band: full mobile chrome (no desktop/mobile hybrid) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .header-nav_list.f-desk {
+    display: none !important;
+  }
+  .header-nav_list.f-mob {
+    display: flex !important;
+  }
+  .header-logo .header-logo_bg.b-desk {
+    display: none !important;
+  }
+  .header-logo .header-logo_bg.b-mob {
+    display: block !important;
+  }
+  .header-logo {
+    width: 104px !important;
+    height: 104px !important;
+    top: 12px !important;
+    left: 12px !important;
+  }
+  #hero .hero-s_logo .h1 {
+    font-size: 56px !important;
+  }
+  #hero .hero-s_logo .a2 {
+    font-size: 42px !important;
+  }
+  #hero .hero-s_title [data-i18n^="hero.role"],
+  #hero .adimi-hero-roles .span {
+    font-size: 28px !important;
+  }
+  .adimi-scroll-chrome {
+    --adimi-scroll-gap: 12px;
+    --adimi-scroll-cue-clear: 32px;
+  }
+  .s-down {
+    gap: 10px !important;
+  }
+  .s-down .l2 {
+    font-size: 12px !important;
+    letter-spacing: 0.14em !important;
+  }
+  .s-down_arrow {
+    height: 9px !important;
+    width: auto !important;
+    aspect-ratio: 48 / 12 !important;
+  }
+}
+/* Contact modal — px layout (rem crushed by html{font-size:1vw} on mobile) */
+.adimi-contact-modal.modal,
+.adimi-contact-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 6000 !important;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px !important;
+  margin: 0 !important;
+  pointer-events: none;
+  background: transparent !important;
+  box-sizing: border-box !important;
+}
+.adimi-contact-modal.is-active,
+.adimi-contact-modal[data-active="true"] {
+  display: flex !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.adimi-contact-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, #0a0705 48%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+  pointer-events: auto;
+  opacity: 0;
+  will-change: opacity;
+}
+.adimi-contact-modal__dialog {
+  --adimi-glass-border: color-mix(in srgb, #fff 26%, transparent);
+  --adimi-glass-fill: linear-gradient(
+    155deg,
+    color-mix(in srgb, #fff 14%, transparent) 0%,
+    color-mix(in srgb, #140e0b 52%, transparent) 48%,
+    color-mix(in srgb, #1a120e 62%, transparent) 100%
+  );
+  --adimi-glass-shadow:
+    0 28px 90px color-mix(in srgb, #000 48%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #fff 6%, transparent);
+  position: relative;
+  z-index: 1;
+  width: min(540px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  max-height: min(90vh, 640px);
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  padding: 32px 22px 22px !important;
+  margin: 0 !important;
+  border-radius: 28px !important;
+  border: 1.5px solid var(--adimi-glass-border) !important;
+  background: var(--adimi-glass-fill) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  color: #fff;
+  box-shadow: var(--adimi-glass-shadow);
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.94);
+  transform-origin: 50% 40%;
+  will-change: transform, opacity;
+}
+.adimi-contact-modal__dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 12% -10%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--adimi-orange) 18%, transparent), transparent 50%);
+  opacity: 0.9;
+  z-index: 0;
+}
+.adimi-contact-modal__dialog > * {
+  position: relative;
+  z-index: 1;
+}
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-modal__backdrop,
+.adimi-contact-modal[data-active="true"]:not(.is-animating) .adimi-contact-modal__backdrop {
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-modal__dialog,
+.adimi-contact-modal[data-active="true"]:not(.is-animating) .adimi-contact-modal__dialog {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-card__eyebrow,
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-modal__close,
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-list > li {
+  opacity: 1;
+  transform: none;
+}
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-card__intro {
+  opacity: 0.7;
+  transform: none;
+}
+.adimi-contact-card__eyebrow,
+.adimi-contact-card__intro,
+.adimi-contact-modal__close,
+.adimi-contact-list > li {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-card__eyebrow { transition: opacity .45s cubic-bezier(0.25,1,0.5,1) .08s, transform .45s cubic-bezier(0.25,1,0.5,1) .08s; }
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-card__intro { transition: opacity .45s cubic-bezier(0.25,1,0.5,1) .14s, transform .45s cubic-bezier(0.25,1,0.5,1) .14s; }
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-modal__close { transition: opacity .4s cubic-bezier(0.25,1,0.5,1) .1s, transform .4s cubic-bezier(0.25,1,0.5,1) .1s; }
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-list > li:nth-child(1) { transition: opacity .45s cubic-bezier(0.25,1,0.5,1) .18s, transform .45s cubic-bezier(0.25,1,0.5,1) .18s; }
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-list > li:nth-child(2) { transition: opacity .45s cubic-bezier(0.25,1,0.5,1) .24s, transform .45s cubic-bezier(0.25,1,0.5,1) .24s; }
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-list > li:nth-child(3) { transition: opacity .45s cubic-bezier(0.25,1,0.5,1) .3s, transform .45s cubic-bezier(0.25,1,0.5,1) .3s; }
+.adimi-contact-modal.is-active:not(.is-animating) .adimi-contact-list > li:nth-child(4) { transition: opacity .45s cubic-bezier(0.25,1,0.5,1) .36s, transform .45s cubic-bezier(0.25,1,0.5,1) .36s; }
+@media (prefers-reduced-motion: reduce) {
+  .adimi-contact-modal__backdrop,
+  .adimi-contact-modal__dialog,
+  .adimi-contact-card__eyebrow,
+  .adimi-contact-card__intro,
+  .adimi-contact-modal__close,
+  .adimi-contact-list > li {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .adimi-contact-modal.is-active .adimi-contact-card__intro,
+  .adimi-contact-modal[data-active="true"] .adimi-contact-card__intro {
+    opacity: 0.72 !important;
+  }
+}
+html[data-adimi-theme="dark"] .adimi-contact-modal__dialog {
+  color: #fff;
+}
+html[data-adimi-theme="light"] .adimi-contact-modal__backdrop {
+  background: color-mix(in srgb, #17233b 28%, transparent);
+}
+html[data-adimi-theme="light"] .adimi-contact-modal__dialog {
+  --adimi-glass-border: color-mix(in srgb, var(--adimi-ink) 16%, transparent);
+  --adimi-glass-fill: linear-gradient(
+    155deg,
+    color-mix(in srgb, #fff 78%, transparent) 0%,
+    color-mix(in srgb, #e8f0f5 58%, transparent) 55%,
+    color-mix(in srgb, #d7e5ef 48%, transparent) 100%
+  );
+  --adimi-glass-shadow:
+    0 28px 90px color-mix(in srgb, #17233b 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, #fff 35%, transparent);
+  color: var(--adimi-ink);
+}
+html[data-adimi-theme="light"] .adimi-contact-modal__dialog::before {
+  background:
+    radial-gradient(120% 80% at 12% -10%, color-mix(in srgb, #fff 70%, transparent), transparent 55%),
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--adimi-orange) 14%, transparent), transparent 50%);
+}
+.adimi-contact-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color .28s ease, border-color .28s ease, background .28s ease;
+}
+.adimi-contact-modal__close:hover {
+  color: var(--adimi-orange);
+  border-color: color-mix(in srgb, var(--adimi-orange) 65%, transparent);
+  background: color-mix(in srgb, var(--adimi-orange) 12%, transparent);
+}
+.adimi-contact-card__eyebrow {
+  margin: 0 52px 0 0 !important;
+  font-size: clamp(28px, 7vw, 42px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+.adimi-contact-card__intro {
+  margin: 12px 0 22px !important;
+  font-size: 15px !important;
+  line-height: 1.45;
+}
+.adimi-contact-list {
+  display: grid !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.adimi-contact-list > li {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  width: 100% !important;
+  display: block !important;
+}
+.adimi-contact-list a {
+  color: inherit !important;
+  text-decoration: none !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 14px 16px !important;
+  margin: 0 !important;
+  min-height: 64px;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1.5px solid color-mix(in srgb, currentColor 22%, transparent) !important;
+  border-radius: 9999px !important;
+  background: color-mix(in srgb, currentColor 5%, transparent) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+  transition: border-color .28s ease, color .28s ease, background .28s ease, box-shadow .28s ease;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+}
+.adimi-contact-list a:hover {
+  color: var(--adimi-orange) !important;
+  border-color: color-mix(in srgb, var(--adimi-orange) 70%, transparent) !important;
+  background: color-mix(in srgb, var(--adimi-orange) 10%, transparent) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
+}
+html[data-adimi-theme="light"] .adimi-contact-list a {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent);
+}
+.adimi-contact-ico {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 999px !important;
+  border: 1.5px solid color-mix(in srgb, var(--adimi-orange) 45%, transparent);
+  background: color-mix(in srgb, var(--adimi-orange) 14%, transparent);
+  color: var(--adimi-orange);
+  overflow: hidden;
+}
+.adimi-contact-ico svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+  flex-shrink: 0;
+}
+.adimi-contact-copy {
+  display: grid !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  padding-right: 6px;
+}
+.adimi-contact-list .adimi-contact-label {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px !important;
+  opacity: 0.58;
+  line-height: 1.2 !important;
+  font-weight: 600;
+}
+.adimi-contact-list .adimi-contact-value {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  word-break: break-word;
+  font-weight: 500;
+}
+.modal_cta_c_logo,
+.modal_cta_desc .logo_symbol,
+.modal .form_block_list,
+.modal .form_block_b,
+.modal .form_success,
+.modal .form_error,
+.modal .w-form-done,
+.modal .w-form-fail,
+.modal [type="submit"],
+.modal a[href*="privacy"],
+.modal .social-cms_list {
+  display: none !important;
+}
+
+/* No peach/pink bleed in dark mode bottoms */
+html[data-adimi-theme="dark"] .landscape-cover,
+html[data-adimi-theme="dark"] .landscape-cover_bg,
+html[data-adimi-theme="dark"] .section.arch,
+html[data-adimi-theme="dark"] #journey,
+html[data-adimi-theme="dark"] .adimi-footer {
+  background-color: var(--adimi-dark) !important;
+}
+html[data-adimi-theme="light"] .landscape-cover_bg {
+  background-color: var(--adimi-light) !important;
+}
+</style><style id="adimi-hide-pins">.pins-cms,.pins-cms_list_item,.floating-tip,.floating-tips{display:none!important;visibility:hidden!important;pointer-events:none!important;}</style><div class="main-css"><div class="style-css w-embed"><style>
+  :root {
+    --dur-s: 0.4s;
+    --dur-m: 0.8s;
+    --dur-l: 1.2s;
+
+    --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-write: cubic-bezier(0.333, 0, 0.667, 1);
+
+    --_100svh: 100vh;
+  }
+
+  html {
+    font-size: 1vw;
+    background-color: var(--_colors---base-0--primary);
+  }
+</style></div><div class="style-css w-embed"><style>
+  /** -------------------------------------------------
+   * COMPONENTS
+   * ------------------------------------------------- */
+
+  /* btn */
+  [hover-btn] {
+    --btn-dur: var(--dur-m);
+    --btn-ease: var(--ease-in-out);
+
+    --btn-text-c: var(--_colors---base-1000--primary);
+    --btn-bg-t: 100%;
+    --btn-bg-br: 100%;
+
+    transition: var(--btn-dur) var(--btn-ease);
+
+    @media (min-width: 992px) {
+      &:hover,
+      [hover-btn-trigger]:hover & {
+        --btn-text-c: var(--_colors---base-0--primary);
+        --btn-bg-t: 0%;
+        --btn-bg-br: 0%;
+      }
+    }
+
+    [hover='text'] {
+      color: var(--btn-text-c);
+      transition: var(--btn-dur) var(--btn-ease);
+    }
+
+    .ico {
+      color: var(--btn-text-c);
+      transition: var(--btn-dur) var(--btn-ease);
+    }
+
+    [hover='bg'] {
+      inset: var(--btn-bg-t) 0% auto;
+      border-radius: var(--btn-bg-br);
+      transition: var(--btn-dur) var(--btn-ease);
+    }
+  }
+
+  /* nav-item / nav-item-l2 — dual-line text swap (all viewports) */
+  [hover-nav-item-l2],
+  [hover-nav-item] {
+    --nav-item-l2-dur: var(--dur-m);
+    --nav-item-l2-ease: var(--ease-out);
+
+    --nav-item-l2-text-1-y: 0%;
+    --nav-item-l2-text-1-o: 1;
+    --nav-item-l2-text-2: 100%;
+    --nav-item-l2-text-2-o: 0;
+
+    transition: var(--nav-item-l2-dur) var(--nav-item-l2-ease);
+
+    &:hover,
+    [hover-nav-item-l2-trigger]:hover &,
+    [hover-nav-item-trigger]:hover & {
+      --nav-item-l2-text-1-y: -100%;
+      --nav-item-l2-text-1-o: 0;
+      --nav-item-l2-text-2: 0%;
+      --nav-item-l2-text-2-o: 1;
+    }
+
+    [hover='text']:nth-child(1) {
+      transform: translateY(var(--nav-item-l2-text-1-y));
+      opacity: var(--nav-item-l2-text-1-o);
+      transition: var(--nav-item-l2-dur) var(--nav-item-l2-ease);
+    }
+
+    [hover='text']:nth-child(2) {
+      transform: translateY(var(--nav-item-l2-text-2));
+      opacity: var(--nav-item-l2-text-2-o);
+      transition: var(--nav-item-l2-dur) var(--nav-item-l2-ease);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [hover-nav-item-l2],
+    [hover-nav-item] {
+      --nav-item-l2-dur: 0.01ms;
+    }
+  }
+
+  /* img-card */
+  [hover-img-card] {
+    --card-dur: var(--dur-l);
+    --card-ease: var(--ease-out);
+
+    --img-sc: 1;
+
+    @media (min-width: 992px) {
+      &:hover {
+        --img-sc: 1.15;
+      }
+    }
+
+    [hover='img'] {
+      transform: scale(var(--img-sc));
+      transition: var(--card-dur) var(--card-ease);
+    }
+  }
+
+  /* apart-card */
+  [hover-apart-card] {
+    --apart-card-dur: 1.6s;
+    --apart-card-ease: var(--ease-out);
+
+    --shadow-o: 0;
+    --card-z: 0;
+
+    z-index: var(--card-z);
+
+    @media (min-width: 992px) {
+      &:hover {
+        --shadow-o: 1;
+        --card-z: 10;
+      }
+    }
+
+    [hover='shadow'] {
+      opacity: var(--shadow-o);
+      transition: opacity var(--apart-card-dur) var(--apart-card-ease);
+    }
+  }
+
+  /* social */
+  [hover-social] {
+    --social-dur: var(--dur-m);
+    --social-ease: var(--ease-out);
+
+    --social-ico-s: 1;
+
+    transition: var(--social-dur) var(--social-ease);
+
+    @media (min-width: 992px) {
+      &:hover,
+      [hover-social-trigger]:hover & {
+        --social-ico-s: 1.25;
+      }
+    }
+
+    [hover='ico'] {
+      scale: var(--social-ico-s);
+      transition: var(--social-dur) var(--social-ease);
+    }
+  }
+
+  /* group-items */
+  [data-hover-item] {
+    transition: opacity var(--dur-m) var(--ease-out);
+  }
+
+  [data-hover-group]:has([data-hover-item]:hover) {
+    [data-hover-item]:not(:hover):not(.is-active) {
+      opacity: 0.2;
+    }
+  }
+
+  /* pag_next/prev */
+  [data-slider='pag'] {
+    --pag-dur: var(--dur-m);
+    --pag-ease: var(--ease-out);
+
+    .pag_prev {
+      .ico-16 {
+        transform: translateX(calc(var(--_units---u-4) * 1));
+        transition: var(--pag-dur) var(--pag-ease);
+      }
+      &:hover {
+        .ico-16 {
+          transform: translateX(0);
+        }
+      }
+    }
+
+    .pag_next {
+      .ico-16 {
+        transform: translateX(calc(var(--_units---u-4) * -1));
+        transition: var(--pag-dur) var(--pag-ease);
+      }
+
+      &:hover {
+        .ico-16 {
+          transform: translateX(0);
+        }
+      }
+    }
+  }
+
+  /* lot-media-item */
+  [hover-media-item] {
+    --media-item-dur: var(--dur-s);
+    --media-item-ease: var(--ease-out);
+
+    --btn-o: 0;
+
+    &:hover {
+      --btn-o: 1;
+    }
+
+    [hover='btn'] {
+      opacity: var(--btn-o);
+      transition: var(--media-item-dur) var(--media-item-ease);
+    }
+  }
+
+  /* drop-down */
+  [data-select=''] {
+    --select-dur: var(--dur-m);
+    --select-ease: var(--ease-out);
+
+    --select-drop-down-o: 0;
+    --select-drop-down-s: 1.1;
+    --select-drop-down-y: var(--_units---u-32);
+
+    --select-btn-ico-r: 0deg;
+
+    &.is-open {
+      --select-drop-down-o: 1;
+      --select-drop-down-s: 1;
+      --select-drop-down-y: var(--_units---u-0);
+
+      --select-btn-ico-r: 180deg;
+
+      [data-select='drop-down'] {
+        pointer-events: auto;
+        transition: var(--select-dur) var(--select-ease);
+      }
+    }
+
+    [data-select='drop-down'] {
+      opacity: var(--select-drop-down-o);
+      scale: var(--select-drop-down-s);
+      transform: translateY(var(--select-drop-down-y));
+      pointer-events: none;
+      transition: none;
+    }
+
+    [data-select='btn'] {
+      --select-btn-dur: var(--dur-s);
+      --select-btn-ease: var(--ease-out);
+
+      --btn-ico-y: var(--_units---u-0);
+
+      &:hover {
+        --btn-ico-y: var(--_units---u-4);
+      }
+
+      [hover='ico'] {
+        rotate: var(--select-btn-ico-r);
+        transform: translateY(var(--btn-ico-y));
+        transition: var(--select-btn-dur) var(--select-btn-ease);
+      }
+    }
+  }
+
+  /* select-item */
+  [hover-select-item] {
+    --select-item-dur: var(--dur-s);
+    --select-item-ease: var(--ease-out);
+
+    --item-c: var(--_colors---other--transparent);
+    --item-text-c: var(--_colors---base-1000--primary);
+
+    background-color: var(--item-c);
+    transition: var(--select-item-dur) var(--select-item-ease);
+
+    &:hover {
+      --item-c: var(--_colors---base-1000--bg);
+    }
+
+    &.is-active {
+      --item-c: var(--_colors---base-1000--primary);
+      --item-text-c: var(--_colors---base-0--primary);
+
+      pointer-events: none;
+    }
+
+    [hover='text'] {
+      color: var(--item-text-c);
+      transition: var(--select-item-dur) var(--select-item-ease);
+    }
+  }
+
+  /* amen-tab */
+  .amen-tab {
+    transition: var(--dur-s) var(--ease-out);
+
+    opacity: 0.4;
+
+    @media (min-width: 992px) {
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  [hover-pin] {
+    --pin-dur: var(--dur-m);
+    --pin-ease: var(--ease-out);
+
+    --pin-bg-s: var(--6px);
+    --pin-ico-s: 0;
+    --pin-ico-r: 45deg;
+    --pin-clip: visible;
+
+    overflow: var(--pin-clip);
+
+    &:hover,
+    [hover-pin-trigger]:hover & {
+      --pin-bg-s: var(--32px);
+      --pin-ico-s: 1;
+      --pin-ico-r: 225deg;
+      --pin-clip: clip;
+    }
+
+    [hover='bg'] {
+      width: var(--pin-bg-s);
+      height: var(--pin-bg-s);
+      transition: var(--pin-dur) var(--pin-ease);
+    }
+
+    [hover='ico'] {
+      scale: var(--pin-ico-s);
+      rotate: var(--pin-ico-r);
+      transition: var(--pin-dur) var(--pin-ease);
+    }
+  }
+
+  /* marquee-css */
+  [data-marquee-css] {
+    [data-marquee-css='track'] {
+      will-change: transform;
+      animation: marquee 32s linear infinite reverse;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  .floating-tip {
+    visibility: hidden;
+
+    .floating-tip-card {
+      scale: 0.75;
+      opacity: 0;
+      transform: translateX(var(--tip-x, 0%)) translateY(-50%);
+      transition: var(--dur-s) var(--ease-in);
+
+      --tip-x: var(--32px);
+    }
+
+    &.is-active {
+      visibility: visible;
+
+      .floating-tip-card {
+        scale: 1;
+        opacity: 1;
+        transition: var(--dur-m) var(--ease-out);
+      }
+    }
+
+    &.is-left {
+      .floating-tip-card {
+        --tip-x: calc(-100% - var(--16px));
+      }
+    }
+  }
+
+  [hover-tab] {
+    opacity: 0.3;
+    transition: var(--dur-s) var(--ease-out);
+
+    @media (min-width: 992px) {
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    &.is-active {
+      opacity: 1;
+      pointer-events: none;
+    }
+  }
+
+  .hero-s_tabs_divider {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 50%, rgba(255, 255, 255, 0) 100%);
+    background-size: 200% 100%;
+    background-position: 100% 0%;
+    transition: var(--dur-m) var(--ease-in-out);
+
+    &.is-day {
+      background-position: 100% 0%;
+    }
+
+    &.is-night {
+      background-position: 0% 0%;
+    }
+  }
+
+  [data-s-bar] {
+    --progress: 0%;
+
+    [data-s-bar-thumb] {
+      top: var(--progress);
+    }
+
+    [data-s-bar-fill] {
+      clip-path: rect(0% 100% calc(var(--progress) - var(--24px)) 0%);
+    }
+
+    [data-s-bar-track] {
+      clip-path: rect(calc(var(--progress) + var(--24px)) 100% 100% 0%);
+    }
+  }
+
+  @media (min-width: 992px) {
+    .lot-s_info_header {
+      transition: var(--dur-m) var(--ease-out);
+
+      &.is-top {
+        transition: var(--dur-l) var(--ease-in-out);
+      }
+    }
+
+    .lot-s_info_line {
+      transition: var(--dur-l) var(--ease-in-out);
+
+      &.is-top {
+        transition: var(--dur-s) var(--ease-out);
+      }
+    }
+  }
+
+  [data-reset] {
+    transition: var(--dur-s) var(--ease-out);
+
+    &.is-disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+  }
+
+  [data-theme] {
+    .l1,
+    .l2,
+    .h6,
+    .logo,
+    .header-logo_bg,
+    .s-down_arrow,
+    .s-bar_track,
+    .s-bar_fill {
+      transition: none !important;
+      color: #fff !important;
+    }
+  }
+  .header-logo,
+  .header-nav,
+  .s-bar-w,
+  [data-theme].header-logo,
+  [data-theme].header-nav,
+  [data-theme].s-bar-w {
+    --_colors---base-1000--primary: #fff !important;
+    color: #fff !important;
+  }
+</style></div><div class="style-css w-embed"><style>
+  /** -------------------------------------------------
+   * MASKS
+   * ------------------------------------------------- */
+
+  .arch-intro-s_bg_l,
+  .arch-intro-s_bg_r {
+    clip-path: inset(50% 50% 50% 500%);
+  }
+
+  .cookies_card,
+  .floating-tip-card,
+  .filter_select_drop-down,
+  .apart-card_shadow {
+    box-shadow:
+      0 224px 63px 0 rgba(0, 0, 0, 0),
+      0 143px 57px 0 rgba(0, 0, 0, 0.01),
+      0 81px 48px 0 rgba(0, 0, 0, 0.04),
+      0 36px 36px 0 rgba(0, 0, 0, 0.07),
+      0 9px 20px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  @media (min-width: 992px) {
+    .lot-s_info_t {
+      mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 5.29%, #fff 84.62%, rgba(255, 255, 255, 0) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 5.29%, #fff 84.62%, rgba(255, 255, 255, 0) 100%);
+    }
+  }
+
+  .contact-s_map_pin_c {
+    --offset-y: calc(100% - var(--8px));
+    --tail-l: calc(100% - (var(--16px) + var(--2px) + var(--16px)));
+    --tail-c: calc(100% - (var(--16px) + var(--2px) + (var(--16px) / 2)));
+    --tail-r: calc(100% - (var(--16px) + var(--2px)));
+
+    clip-path: polygon(0% 0%, 100% 0%, 100% var(--offset-y), var(--tail-r) var(--offset-y), var(--tail-c) 100%, var(--tail-l) var(--offset-y), 0% var(--offset-y));
+  }
+
+  [data-preloader] {
+    --arch-w: 36vw;
+    --arch-h: calc(var(--arch-w) / (560 / 2592));
+    --arch-y: 100vh;
+
+    mask-image: linear-gradient(white, white), linear-gradient(white, white), linear-gradient(white, white), url('/assets/images/preloader_arch-l.svg');
+    mask-size:
+      calc(50% - (var(--arch-w) / 2) + 2px) 100%,
+      calc(var(--arch-w) + 4px) calc(var(--arch-y) + 2px),
+      calc(50% - (var(--arch-w) / 2) + 2px) 100%,
+      var(--arch-w) var(--arch-h);
+    mask-repeat: no-repeat;
+    mask-position:
+      left top,
+      center top,
+      right top,
+      center var(--arch-y);
+    mask-composite: add;
+    -webkit-mask-composite: source-over;
+  }
+</style></div><div class="style-css w-embed"><style>
+  /** -------------------------------------------------
+   * INITIALS
+   * ------------------------------------------------- */
+
+  [data-parallax='img'],
+  [data-parallax='img-out'],
+  [data-scroll-reveal='a'],
+  [data-scroll-reveal='h'],
+  [data-scroll-reveal='p'],
+  [data-scroll-reveal='slide'],
+  [data-scroll-reveal='ctn'] {
+    will-change: transform;
+  }
+
+  .split-line,
+  .split-word,
+  .split-char {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  .split-line-mask,
+  .split-word-mask,
+  .split-char-mask {
+    display: inline-block;
+    line-height: inherit;
+    vertical-align: top;
+  }
+
+  .header,
+  .modal {
+    padding-right: var(--scrollbar-width, 0px);
+  }
+
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 0px white inset !important;
+    -webkit-text-fill-color: var(--_colors---base-1000--100) !important;
+    background-clip: text !important;
+  }
+
+  .a1,
+  .a2 {
+    .split-char {
+      padding-left: var(--_units---u-160);
+      padding-right: var(--_units---u-160);
+      margin-left: calc(var(--_units---u-160) * -1);
+      margin-right: calc(var(--_units---u-160) * -1);
+      padding-top: var(--_units---u-32);
+      padding-bottom: var(--_units---u-32);
+      margin-top: calc(var(--_units---u-32) * -1);
+      margin-bottom: calc(var(--_units---u-32) * -1);
+    }
+  }
+
+  @media (max-width: 991px) {
+    .input_field.l1 {
+      font-size: calc(16rem / var(--_special-units---scale-ratio));
+    }
+  }
+
+  .loc-w_clouds .marquee_list_item:nth-child(even) {
+    transform: scaleY(-1);
+  }
+</style></div></div><div class="landscape-cover"><div class="landscape-cover_img"><img loading="eager" src="/assets/images/6a068da7ad91b057365bf974_landscape.svg" alt="" class="img contain"/></div><div class="landscape-cover_bg"></div></div><div data-master-preloader="" class="master-preloader theme_on-dark"></div><div data-preloader="" class="preloader theme_on-dark"><div class="adimi-preloader-mark" aria-hidden="true"><div class="adimi-preloader-mark__logo"></div></div><div class="adimi-preloader-load" aria-hidden="true"><div class="adimi-preloader-load__track"><div class="adimi-preloader-load__bar"></div></div></div><div class="preloader_ctn"><div class="preloader_t"><div class="u-48"></div><div class="s_logo"><div data-part="ctn" class="logo_symbol ico-48"><div class="logo w-embed"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="img contain" style="width:100%;height:100%;object-fit:contain" /></div></div></div></div><div class="preloader_c"><div class="grid"><div class="preloader_title-l"><div data-part="h" class="c1 a-center"><span data-i18n="arch.algeria">Work</span></div></div><div class="preloader_logo"><div data-part="h" class="h3 a-center">Adimi<br/>Aimen</div><div class="preloader_logo_a"><div data-part="a" class="a2 preloader_a a-center">Engineer</div></div></div><div class="preloader_title-r"><div data-part="h" class="c1 a-center"><span data-i18n="arch.portfolio">Progress</span></div></div></div></div><div class="preloader_b"><div class="grid"><div class="s_title"><div data-part="line" class="preloader_progress"><div class="preloader_progress_fill"><div class="preloader_progress_track"></div></div></div><div class="u-32"></div><p data-part="p" class="l1 a-center">Adimi Aimen<br/>Software Engineer.</p></div></div><div class="u-48"></div></div></div><div class="preloader_bg_arch"><div class="preloader_bg_arch_is-1"></div><div class="preloader_bg_arch_is-2"></div></div><div class="preloader_bg"><div class="preloader_bg_a"><img src="/assets/images/6a2311bd477167bbc41c9c03_e22485744735d6f17214f25b6157e9b5_preloader_bg.svg" loading="eager" alt="" class="img"/></div><div class="preloader_bg_decor"><div data-wf--decor--variant="large" class="decor"><div class="frame_l-tb w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="50%"
+    y1="0%"
+    x2="50%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_lt w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="100%"
+    x2="100%"
+    y2="0%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_t-lr w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="50%"
+    x2="100%"
+    y2="50%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_rt w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="0%"
+    x2="100%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_r-tb w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="50%"
+    y1="0%"
+    x2="50%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_rb w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="100%"
+    x2="100%"
+    y2="0%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_b-lr w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="50%"
+    x2="100%"
+    y2="50%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_lb w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="0%"
+    x2="100%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div></div></div></div></div><div data-cookies="" class="cookies"><div class="cookies_c"><div class="grid"><div id="w-node-a93c3093-e77a-7926-27af-e0a2d9898e16-d9898e13" class="cookies_card"><div class="cookies_card_t"><div class="l1 reg b-mob">Cookies</div><div class="cookies_card_title b-desk"><div class="a1 a-center">Cookies</div></div></div><div class="cookies_card_b"><div class="l1 a-center mob_a-left">This website uses cookies to ensure you get the best experience on website.</div><div class="u-24"></div><div class="cookies_card_btn-list"><a data-cookies="accept" aria-label="Accept" hover-link="" href="#" class="link w-inline-block"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6">Accept</div></div><div class="link_label_text is-2"><div hover="text" class="h6">Accept</div></div></div></a><div class="h6">/</div><a data-cookies="decline" aria-label="Decline" hover-link="" href="#" class="link w-inline-block"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6">Decline</div></div><div class="link_label_text is-2"><div hover="text" class="h6">Decline</div></div></div></a></div></div><div class="card_decor"><div data-wf--decor--variant="med" class="decor"><div class="frame_l-tb w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="50%"
+    y1="0%"
+    x2="50%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_lt w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="100%"
+    x2="100%"
+    y2="0%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_t-lr w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="50%"
+    x2="100%"
+    y2="50%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_rt w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="0%"
+    x2="100%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_r-tb w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="50%"
+    y1="0%"
+    x2="50%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_rb w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="100%"
+    x2="100%"
+    y2="0%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_b-lr w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="50%"
+    x2="100%"
+    y2="50%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div><div class="frame_lb w-variant-db77920b-274b-9558-1ced-34e87f5b7d94 w-embed"><svg
+  width="100%"
+  height="100%"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <line
+    x1="0%"
+    y1="0%"
+    x2="100%"
+    y2="100%"
+    stroke-width="1"
+    stroke="var(--adimi-pl-line, #fff)"
+    vector-effect="non-scaling-stroke"
+  />
+</svg></div></div></div></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg b-desk w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="adimi-logo-circle-desk" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
+  </defs>
+  <text font-size="11" letter-spacing="1.8" fill="currentColor" font-family="Maison Neue, sans-serif" font-weight="600">
+    <textPath href="#adimi-logo-circle-desk" startOffset="0%" textLength="289" lengthAdjust="spacing">Flutter · Android · Backend · Flutter · Android · Backend ·</textPath>
+  </text>
+</svg></div><div class="header-logo_bg b-mob w-embed"><svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="adimi-logo-circle-mob" d="M 40,40 m -31,0 a 31,31 0 1,1 62,0 a 31,31 0 1,1 -62,0" />
+  </defs>
+  <text font-size="8.4" letter-spacing="1.2" fill="currentColor" font-family="Maison Neue, sans-serif" font-weight="600">
+    <textPath href="#adimi-logo-circle-mob" startOffset="0%" textLength="195" lengthAdjust="spacing">Flutter · Android · Backend · Flutter · Android · Backend ·</textPath>
+  </text>
+</svg></div></a><div data-theme="" class="header-nav"><div class="header-nav_list f-mob"><div hover-nav-item-l2-trigger="" data-modal-menu-btn="mob" class="btn-menu" data-adimi-burger><span class="adimi-burger-mid" aria-hidden="true"></span><div class="btn-menu_label is-active"><a hover-nav-item-l2="" aria-label="Menu" href="#" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l2" data-i18n="nav.menu">Menu</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l2" data-i18n="nav.menu">Menu</div></div></div></a></div><div class="btn-menu_label"><a hover-nav-item-l2="" aria-label="Close" href="#" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l2" data-i18n="nav.close">Close</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l2" data-i18n="nav.close">Close</div></div></div></a></div><div class="ico-24"><div class="ico"><div data-ico-menu="is-1" class="ico w-embed"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.5 19C13.5 19.8284 12.8284 20.5 12 20.5C11.1716 20.5 10.5 19.8284 10.5 19C10.5 18.1716 11.1716 17.5 12 17.5C12.8284 17.5 13.5 18.1716 13.5 19Z" fill="currentColor"/>
+<path d="M13.5 12C13.5 12.8284 12.8284 13.5 12 13.5C11.1716 13.5 10.5 12.8284 10.5 12C10.5 11.1716 11.1716 10.5 12 10.5C12.8284 10.5 13.5 11.1716 13.5 12Z" fill="currentColor"/>
+<path d="M13.5 5C13.5 5.82843 12.8284 6.5 12 6.5C11.1716 6.5 10.5 5.82843 10.5 5C10.5 4.17157 11.1716 3.5 12 3.5C12.8284 3.5 13.5 4.17157 13.5 5Z" fill="currentColor"/>
+</svg>
+</div><div data-ico-menu="is-2" class="ico ia-2 w-embed"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.5 19C13.5 19.8284 12.8284 20.5 12 20.5C11.1716 20.5 10.5 19.8284 10.5 19C10.5 18.1716 11.1716 17.5 12 17.5C12.8284 17.5 13.5 18.1716 13.5 19Z" fill="currentColor"/>
+<path d="M13.5 12C13.5 12.8284 12.8284 13.5 12 13.5C11.1716 13.5 10.5 12.8284 10.5 12C10.5 11.1716 11.1716 10.5 12 10.5C12.8284 10.5 13.5 11.1716 13.5 12Z" fill="currentColor"/>
+<path d="M13.5 5C13.5 5.82843 12.8284 6.5 12 6.5C11.1716 6.5 10.5 5.82843 10.5 5C10.5 4.17157 11.1716 3.5 12 3.5C12.8284 3.5 13.5 4.17157 13.5 5Z" fill="currentColor"/>
+</svg>
+</div></div></div></div></div><div class="header-nav_list f-desk"><button type="button" class="adimi-theme-toggle adimi-theme-toggle--pill" data-adimi-theme-toggle hover-nav-item-l2="" aria-label="Toggle color mode"><span data-when="dark" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span></span><span data-when="light" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span></span></button><div class="u-24"></div><a data-modal-cta-btn="book-a-call" aria-label="Get in touch" hover-nav-item-l2="" href="#" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l2" data-i18n="nav.contact">Get in touch</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l2" data-i18n="nav.contact">Get in touch</div></div></div></a></div></div><div class="adimi-scroll-chrome"><div data-theme="" class="s-bar-w"><div data-s-bar="" class="s-bar"><div data-s-bar-thumb="" class="s-bar_thumb"><div data-s-bar-label="" class="l1 a-center">00</div></div><div data-s-bar-fill="" class="s-bar_fill"></div><div data-s-bar-track="" class="s-bar_track"></div></div></div><div data-theme="" class="s-down"><div class="s-down_arrow w-embed"><svg width="100%" height="100%" viewBox="0 0 48 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7.36533 3C7.10389 3.54701 6.85117 4.02564 6.60716 4.4359C6.34572 4.84615 6.09299 5.18804 5.84899 5.46154L45 5.46154L45 6.53846L5.84899 6.53846C6.09299 6.82906 6.34572 7.17949 6.60716 7.58974C6.85117 8 7.10389 8.47009 7.36533 9L6.45029 9C5.35226 7.75214 4.20193 6.82906 2.99932 6.23077L2.99932 5.76923C4.20193 5.18804 5.35226 4.26496 6.45029 3L7.36533 3Z" fill="currentColor"/>
+</svg></div><div class="l2" data-i18n="nav.scroll">Scroll</div></div></div></div><section id="hero" class="section clip theme_on-color"><div class="container"><div class="hero-scroll-area"><div data-tabs-hero="" class="hero-w"><div class="hero-s"><div class="u-48"></div><div class="u-272 b-mob"></div><div class="grid"><div class="hero-s_logo"><h1 data-prevent-flicker="" data-scroll-reveal="h" class="h1 a-center">Adimi <br/>Aimen</h1><div class="hero-s_logo_a"><h2 data-prevent-flicker="" data-scroll-reveal="a" class="a2">Abderrahmane</h2></div></div></div><div class="u-48"></div><div class="grid"><h3 class="hero-s_title h5 adimi-hero-roles"><div class="adimi-role-stack" data-prevent-flicker=""><span class="span" data-i18n="hero.role.1">Software Engineer</span><span class="span" data-i18n="hero.role.2">Native &amp; Cross-Platform Mobile Development</span><span class="span" data-i18n="hero.role.3">Flutter · Android · Backend</span></div></h3><div class="adimi-hero-tabs-sr" aria-hidden="true"><div class="hero-s_tabs_divider" aria-hidden="true"></div><a hover-tab="" tabindex="-1" aria-hidden="true" data-tab-trigger="day" href="#" class="nav-item w-inline-block is-active"><span data-i18n="hero.day">by day</span></a><a hover-tab="" tabindex="-1" aria-hidden="true" data-tab-trigger="night" href="#" class="nav-item w-inline-block"><span data-i18n="hero.night">by night</span></a></div></div><div class="hero-s_b"><div data-prevent-flicker="" data-scroll-reveal="ctn" class="hero-s_btn"><div class="e-auto"><div hover-btn-circle="" data-magnetic-btn="" hover-nav-item-l2-trigger="" class="btn-circle"><div data-magnetic-inner="" class="btn-circle_label"><a hover-nav-item-l2="" aria-label="aibitdev.com" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l1" data-i18n="hero.cta">aibitdev.com</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l1" data-i18n="hero.cta">aibitdev.com</div></div></div></a></div><div class="btn-circle_bg w-embed"><svg data-circle viewBox="0 0 208 208" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <circle data-arc cx="104" cy="104" r="103.5" stroke="currentColor" stroke-width="1" fill="none" transform="rotate(-150 104 104)" />
+  <circle data-arc cx="104" cy="104" r="103.5" stroke="currentColor" stroke-width="1" fill="none" transform="rotate(30 104 104)" />
+
+  <circle cx="104" cy="104" r="103.5" stroke="var(--_colors---base-1000--line)" stroke-width="1" fill="none" />
+</svg></div><a aria-label="aibitdev.com" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer" class="btn-circle_link w-inline-block"></a></div></div></div></div></div><div class="hero-w_bg"><div class="hero-w_bg_master"><div class="hero-w_bg_master_img"><div data-tab-content="day" class="hero-w_bg_master_img_day"><div data-tab="img" class="img-w h-auto"><img loading="eager" fetchpriority="high" decoding="async" src="/assets/images/hero-desk-day-opt.webp" alt="" class="img h-auto hero-img"/></div></div><div data-tab-content="night" class="hero-w_bg_master_img_night"><div data-tab="img" class="img-w h-auto"><img loading="lazy" decoding="async" src="/assets/images/hero-desk-night-opt.webp" alt="" class="img h-auto hero-img"/></div></div><div class="img-over-grad from-top _100vh"></div><div class="img-over-grad from-bot bot _6x"></div><div class="img-over-grad from-bot bot _6x"></div></div></div></div><div class="hero_themes"><div data-bg="color" class="hero_themes_color"></div><div data-bg="light" class="hero_themes_light"></div></div></div></div></div></section><section class="section arch clip theme_on-brand"><div class="container"><div class="benefits-intro-w"><div class="benefits-intro-s"><div class="benefits-intro-s_title"><div class="benefits-intro-s_title_svg b-desk w-embed"><svg viewBox="0 0 1600 1600" width="100%" height="100%">
+  <defs>
+    <path id="circle-desk" d="M 800,800 m -720,0 a 720,720 0 1,1 1440,0 a 720,720 0 1,1 -1440,0" />
+  </defs>
+  <text data-circle-text class="h4" text-anchor="middle" fill="currentColor" font-weight="700">
+    <textPath href="#circle-desk" startOffset="25%" data-i18n="arch.circle">The journey that shaped me</textPath>
+  </text>
+</svg></div><div class="benefits-intro-s_title_svg b-mob w-embed"><svg viewBox="0 0 416 416" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <path id="circle-mob" d="M 208,208 m -178,0 a 178,178 0 1,1 356,0 a 178,178 0 1,1 -356,0" />
+  </defs>
+  <text data-circle-text class="h4" text-anchor="middle" fill="currentColor"><textPath href="#circle-mob" startOffset="25%" data-i18n="arch.circle">The journey that shaped me</textPath></text>
+</svg>
+</div></div><div class="adimi-arch-bio" data-adimi-arch-bio>
+  <p class="adimi-arch-bio__eyebrow" data-i18n="arch.bio.eyebrow">About</p>
+  <p class="adimi-arch-bio__lead" data-i18n="arch.bio.lead">Software engineer focused on mobile — Flutter, Kotlin, backend systems, and SaaS products.</p>
+  <div class="adimi-arch-bio__rule" aria-hidden="true"></div>
+  <div class="adimi-arch-bio__body">
+    <p data-i18n="arch.bio.p1">I build across healthcare, food delivery, e-commerce, and more — owning work from implementation through delivery with international clients and teams.</p>
+    <p data-i18n="arch.bio.p2">Through AIBITDEV I run an independent practice. Mechatronics Engineering shaped how I think about systems; years in game development sharpened client delivery. Fluent in Arabic, English, and French — open to collaborations.</p>
+  </div>
+  <div class="adimi-arch-bio__social" role="list">
+    <a class="adimi-arch-bio__btn adimi-arch-bio__btn--primary" role="listitem" href="https://www.linkedin.com/in/aimen-abderrahmane-adimi/" target="_blank" rel="noopener noreferrer">
+      <span class="adimi-arch-bio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M6.94 8.5H4.25V19.1h2.69V8.5zM5.6 4.1a1.56 1.56 0 1 0 0 3.12 1.56 1.56 0 0 0 0-3.12zM19.75 19.1h-2.68v-5.16c0-1.23-.02-2.81-1.71-2.81-1.71 0-1.97 1.34-1.97 2.72v5.25H10.7V8.5h2.58v1.45h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13V19.1z" fill="currentColor"/></svg></span>
+      <span data-i18n="arch.social.linkedin">LinkedIn</span>
+    </a>
+    <a class="adimi-arch-bio__btn" role="listitem" href="https://wa.me/213553781225" target="_blank" rel="noopener noreferrer">
+      <span class="adimi-arch-bio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12.04 2c-5.5 0-9.96 4.45-9.96 9.93 0 1.75.46 3.45 1.34 4.95L2 22l5.3-1.38a10 10 0 0 0 4.74 1.2h.01c5.5 0 9.96-4.45 9.96-9.93C22.01 6.45 17.55 2 12.04 2zm5.78 14.24c-.24.68-1.4 1.25-1.94 1.33-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.51c.24-.4.53-.5.73-.5h.53c.17 0 .4-.06.62.47.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.28.29-.12.56.16.28.7 1.15 1.5 1.86 1.03.91 1.9 1.2 2.17 1.33.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z" fill="currentColor"/></svg></span>
+      <span data-i18n="arch.social.whatsapp">WhatsApp</span>
+    </a>
+  </div>
+</div></div></div></div></section>
+<section data-bg="light" class="section z-2 theme_on-brand" id="journey">
+  <div class="container">
+    <div class="adimi-timeline" data-adimi-timeline>
+      <div class="adimi-timeline__rail" aria-hidden="true">
+        <div class="adimi-timeline__rail-track"></div>
+        <div class="adimi-timeline__rail-progress" data-timeline-progress></div>
+      </div>
+
+      <article class="adimi-timeline__item is-flagship" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2026</span><span class="l1" data-i18n="month.oct">October</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.aibitdev.kicker">Independent practice</span></p>
+          <h3 class="h2"><a class="adimi-ext-link" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer">AIBITDEV</a></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/aibitdev-opt.webp" alt="AIBITDEV brand and product surfaces" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.aibitdev.body">The idea took shape in 2025 — the same year I registered as an Algerian auto-entrepreneur. Early 2026, AIBITDEV became an INAPI-registered brand for my independent software engineering practice. Still an auto-entrepreneur; the brand is how I present the work.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item is-flagship" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2026</span><span class="l1" data-i18n="month.jun">June</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.tcg.kicker">Mobile Application Development</span></p>
+          <h3 class="h2">TCG Maker</h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/tcg-maker-opt.webp" alt="TCG Maker multi-game trading card creator — Yu-Gi-Oh! and Pokémon editions" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.tcg.body">TCG Maker was a multi-game trading card creation project for an international client — two editions (Yu-Gi-Oh! Card Maker and Pokémon Card Maker) on a shared foundation with game-specific customization. I built the interactive card editor (layouts, artwork, borders, attributes, abilities, attacks), plus card management, quick actions, and JSON import. The Yu-Gi-Oh! edition shipped on Google Play; Pokémon followed as a second flavour. Vision: an all-in-one TCG platform spanning multiple games and anime universes.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item is-flagship" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2026</span><span class="l1" data-i18n="month.feb">February</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.clinyxa.kicker">Healthcare SaaS</span></p>
+          <h3 class="h2"><a class="adimi-ext-link" href="https://www.clinyxa.com/" target="_blank" rel="noopener noreferrer">Clinyxa</a></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/clinyxa-opt.webp" alt="Clinyxa coming soon" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.clinyxa.body">A medical services and appointments platform for Algeria — patient Flutter app, doctor web platform, nursing home-consultation platform, medical records, reminders, blood-donation features, document sharing, and safety-related capabilities. Delivered in roughly four months. Preparing for launch while paperwork is completed.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2025</span><span class="l1" data-i18n="month.mar">March</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.auto.kicker">Professional structure</span></p>
+          <h3 class="h2"><span data-i18n="tl.auto.title">Auto-entrepreneur</span></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/auto-entrepreneur-opt.webp" alt="Independent professional workspace" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.auto.body">Registered as an Algerian auto-entrepreneur and treated independent software engineering more seriously — cross-platform Flutter, web, backend, and product delivery with a clearer professional frame. This is also when the AIBITDEV idea began.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item is-wide" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2023–2025</span><span class="l1" data-i18n="month.apr">April</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.exp.kicker">Expansion years</span></p>
+          <h3 class="h2"><span data-i18n="tl.exp.title">Broadening the toolbox</span></h3>
+          <div class="adimi-timeline__gallery">
+            <figure>
+              <div class="adimi-timeline__shot">
+                <img src="/assets/images/timeline/sbn-store-opt.webp" alt="SBN Store e-commerce platform" class="img" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="l1"><span data-i18n="tl.exp.cap1">SBN Store — car spare parts e-commerce; up to ~4,000 products, ~2,000 updates from a single Excel invoice.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="adimi-timeline__shot">
+                <img src="/assets/images/timeline/web-expansion-opt.webp" alt="Web and product work" class="img" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="l1"><span data-i18n="tl.exp.cap2">Web / React product work and client sites (incl. Electro Team).</span></figcaption>
+            </figure>
+            <figure>
+              <div class="adimi-timeline__shot">
+                <img src="/assets/images/timeline/flutter-apps-opt.webp" alt="Mobile application work" class="img" loading="lazy" decoding="async" />
+              </div>
+              <figcaption class="l1"><span data-i18n="tl.exp.cap3">Flutter and mobile experiments alongside web delivery.</span></figcaption>
+            </figure>
+          </div>
+          <p class="p1"><span data-i18n="tl.exp.body">Web, React, Flutter, HTML/CSS/JS projects, freeCodeCamp certificates, a first personal portfolio, and client websites — including Electro Team. Breadth over a dump of every experiment.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item is-flagship" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2023</span><span class="l1" data-i18n="month.may">May</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.swima.kicker">Food-delivery SaaS</span></p>
+          <h3 class="h2">SWIMA</h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/swima-opt.webp" alt="SWIMA food delivery application" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.swima.body">Food-delivery SaaS for a local Algerian client — mobile app, web app, OpenStreetMap, Cloudflare Workers, serverless APIs. Engineering delivery completed; the client was ultimately unable to market it successfully.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item is-flagship" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2022–2023</span><span class="l1" data-i18n="month.jun">June</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.kom.kicker">Professional Android</span></p>
+          <h3 class="h2">KOMSAKOM</h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/komsakom-opt.webp" alt="KOMSAKOM marketplace application" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.kom.body">SaaS marketplace in KKTC (Sahibinden-class ambition). Joined as junior Android developer (Kotlin), took greater ownership after the senior developer’s departure, was promoted, and worked internationally under a company-arranged work permit. Project later discontinued due to poor management.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2022</span><span class="l1" data-i18n="month.jul">July</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.grad.kicker">Graduation</span></p>
+          <h3 class="h2"><span data-i18n="tl.grad.title">Mechatronics Engineering</span></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/mechatronics-fyp-opt.webp" alt="Industrial engineering context" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.grad.body">Graduated in Mechatronics Engineering. Final-year project: design of an industrial liquid mixing machine with a boiled-water self-cleaning system — including selecting machines and components, and programming the system (that part done alone). The degree sits alongside years of independent software work already underway.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">~2021–2022</span><span class="l1" data-i18n="month.aug">August</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.contracts.kicker">Larger contracts</span></p>
+          <h3 class="h2"><span data-i18n="tl.contracts.title">Beyond freelance platforms</span></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/miner-land-opt.webp" alt="Miner Land game" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.contracts.body">External contracts beyond Fiverr — including online multiplayer and simulation game work such as Miner Land. Eventually stepped away from an engagement when the project direction no longer aligned with personal values.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item is-flagship" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">~2020–2021</span><span class="l1" data-i18n="month.sep">September</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.fiverr.kicker">Freelance at scale</span></p>
+          <h3 class="h2"><span data-i18n="tl.fiverr.title">Godot delivery on Fiverr</span></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/fiverr-godot-opt.webp" alt="Fiverr Godot seller milestone" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.fiverr.body">Serious Fiverr work: roughly 40 games delivered, 35 reviews, and returning clients. At that time, second-best seller in the Godot niche worldwide. A milestone in consistency and trust — part of the path into software engineering, not the destination.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2020</span><span class="l1" data-i18n="month.oct">October</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.comm.kicker">First paid work</span></p>
+          <h3 class="h2"><span data-i18n="tl.comm.title">Commissioned creative work</span></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/commissioned-creative-opt.webp" alt="Creative workstation" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.comm.body">Hobby creative work began attracting commissions and client relationships — including an engagement with a project founder that did not have funding to continue. The important shift: learning to deliver for someone else.</span></p>
+        </div>
+      </article>
+
+      <article class="adimi-timeline__item" data-timeline-item>
+        <div class="adimi-timeline__meta"><span class="l1">2018</span><span class="l1" data-i18n="month.nov">November</span></div>
+        <div class="adimi-timeline__card">
+          <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.spark.kicker">The spark</span></p>
+          <h3 class="h2"><span data-i18n="tl.spark.title">University &amp; independent learning</span></h3>
+          <div class="adimi-timeline__media"><img src="/assets/images/timeline/godot-learning-opt.webp" alt="Learning to code" class="img" loading="lazy" decoding="async" /></div>
+          <p class="p1"><span data-i18n="tl.spark.body">While studying Mechatronics Engineering, began learning software and Godot independently — itch.io contests and challenges as a testing ground. Not a side hobby forever: the beginning of actively pursuing the field.</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<footer class="adimi-footer" data-adimi-footer>
+  <div class="adimi-footer__inner">
+    <div>
+      <p class="adimi-footer__brand">Adimi Aimen</p>
+      <p class="adimi-footer__role" data-i18n="footer.role">Software Engineer | Native &amp; Cross-Platform Mobile Development | Flutter · Android · Backend</p>
+      <p class="adimi-footer__copy" data-i18n="footer.copy">Independent software engineering practice — product, mobile, and web delivery from Algeria.</p>
+    </div>
+    <div>
+      <p class="adimi-footer__label" data-i18n="footer.work">Work</p>
+      <div class="adimi-footer__links">
+        <a href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer">AIBITDEV</a>
+        <a href="#journey" data-i18n="footer.journey">Journey</a>
+      </div>
+    </div>
+    <div>
+      <p class="adimi-footer__label" data-i18n="footer.connect">Connect</p>
+      <div class="adimi-footer__links">
+        <a href="https://www.linkedin.com/in/aimen-abderrahmane-adimi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#" data-modal-cta-btn="book-a-call" data-i18n="nav.contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+  <div class="adimi-footer__bottom">
+    <span>© 2026 Adimi Aimen Abderrahmane</span>
+    <span><span data-i18n="footer.built">Built with intention · AIBITDEV</span></span>
+  </div>
+</footer>
+
+<div data-modal-cta="book-a-call" class="modal adimi-contact-modal" hidden>
+  <button type="button" class="adimi-contact-modal__backdrop" data-modal-close aria-label="Close" data-i18n-aria="contact.close"></button>
+  <div class="adimi-contact-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adimi-contact-title">
+    <button type="button" class="adimi-contact-modal__close" data-modal-close aria-label="Close" data-i18n-aria="contact.close">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M11.53 3.53a.75.75 0 0 1 0 1.06L8.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L7 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L5.94 8 2.47 4.59a.75.75 0 0 1 1.06-1.06L7 6.94l3.47-3.41a.75.75 0 0 1 1.06 0z" fill="currentColor"/></svg>
+    </button>
+    <p id="adimi-contact-title" class="adimi-contact-card__eyebrow" data-i18n="contact.title">Get in touch</p>
+    <p class="adimi-contact-card__intro" data-i18n="contact.intro">Reach me directly — WhatsApp, email, or LinkedIn.</p>
+    <ul class="adimi-contact-list">
+      <li>
+        <a href="https://wa.me/213553781225" target="_blank" rel="noopener noreferrer">
+          <span class="adimi-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12.04 2c-5.5 0-9.96 4.45-9.96 9.93 0 1.75.46 3.45 1.34 4.95L2 22l5.3-1.38a10 10 0 0 0 4.74 1.2h.01c5.5 0 9.96-4.45 9.96-9.93C22.01 6.45 17.55 2 12.04 2zm5.78 14.24c-.24.68-1.4 1.25-1.94 1.33-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.51c.24-.4.53-.5.73-.5h.53c.17 0 .4-.06.62.47.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.28.29-.12.56.16.28.7 1.15 1.5 1.86 1.03.91 1.9 1.2 2.17 1.33.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z" fill="currentColor"/></svg></span>
+          <span class="adimi-contact-copy"><span class="adimi-contact-label" data-i18n="contact.phone">WhatsApp</span><span class="adimi-contact-value">+213 553 78 12 25</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:aibitdevdz@gmail.com">
+          <span class="adimi-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75zm2.8-.25 6.2 4.25L18.2 6.5H5.8zM19.5 8.2l-6.55 4.49a1.75 1.75 0 0 1-1.9 0L4.5 8.2v9.05c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25V8.2z" fill="currentColor"/></svg></span>
+          <span class="adimi-contact-copy"><span class="adimi-contact-label" data-i18n="contact.email">Email</span><span class="adimi-contact-value">aibitdevdz@gmail.com</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:adimi.aimen.abderrahmane@aibitdev.com">
+          <span class="adimi-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75zm2.8-.25 6.2 4.25L18.2 6.5H5.8zM19.5 8.2l-6.55 4.49a1.75 1.75 0 0 1-1.9 0L4.5 8.2v9.05c0 .69.56 1.25 1.25 1.25h12.5c.69 0 1.25-.56 1.25-1.25V8.2z" fill="currentColor"/></svg></span>
+          <span class="adimi-contact-copy"><span class="adimi-contact-label" data-i18n="contact.email">Email</span><span class="adimi-contact-value">adimi.aimen.abderrahmane@aibitdev.com</span></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/aimen-abderrahmane-adimi/" target="_blank" rel="noopener noreferrer">
+          <span class="adimi-contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M6.94 8.5H4.25V19.1h2.69V8.5zM5.6 4.1a1.56 1.56 0 1 0 0 3.12 1.56 1.56 0 0 0 0-3.12zM19.75 19.1h-2.68v-5.16c0-1.23-.02-2.81-1.71-2.81-1.71 0-1.97 1.34-1.97 2.72v5.25H10.7V8.5h2.58v1.45h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13V19.1z" fill="currentColor"/></svg></span>
+          <span class="adimi-contact-copy"><span class="adimi-contact-label" data-i18n="contact.linkedin">LinkedIn</span><span class="adimi-contact-value">linkedin.com/in/aimen-abderrahmane-adimi</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div><div data-modal-menu="mob" class="modal menu theme_on-dark"><div class="modal_c"><div data-modal-container="" class="modal_menu"><div class="modal_menu_t"><div class="u-48 b-desk"></div><div class="u-272 b-mob"></div><div class="grid"><div class="modal_menu_title"><div class="modal_menu_a"><div data-part="a" class="a1 a-center"><span data-i18n="menu.the">The</span></div></div><div data-part="h" class="h1 a-center"><span data-i18n="menu.title">Menu</span></div></div></div></div><div class="modal_menu_c"><div class="grid"><div class="modal_menu_list"><a data-part="ctn" aria-label="Home" data-i18n-aria="menu.home" hover-link="" data-modal-close="mob" href="/" aria-current="page" class="link w-inline-block w--current"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6" data-i18n="menu.home">Home</div></div><div class="link_label_text is-2"><div hover="text" class="h6" data-i18n="menu.home">Home</div></div></div></a><a data-part="ctn" aria-label="Journey" data-i18n-aria="footer.journey" hover-link="" data-modal-close="mob" href="#journey" class="link w-inline-block"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6" data-i18n="footer.journey">Journey</div></div><div class="link_label_text is-2"><div hover="text" class="h6" data-i18n="footer.journey">Journey</div></div></div></a><a data-part="ctn" aria-label="Get in touch" data-i18n-aria="nav.contact" hover-link="" data-modal-cta-btn="book-a-call" data-modal-close="mob" href="#" class="link w-inline-block"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6" data-i18n="nav.contact">Get in touch</div></div><div class="link_label_text is-2"><div hover="text" class="h6" data-i18n="nav.contact">Get in touch</div></div></div></a></div></div></div><div class="adimi-menu-tools" data-adimi-menu-tools>
+  <button type="button" class="adimi-theme-toggle adimi-theme-toggle--pill" data-adimi-theme-toggle hover-nav-item-l2="" aria-label="Toggle color mode"><span data-when="dark" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span></span><span data-when="light" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span></span></button>
+  <div class="adimi-menu-lang" data-adimi-lang-switch aria-label="Language">
+    <button type="button" data-lang="en" class="is-active">EN</button>
+    <button type="button" data-lang="fr">FR</button>
+    <button type="button" data-lang="ar">AR</button>
+  </div>
+</div><div class="modal_menu_b"><div class="s_logo"><div data-part="ctn" class="logo_symbol ico-48"><div class="logo w-embed"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="img contain" style="width:100%;height:100%;object-fit:contain" /></div></div></div><div class="u-48"></div></div></div></div><div data-modal-close="" data-modal-over="" class="modal_bg"></div></div><div class="floating-tips w-dyn-list"><div class="cms_empty-none w-dyn-empty"></div></div><div class="modal show w-dyn-list"><div class="cms_empty-none w-dyn-empty"></div></div>
+</main><div class="adimi-lang" data-adimi-lang-switch aria-label="Language">
+  <button type="button" data-lang="en" class="is-active">EN</button>
+  <button type="button" data-lang="fr">FR</button>
+  <button type="button" data-lang="ar">AR</button>
+</div></div>

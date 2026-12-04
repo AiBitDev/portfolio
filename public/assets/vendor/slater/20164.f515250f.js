@@ -1,0 +1,1 @@
+let paths=window.location.pathname.split("/");import("/assets/vendor/slater/20164/60900.dc1620bc.js");
