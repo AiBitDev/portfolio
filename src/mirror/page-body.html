@@ -545,9 +545,30 @@ html[data-adimi-reduce-motion="1"] .adimi-arch-bio__rule {
   justify-content: center !important;
   pointer-events: none;
 }
+#hero .adimi-hero-cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+  width: max-content;
+  max-width: min(100%, 22rem);
+  pointer-events: none;
+}
+#hero .adimi-hero-cta-stack .hero-s_btn,
+#hero .adimi-hero-cta-stack .e-auto {
+  width: 100%;
+  display: flex;
+  justify-content: stretch;
+}
+/* Desktop keeps theme in the header — hide the hero duplicate */
+#hero .adimi-hero-theme-toggle {
+  display: none !important;
+}
 #hero .hero-s_btn,
 #hero .hero-s_btn .e-auto,
-#hero .btn-circle {
+#hero .btn-circle,
+#hero .adimi-hero-theme-toggle {
   pointer-events: auto;
 }
 #hero .btn-circle {
@@ -1397,10 +1418,23 @@ html[data-adimi-reduce-motion="1"] .adimi-preloader-mark__logo {
   transform: none;
 }
 
-/* Hold scroll until Slater dismisses the preloader */
+/* Hold scroll + keep loader covering until theme/lang/hero are applied */
 html.adimi-boot-lock,
 html.adimi-boot-lock body {
   overflow: hidden !important;
+}
+html.adimi-boot-hold [data-preloader] {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 100000 !important;
+}
+html.adimi-boot-hold [data-master-preloader] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 99999 !important;
 }
 /* index.html forces [data-preloader]{display:block} — kill it for good after handoff */
 html.adimi-preloader-done [data-preloader],
@@ -1421,9 +1455,31 @@ html[data-adimi-lang="ar"] body {
 html[data-adimi-lang="ar"] [data-i18n],
 html[data-adimi-lang="ar"] .adimi-timeline__card .p1,
 html[data-adimi-lang="ar"] .adimi-timeline__kicker,
-html[data-adimi-lang="ar"] .adimi-footer__copy,
 html[data-adimi-lang="ar"] .adimi-contact-card__intro {
   unicode-bidi: plaintext;
+}
+/* Timeline months/years stay on the left — do not mirror with Arabic bidi */
+html[data-adimi-lang="ar"] .adimi-timeline__meta,
+html[data-adimi-lang="ar"] .adimi-timeline__meta .l1,
+html[data-adimi-lang="ar"] .adimi-timeline__meta [data-i18n] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+/* Footer keeps LTR column layout / left edge — Arabic glyphs only */
+html[data-adimi-lang="ar"] .adimi-footer,
+html[data-adimi-lang="ar"] .adimi-footer__inner,
+html[data-adimi-lang="ar"] .adimi-footer__brand,
+html[data-adimi-lang="ar"] .adimi-footer__role,
+html[data-adimi-lang="ar"] .adimi-footer__copy,
+html[data-adimi-lang="ar"] .adimi-footer__label,
+html[data-adimi-lang="ar"] .adimi-footer__links,
+html[data-adimi-lang="ar"] .adimi-footer__links a,
+html[data-adimi-lang="ar"] .adimi-footer__bottom,
+html[data-adimi-lang="ar"] .adimi-footer [data-i18n] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
 }
 
 /* Hide native window scrollbar — custom .s-bar only */
@@ -1476,11 +1532,11 @@ body::-webkit-scrollbar,
   background: color-mix(in srgb, #fff 16%, transparent);
 }
 
-/* —— Mobile: hamburger only; theme / contact / lang live inside the menu —— */
+/* —— Mobile: hamburger + lang in menu; theme sits above hero CTA —— */
 @media (max-width: 991px) {
   /*
    * Mobile gutters — html{font-size:1vw} makes rem unusable; force px.
-   * Journey: flush left (rail at edge), extra right clearance for scroll chrome.
+   * Journey: no timeline rail; extra right clearance for scroll chrome.
    */
   html,
   body.body {
@@ -1496,8 +1552,8 @@ body::-webkit-scrollbar,
     width: 100% !important;
   }
   #journey > .container {
-    padding-left: 0 !important;
-    padding-right: 26px !important; /* half prior inset — still clears scroll chrome */
+    padding-left: 16px !important;
+    padding-right: 26px !important; /* clears scroll chrome */
     max-width: none !important;
     width: 100% !important;
   }
@@ -1557,14 +1613,17 @@ body::-webkit-scrollbar,
     padding: 16px 0 80px 0 !important; /* ~16–24px under arch bio */
   }
   .adimi-timeline__item {
-    padding-left: 16px !important; /* rail + node only — minimal left inset */
+    padding-left: 0 !important;
     padding-right: 0 !important;
     gap: 8px !important;
   }
-  .adimi-timeline__rail {
-    left: 16px !important; /* align with item gutter — never screen edge */
-    top: 16px !important;
-    bottom: 80px !important;
+  .adimi-timeline__rail,
+  .adimi-timeline__rail-track,
+  .adimi-timeline__rail-progress,
+  .adimi-timeline__rail-head {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
   .adimi-timeline__meta {
     gap: 2px !important;
@@ -1605,7 +1664,75 @@ body::-webkit-scrollbar,
     max-width: none !important;
   }
 
-  /* —— Chrome: hamburger; theme/contact/lang live in the menu —— */
+  /* —— Chrome: hamburger; contact/lang in menu; theme above aibitdev.com —— */
+  #hero .adimi-hero-cta-stack {
+    gap: 1.35rem !important;
+    width: max-content !important;
+    max-width: calc(100vw - 3.5rem) !important;
+    align-items: stretch !important;
+  }
+  #hero .adimi-hero-cta-stack .hero-s_btn,
+  #hero .adimi-hero-cta-stack .e-auto,
+  #hero .adimi-hero-cta-stack .btn-circle {
+    width: 100% !important;
+  }
+  #hero .adimi-hero-theme-toggle,
+  #hero .adimi-hero-cta-stack .btn-circle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 11.5rem !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 0 1.75rem !important;
+    border-radius: 9999px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.88) !important;
+    background: transparent !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  #hero .adimi-hero-theme-toggle {
+    z-index: 3;
+  }
+  #hero .adimi-hero-cta-stack .btn-circle_bg {
+    border: 1.5px solid currentColor !important;
+  }
+  #hero .adimi-hero-theme-toggle:hover,
+  #hero .adimi-hero-theme-toggle:focus-visible,
+  #hero .adimi-hero-cta-stack .btn-circle:hover,
+  #hero .adimi-hero-cta-stack .btn-circle:focus-within {
+    border-color: var(--adimi-orange) !important;
+    color: var(--adimi-orange) !important;
+  }
+  #hero .adimi-hero-theme-toggle .adimi-theme-toggle__label,
+  #hero .adimi-hero-cta-stack .btn-circle .l1 {
+    font-size: 14px !important;
+    letter-spacing: 0.08em !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+  }
+  #hero .adimi-hero-theme-toggle .adimi-theme-toggle__ico {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  #hero .adimi-hero-theme-toggle .adimi-theme-toggle__row {
+    gap: 0.45rem !important;
+  }
+  /* Hero stays photo-backed — keep toggle white even if page theme is light */
+  html[data-adimi-theme="light"] #hero .adimi-hero-theme-toggle {
+    border-color: rgba(255, 255, 255, 0.9) !important;
+    color: #fff !important;
+  }
+  html[data-adimi-theme="light"] #hero .adimi-hero-theme-toggle:hover,
+  html[data-adimi-theme="light"] #hero .adimi-hero-theme-toggle:focus-visible {
+    border-color: var(--adimi-orange) !important;
+    color: var(--adimi-orange) !important;
+  }
   .header-logo {
     top: 10px !important;
     left: 8px !important;
@@ -1746,24 +1873,6 @@ body::-webkit-scrollbar,
     margin: 1.5rem auto 0;
     padding: 0 1.25rem;
   }
-  .adimi-menu-tools .adimi-theme-toggle {
-    width: auto;
-    min-width: min(100%, 14rem);
-    align-self: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0.9rem 1.85rem !important;
-    border: 1.5px solid rgba(255,255,255,0.85) !important;
-    background: transparent !important;
-    color: #fff !important;
-  }
-  .adimi-menu-tools .adimi-theme-toggle:hover,
-  .adimi-menu-tools .adimi-theme-toggle:focus-visible {
-    border-color: var(--adimi-orange) !important;
-    color: var(--adimi-orange) !important;
-  }
-  .adimi-menu-tools .adimi-theme-toggle__label { font-size: 14px !important; }
-  .adimi-menu-tools .adimi-theme-toggle__ico { width: 18px !important; height: 18px !important; }
   .adimi-menu-lang { display: flex; gap: 8px; justify-content: center; }
   .adimi-menu-lang button {
     appearance: none;
@@ -1785,16 +1894,7 @@ body::-webkit-scrollbar,
     background: rgba(255,255,255,0.16);
     border-color: var(--adimi-orange);
   }
-  /* Light menu: white controls vanish on --adimi-light — use ink */
-  html[data-adimi-theme="light"] .adimi-menu-tools .adimi-theme-toggle {
-    border-color: color-mix(in srgb, var(--adimi-ink) 70%, transparent) !important;
-    color: var(--adimi-ink) !important;
-  }
-  html[data-adimi-theme="light"] .adimi-menu-tools .adimi-theme-toggle:hover,
-  html[data-adimi-theme="light"] .adimi-menu-tools .adimi-theme-toggle:focus-visible {
-    border-color: var(--adimi-orange) !important;
-    color: var(--adimi-orange) !important;
-  }
+  /* Light menu: ink controls on --adimi-light */
   html[data-adimi-theme="light"] .adimi-menu-lang button {
     border-color: color-mix(in srgb, var(--adimi-ink) 40%, transparent) !important;
     color: var(--adimi-ink) !important;
@@ -1948,9 +2048,11 @@ body::-webkit-scrollbar,
     display: flex !important;
     visibility: visible !important;
   }
-  #hero .btn-circle {
-    padding: 0.85rem 1.75rem !important;
-    min-height: 44px !important;
+  #hero .adimi-hero-cta-stack .btn-circle {
+    padding: 0 1.75rem !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
     display: inline-flex !important;
     visibility: visible !important;
   }
@@ -2093,11 +2195,14 @@ body::-webkit-scrollbar,
   margin: 0;
   cursor: pointer;
   background: color-mix(in srgb, #0a0705 48%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15);
-  backdrop-filter: blur(14px) saturate(1.15);
   pointer-events: auto;
   opacity: 0;
   will-change: opacity;
+}
+.adimi-contact-modal.is-active .adimi-contact-modal__backdrop,
+.adimi-contact-modal[data-active="true"] .adimi-contact-modal__backdrop {
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
 }
 .adimi-contact-modal__dialog {
   --adimi-glass-border: color-mix(in srgb, #fff 26%, transparent);
@@ -2123,8 +2228,6 @@ body::-webkit-scrollbar,
   border-radius: 28px !important;
   border: 1.5px solid var(--adimi-glass-border) !important;
   background: var(--adimi-glass-fill) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(1.4);
-  backdrop-filter: blur(28px) saturate(1.4);
   color: #fff;
   box-shadow: var(--adimi-glass-shadow);
   pointer-events: auto !important;
@@ -2133,6 +2236,11 @@ body::-webkit-scrollbar,
   transform: translate3d(0, 28px, 0) scale(0.94);
   transform-origin: 50% 40%;
   will-change: transform, opacity;
+}
+.adimi-contact-modal.is-active .adimi-contact-modal__dialog,
+.adimi-contact-modal[data-active="true"] .adimi-contact-modal__dialog {
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
 }
 .adimi-contact-modal__dialog::before {
   content: "";
@@ -3009,7 +3117,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
   .loc-w_clouds .marquee_list_item:nth-child(even) {
     transform: scaleY(-1);
   }
-</style></div></div><div class="landscape-cover"><div class="landscape-cover_img"><img loading="eager" src="/assets/images/6a068da7ad91b057365bf974_landscape.svg" alt="" class="img contain"/></div><div class="landscape-cover_bg"></div></div><div data-master-preloader="" class="master-preloader theme_on-dark"></div><div data-preloader="" class="preloader theme_on-dark"><div class="adimi-preloader-mark" aria-hidden="true"><div class="adimi-preloader-mark__logo"></div></div><div class="adimi-preloader-load" aria-hidden="true"><div class="adimi-preloader-load__track"><div class="adimi-preloader-load__bar"></div></div></div><div class="preloader_ctn" aria-hidden="true"></div><div class="preloader_bg_arch"><div class="preloader_bg_arch_is-1"></div><div class="preloader_bg_arch_is-2"></div></div><div class="preloader_bg"><div class="preloader_bg_decor"><div data-wf--decor--variant="large" class="decor"><div class="frame_l-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_t-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_r-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_b-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+</style></div></div><div class="landscape-cover"><div class="landscape-cover_img"><img loading="eager" src="/assets/images/6a068da7ad91b057365bf974_landscape.svg" alt="" class="img contain"/></div><div class="landscape-cover_bg"></div></div><div data-master-preloader="" class="master-preloader theme_on-dark"></div><div data-preloader="" class="preloader theme_on-dark"><div class="adimi-preloader-mark" aria-hidden="true"><div class="adimi-preloader-mark__logo"></div></div><div class="adimi-preloader-load" aria-hidden="true"><div class="adimi-preloader-load__track"><div class="adimi-preloader-load__bar"></div></div></div><div class="preloader_ctn" aria-hidden="true"></div><div class="preloader_bg_arch"><div class="preloader_bg_arch_is-1"></div><div class="preloader_bg_arch_is-2"></div></div><div class="preloader_bg"><div class="preloader_bg_decor"><div data-wf--decor--variant="large" class="decor"><div class="frame_l-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_t-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rt w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_r-tb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="50%" y1="0%" x2="50%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_rb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="100%" x2="100%" y2="0%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_b-lr w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="50%" x2="100%" y2="50%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div><div class="frame_lb w-embed"><svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><line x1="0%" y1="0%" x2="100%" y2="100%" stroke-width="1" stroke="var(--adimi-pl-line, #fff)" vector-effect="non-scaling-stroke"/></svg></div></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <path id="adimi-logo-circle" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
   </defs>
@@ -3028,12 +3136,12 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
 </svg>
 </div></div></div></div></div><div class="header-nav_list f-desk"><button type="button" class="adimi-theme-toggle adimi-theme-toggle--pill" data-adimi-theme-toggle hover-nav-item-l2="" aria-label="Toggle color mode"><span data-when="dark" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span></span><span data-when="light" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span></span></button><div class="u-24"></div><a data-modal-cta-btn="book-a-call" aria-label="Get in touch" hover-nav-item-l2="" href="#" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l2" data-i18n="nav.contact">Get in touch</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l2" data-i18n="nav.contact">Get in touch</div></div></div></a></div></div><div class="adimi-scroll-chrome"><div data-theme="" class="s-bar-w"><div data-s-bar="" class="s-bar"><div data-s-bar-thumb="" class="s-bar_thumb"><div data-s-bar-label="" class="l1 a-center">00</div></div><div data-s-bar-fill="" class="s-bar_fill"></div><div data-s-bar-track="" class="s-bar_track"></div></div></div><div data-theme="" class="s-down"><div class="s-down_arrow w-embed"><svg width="100%" height="100%" viewBox="0 0 48 12" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M7.36533 3C7.10389 3.54701 6.85117 4.02564 6.60716 4.4359C6.34572 4.84615 6.09299 5.18804 5.84899 5.46154L45 5.46154L45 6.53846L5.84899 6.53846C6.09299 6.82906 6.34572 7.17949 6.60716 7.58974C6.85117 8 7.10389 8.47009 7.36533 9L6.45029 9C5.35226 7.75214 4.20193 6.82906 2.99932 6.23077L2.99932 5.76923C4.20193 5.18804 5.35226 4.26496 6.45029 3L7.36533 3Z" fill="currentColor"/>
-</svg></div><div class="l2" data-i18n="nav.scroll">Scroll</div></div></div></div><section id="hero" class="section clip theme_on-color"><div class="container"><div class="hero-scroll-area"><div data-tabs-hero="" class="hero-w"><div class="hero-s"><div class="u-48"></div><div class="u-272 b-mob"></div><div class="grid"><div class="hero-s_logo"><h1 data-prevent-flicker="" data-scroll-reveal="h" class="h1 a-center">Adimi <br/>Aimen</h1><div class="hero-s_logo_a"><h2 data-prevent-flicker="" data-scroll-reveal="a" class="a2">Abderrahmane</h2></div></div></div><div class="u-48"></div><div class="grid"><h3 class="hero-s_title h5 adimi-hero-roles"><div class="adimi-role-stack" data-prevent-flicker=""><span class="span" data-i18n="hero.role.1">Software Engineer</span><span class="span" data-i18n="hero.role.2">Native &amp; Cross-Platform Mobile Development</span><span class="span" data-i18n="hero.role.3">Flutter · Android · Backend</span></div></h3><div class="adimi-hero-tabs-sr" aria-hidden="true"><div class="hero-s_tabs_divider" aria-hidden="true"></div><a hover-tab="" tabindex="-1" aria-hidden="true" data-tab-trigger="day" href="#" class="nav-item w-inline-block is-active"><span data-i18n="hero.day">by day</span></a><a hover-tab="" tabindex="-1" aria-hidden="true" data-tab-trigger="night" href="#" class="nav-item w-inline-block"><span data-i18n="hero.night">by night</span></a></div></div><div class="hero-s_b"><div data-prevent-flicker="" data-scroll-reveal="ctn" class="hero-s_btn"><div class="e-auto"><div hover-btn-circle="" data-magnetic-btn="" hover-nav-item-l2-trigger="" class="btn-circle"><div data-magnetic-inner="" class="btn-circle_label"><a hover-nav-item-l2="" aria-label="aibitdev.com" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l1" data-i18n="hero.cta">aibitdev.com</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l1" data-i18n="hero.cta">aibitdev.com</div></div></div></a></div><div class="btn-circle_bg w-embed"><svg data-circle viewBox="0 0 208 208" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+</svg></div><div class="l2" data-i18n="nav.scroll">Scroll</div></div></div></div><section id="hero" class="section clip theme_on-color"><div class="container"><div class="hero-scroll-area"><div data-tabs-hero="" class="hero-w"><div class="hero-s"><div class="u-48"></div><div class="u-272 b-mob"></div><div class="grid"><div class="hero-s_logo"><h1 data-prevent-flicker="" data-scroll-reveal="h" class="h1 a-center">Adimi <br/>Aimen</h1><div class="hero-s_logo_a"><h2 data-prevent-flicker="" data-scroll-reveal="a" class="a2">Abderrahmane</h2></div></div></div><div class="u-48"></div><div class="grid"><h3 class="hero-s_title h5 adimi-hero-roles"><div class="adimi-role-stack" data-prevent-flicker=""><span class="span" data-i18n="hero.role.1">Software Engineer</span><span class="span" data-i18n="hero.role.2">Native &amp; Cross-Platform Mobile Development</span><span class="span" data-i18n="hero.role.3">Flutter · Android · Backend</span></div></h3><div class="adimi-hero-tabs-sr" aria-hidden="true"><div class="hero-s_tabs_divider" aria-hidden="true"></div><a hover-tab="" tabindex="-1" aria-hidden="true" data-tab-trigger="day" href="#" class="nav-item w-inline-block is-active"><span data-i18n="hero.day">by day</span></a><a hover-tab="" tabindex="-1" aria-hidden="true" data-tab-trigger="night" href="#" class="nav-item w-inline-block"><span data-i18n="hero.night">by night</span></a></div></div><div class="hero-s_b"><div class="adimi-hero-cta-stack"><button type="button" class="adimi-theme-toggle adimi-theme-toggle--pill adimi-hero-theme-toggle" data-adimi-theme-toggle hover-nav-item-l2="" aria-label="Toggle color mode"><span data-when="dark" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span></span><span data-when="light" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span></span></button><div data-prevent-flicker="" data-scroll-reveal="ctn" class="hero-s_btn"><div class="e-auto"><div hover-btn-circle="" data-magnetic-btn="" hover-nav-item-l2-trigger="" class="btn-circle"><div data-magnetic-inner="" class="btn-circle_label"><a hover-nav-item-l2="" aria-label="aibitdev.com" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l1" data-i18n="hero.cta">aibitdev.com</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l1" data-i18n="hero.cta">aibitdev.com</div></div></div></a></div><div class="btn-circle_bg w-embed"><svg data-circle viewBox="0 0 208 208" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <circle data-arc cx="104" cy="104" r="103.5" stroke="currentColor" stroke-width="1" fill="none" transform="rotate(-150 104 104)" />
   <circle data-arc cx="104" cy="104" r="103.5" stroke="currentColor" stroke-width="1" fill="none" transform="rotate(30 104 104)" />
 
   <circle cx="104" cy="104" r="103.5" stroke="var(--_colors---base-1000--line)" stroke-width="1" fill="none" />
-</svg></div><a aria-label="aibitdev.com" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer" class="btn-circle_link w-inline-block"></a></div></div></div></div></div><div class="hero-w_bg"><div class="hero-w_bg_master"><div class="hero-w_bg_master_img"><div data-tab-content="day" class="hero-w_bg_master_img_day"><div data-tab="img" class="img-w h-auto"><img loading="eager" fetchpriority="high" decoding="async" src="/assets/images/hero-desk-day-opt.webp" alt="" class="img h-auto hero-img"/></div></div><div data-tab-content="night" class="hero-w_bg_master_img_night"><div data-tab="img" class="img-w h-auto"><img loading="lazy" decoding="async" src="/assets/images/hero-desk-night-opt.webp" alt="" class="img h-auto hero-img"/></div></div><div class="img-over-grad from-top _100vh"></div><div class="img-over-grad from-bot bot _6x"></div><div class="img-over-grad from-bot bot _6x"></div></div></div></div><div class="hero_themes"><div data-bg="color" class="hero_themes_color"></div><div data-bg="light" class="hero_themes_light"></div></div></div></div></div></section><section class="section arch clip theme_on-brand"><div class="container"><div class="benefits-intro-w"><div class="benefits-intro-s"><div class="benefits-intro-s_title"><div class="benefits-intro-s_title_svg b-desk w-embed"><svg viewBox="0 0 1600 1600" width="100%" height="100%">
+</svg></div><a aria-label="aibitdev.com" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer" class="btn-circle_link w-inline-block"></a></div></div></div></div></div></div><div class="hero-w_bg"><div class="hero-w_bg_master"><div class="hero-w_bg_master_img"><div data-tab-content="day" class="hero-w_bg_master_img_day"><div data-tab="img" class="img-w h-auto"><img data-hero-variant="day" class="img h-auto hero-img" alt="" decoding="async" sizes="100vw" data-src="/assets/images/hero-desk-day-opt.webp" data-srcset="/assets/images/hero-desk-day-mobile.webp 1100w, /assets/images/hero-desk-day-opt.webp 1672w"/></div></div><div data-tab-content="night" class="hero-w_bg_master_img_night"><div data-tab="img" class="img-w h-auto"><img data-hero-variant="night" class="img h-auto hero-img" alt="" decoding="async" sizes="100vw" data-src="/assets/images/hero-desk-night-opt.webp" data-srcset="/assets/images/hero-desk-night-mobile.webp 1100w, /assets/images/hero-desk-night-opt.webp 1670w"/></div></div><div class="img-over-grad from-top _100vh"></div><div class="img-over-grad from-bot bot _6x"></div><div class="img-over-grad from-bot bot _6x"></div></div></div></div><div class="hero_themes"><div data-bg="color" class="hero_themes_color"></div><div data-bg="light" class="hero_themes_light"></div></div></div></div></div></section><section class="section arch clip theme_on-brand"><div class="container"><div class="benefits-intro-w"><div class="benefits-intro-s"><div class="benefits-intro-s_title"><div class="benefits-intro-s_title_svg b-desk w-embed"><svg viewBox="0 0 1600 1600" width="100%" height="100%">
   <defs>
     <path id="circle-desk" d="M 800,800 m -720,0 a 720,720 0 1,1 1440,0 a 720,720 0 1,1 -1440,0" />
   </defs>
@@ -3278,7 +3386,6 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
     </ul>
   </div>
 </div><div data-modal-menu="mob" class="modal menu theme_on-dark"><div class="modal_c"><div data-modal-container="" class="modal_menu"><div class="modal_menu_t"><div class="u-48 b-desk"></div><div class="u-272 b-mob"></div><div class="grid"><div class="modal_menu_title"><div class="modal_menu_a"><div data-part="a" class="a1 a-center"><span data-i18n="menu.the">The</span></div></div><div data-part="h" class="h1 a-center"><span data-i18n="menu.title">Menu</span></div></div></div></div><div class="modal_menu_c"><div class="grid"><div class="modal_menu_list"><a data-part="ctn" aria-label="Home" data-i18n-aria="menu.home" hover-link="" data-modal-close="mob" href="/" aria-current="page" class="link w-inline-block w--current"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6" data-i18n="menu.home">Home</div></div><div class="link_label_text is-2"><div hover="text" class="h6" data-i18n="menu.home">Home</div></div></div></a><a data-part="ctn" aria-label="Journey" data-i18n-aria="footer.journey" hover-link="" data-modal-close="mob" href="#journey" class="link w-inline-block"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6" data-i18n="footer.journey">Journey</div></div><div class="link_label_text is-2"><div hover="text" class="h6" data-i18n="footer.journey">Journey</div></div></div></a><a data-part="ctn" aria-label="Get in touch" data-i18n-aria="nav.contact" hover-link="" data-modal-cta-btn="book-a-call" data-modal-close="mob" href="#" class="link w-inline-block"><div class="link_label"><div class="link_label_text"><div hover="text" class="h6" data-i18n="nav.contact">Get in touch</div></div><div class="link_label_text is-2"><div hover="text" class="h6" data-i18n="nav.contact">Get in touch</div></div></div></a></div></div></div><div class="adimi-menu-tools" data-adimi-menu-tools>
-  <button type="button" class="adimi-theme-toggle adimi-theme-toggle--pill" data-adimi-theme-toggle hover-nav-item-l2="" aria-label="Toggle color mode"><span data-when="dark" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M5.1 18.9l1.6-1.6M17.3 6.7l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.light">Light</span></span></span></span><span data-when="light" class="adimi-theme-toggle__face nav-item_label"><span hover="text" class="nav-item_label_text"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span><span hover="text" class="nav-item_label_text is-2"><span class="adimi-theme-toggle__row"><svg class="adimi-theme-toggle__ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 14.2A7.7 7.7 0 0 1 9.8 4.5 7.8 7.8 0 1 0 19.5 14.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="adimi-theme-toggle__label" data-i18n="nav.dark">Dark</span></span></span></span></button>
   <div class="adimi-menu-lang" data-adimi-lang-switch aria-label="Language">
     <button type="button" data-lang="en" class="is-active">EN</button>
     <button type="button" data-lang="fr">FR</button>

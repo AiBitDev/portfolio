@@ -10,6 +10,20 @@ try {
   document.documentElement.setAttribute('data-adimi-theme', 'dark');
 }
 </script>
+<script id="adimi-lang-boot">
+try {
+  var l = localStorage.getItem('adimi-lang');
+  if (l !== 'en' && l !== 'fr' && l !== 'ar') l = 'en';
+  document.documentElement.setAttribute('lang', l);
+  document.documentElement.setAttribute('data-adimi-lang', l);
+} catch (e) {
+  document.documentElement.setAttribute('lang', 'en');
+  document.documentElement.setAttribute('data-adimi-lang', 'en');
+}
+</script>
+<script id="adimi-boot-hold">
+document.documentElement.classList.add('adimi-boot-hold', 'adimi-boot-lock');
+</script>
 <script id="adimi-cookie-skip">
 try {
   localStorage.setItem('cookies','accepted');

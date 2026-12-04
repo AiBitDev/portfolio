@@ -1,16 +1,5 @@
 import { messages, type AdimiLang } from "../i18n/messages";
 
-const SCRIPT_SRCS = [
-  "/assets/vendor/jquery/jquery-3.5.1.min.js",
-  "/assets/vendor/webflow/webflow.js",
-  "/assets/vendor/barba/barba-core.js",
-  "/assets/vendor/gsap/gsap.min.js",
-  "/assets/vendor/gsap/ScrollTrigger.min.js",
-  "/assets/vendor/gsap/SplitText.min.js",
-  "/assets/vendor/gsap/CustomEase.min.js",
-  "/assets/vendor/lenis/lenis.min.js",
-] as const;
-
 const LENIS_CSS = "/assets/vendor/lenis/lenis.css";
 const SLATER_MODULE = "/assets/vendor/slater/20164.f515250f.js";
 
@@ -57,14 +46,11 @@ function loadSlaterModule() {
 }
 
 /** Preloader finished: master gone and [data-preloader] hidden or absent. */
-function waitForMirrorReady(timeoutMs = 15000) {
+/** Slater booted (master shell gone) — does NOT wait for preloader dismiss. */
+function waitForSlaterBoot(timeoutMs = 8000) {
   return new Promise<void>((resolve) => {
-    const ready = () => {
-      if (document.querySelector("[data-master-preloader]")) return false;
-      const pre = document.querySelector<HTMLElement>("[data-preloader]");
-      if (!pre) return Boolean(window.gsap);
-      return getComputedStyle(pre).display === "none" && Boolean(window.gsap);
-    };
+    const ready = () =>
+      Boolean(window.gsap) && !document.querySelector("[data-master-preloader]");
     if (ready()) {
       resolve();
       return;
@@ -74,12 +60,69 @@ function waitForMirrorReady(timeoutMs = 15000) {
         window.clearInterval(id);
         resolve();
       }
-    }, 100);
+    }, 50);
     window.setTimeout(() => {
       window.clearInterval(id);
       resolve();
     }, timeoutMs);
   });
+}
+
+function waitFrames(count = 2) {
+  return new Promise<void>((resolve) => {
+    const step = (left: number) => {
+      if (left <= 0) {
+        resolve();
+        return;
+      }
+      window.requestAnimationFrame(() => step(left - 1));
+    };
+    step(count);
+  });
+}
+
+/** Attach src/srcset from data-* only when that hero variant is needed. */
+function hydrateHeroImage(
+  img: HTMLImageElement,
+  opts?: { highPriority?: boolean },
+) {
+  if (img.dataset.hydrated === "1" && img.getAttribute("src")) {
+    return Promise.resolve();
+  }
+  const srcset = img.dataset.srcset;
+  const src = img.dataset.src;
+  if (srcset) img.srcset = srcset;
+  if (src) img.src = src;
+  if (!img.getAttribute("sizes")) img.sizes = "100vw";
+  if (opts?.highPriority) {
+    img.loading = "eager";
+    img.setAttribute("fetchpriority", "high");
+  } else {
+    img.loading = "lazy";
+    img.removeAttribute("fetchpriority");
+  }
+  img.dataset.hydrated = "1";
+  return new Promise<void>((resolve) => {
+    if (img.complete && img.naturalWidth > 0) {
+      resolve();
+      return;
+    }
+    const done = () => resolve();
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+    void img.decode?.().then(done).catch(done);
+  });
+}
+
+async function decodeActiveHeroImage() {
+  const theme =
+    document.documentElement.dataset.adimiTheme === "light" ? "light" : "dark";
+  const tab = theme === "light" ? "day" : "night";
+  const img = document.querySelector<HTMLImageElement>(
+    `#hero [data-tab-content="${tab}"] img.hero-img, #hero [data-tab-content="${tab}"] img.img`,
+  );
+  if (!img) return;
+  await hydrateHeroImage(img, { highPriority: true });
 }
 
 let started = false;
@@ -689,7 +732,10 @@ function initAdimiThemeToggle() {
   let syncing = false;
 
   /** Direct day/night swap — does not depend on Slater click wiring. */
-  const applyHeroTab = (wanted: "day" | "night") => {
+  const applyHeroTab = (
+    wanted: "day" | "night",
+    opts?: { instant?: boolean },
+  ) => {
     const root = document.querySelector("[data-tabs-hero]");
     if (!root) return;
 
@@ -708,18 +754,11 @@ function initAdimiThemeToggle() {
       (el) => el.getAttribute("data-tab-content") === wanted,
     );
     if (!nextContent) return;
-    if (activeContent === nextContent) {
-      triggers.forEach((t) =>
-        t.classList.toggle(
-          "is-active",
-          t.getAttribute("data-tab-trigger") === wanted,
-        ),
-      );
-      return;
-    }
 
-    const gsap = window.gsap;
-    const nextImg = nextContent.querySelector<HTMLElement>('[data-tab="img"]');
+    const nextImg = nextContent.querySelector<HTMLImageElement>(
+      "img.hero-img, img.img",
+    );
+    if (nextImg) void hydrateHeroImage(nextImg);
 
     triggers.forEach((t) =>
       t.classList.toggle(
@@ -728,10 +767,36 @@ function initAdimiThemeToggle() {
       ),
     );
 
-    const prev = activeContent ?? contents.find((el) => el !== nextContent);
+    if (activeContent === nextContent) {
+      contents.forEach((el) => {
+        const on = el.getAttribute("data-tab-content") === wanted;
+        el.classList.toggle("is-active", on);
+        el.style.display = on ? "block" : "none";
+      });
+      return;
+    }
 
-    if (gsap && nextImg) {
-      const killTargets = prev ? [...contents, nextImg, prev] : [...contents, nextImg];
+    const gsap = window.gsap;
+    const nextMedia = nextContent.querySelector<HTMLElement>('[data-tab="img"]');
+    const prev = activeContent ?? contents.find((el) => el !== nextContent);
+    const instant = opts?.instant || !gsap || !nextMedia;
+
+    if (instant) {
+      contents.forEach((el) => {
+        const on = el.getAttribute("data-tab-content") === wanted;
+        el.classList.toggle("is-active", on);
+        el.style.display = on ? "block" : "none";
+        el.style.position = "";
+        el.style.zIndex = "";
+        el.style.opacity = "";
+      });
+      if (nextMedia) {
+        nextMedia.style.opacity = "1";
+      }
+    } else {
+      const killTargets = prev
+        ? [...contents, nextMedia, prev]
+        : [...contents, nextMedia];
       gsap.killTweensOf(killTargets);
       const tl = gsap.timeline();
       tl.set(nextContent, { display: "block", position: "relative", zIndex: 1 });
@@ -743,24 +808,18 @@ function initAdimiThemeToggle() {
         });
       }
       tl.fromTo(
-        nextImg,
+        nextMedia,
         { opacity: 0 },
         { opacity: 1, duration: 0.45, ease: "power2.inOut", overwrite: true },
       );
       if (prev) tl.set(prev, { display: "none" });
-    } else {
       contents.forEach((el) => {
-        const on = el.getAttribute("data-tab-content") === wanted;
-        el.style.display = on ? "block" : "none";
+        el.classList.toggle(
+          "is-active",
+          el.getAttribute("data-tab-content") === wanted,
+        );
       });
     }
-
-    contents.forEach((el) => {
-      el.classList.toggle(
-        "is-active",
-        el.getAttribute("data-tab-content") === wanted,
-      );
-    });
 
     const divider = root.querySelector(".hero-s_tabs_divider");
     if (divider) {
@@ -769,10 +828,13 @@ function initAdimiThemeToggle() {
     }
   };
 
-  const syncHeroBackground = (theme: AdimiTheme) => {
+  const syncHeroBackground = (
+    theme: AdimiTheme,
+    opts?: { instant?: boolean },
+  ) => {
     const wanted = theme === "light" ? "day" : "night";
     syncing = true;
-    applyHeroTab(wanted);
+    applyHeroTab(wanted, opts);
     window.setTimeout(() => {
       syncing = false;
     }, 120);
@@ -829,30 +891,14 @@ function initAdimiThemeToggle() {
   });
 
   return {
-    syncAfterReady: () => {
+    /** Sync day/night behind the loading screen (instant — no fade). */
+    syncBehindLoader: () => {
       window.__adimiThemeReady = true;
-      const current = (): AdimiTheme =>
+      const current: AdimiTheme =
         document.documentElement.dataset.adimiTheme === "light"
           ? "light"
           : "dark";
-      // One sync after boot — extra delayed retries caused a visible theme blink
-      // right as interaction unlocked.
-      const run = () => syncHeroBackground(current());
-      if (document.querySelector("[data-preloader]")) {
-        const wait = window.setInterval(() => {
-          const pre = document.querySelector<HTMLElement>("[data-preloader]");
-          if (!pre || getComputedStyle(pre).display === "none") {
-            window.clearInterval(wait);
-            run();
-          }
-        }, 50);
-        window.setTimeout(() => {
-          window.clearInterval(wait);
-          run();
-        }, 5000);
-      } else {
-        run();
-      }
+      syncHeroBackground(current, { instant: true });
     },
   };
 }
@@ -1387,11 +1433,11 @@ function initAdimiI18n() {
   syncLangSwitcherUI(lang);
 
   return {
-    /** Apply after Slater SplitText / preloader so we do not fight first paint. */
-    applyWhenReady: async () => {
-      await waitForMirrorReady();
-      if (lang !== "en") applyLanguage(lang);
-      else syncLangSwitcherUI(lang);
+    /** Apply saved language while the loader still covers the page. */
+    applyBehindLoader: async () => {
+      await waitForSlaterBoot();
+      await waitFrames(2);
+      applyLanguage(lang);
     },
   };
 }
@@ -1433,73 +1479,61 @@ function syncPreloaderDecorStroke(theme: "dark" | "light") {
 }
 
 /**
- * Hold overflow only while the Slater preloader is on screen.
- * Release as soon as it hides — do not wait on hero decode (that left the
- * page unscrollable/unclickable until a later theme/hero sync “blink”).
+ * Keep the loader up (adimi-boot-hold) until prefs are applied, then dismiss.
+ * Slater may finish its timeline earlier — CSS hold keeps coverage until ready.
  */
-function hardenPreloaderHandoff() {
+function releasePreloaderHandoff() {
   const html = document.documentElement;
-  html.classList.add("adimi-boot-lock");
+  html.classList.remove("adimi-boot-hold", "adimi-boot-lock");
+  html.classList.add("adimi-preloader-done");
+  html.style.removeProperty("overflow");
+  document.body.style.removeProperty("overflow");
+  document.body.style.removeProperty("padding-right");
+  html.style.removeProperty("--scrollbar-width");
 
-  const preloaderGone = () => {
-    const pre = document.querySelector<HTMLElement>("[data-preloader]");
-    if (!pre) return true;
+  const pre = document.querySelector<HTMLElement>("[data-preloader]");
+  if (pre) {
+    pre.style.pointerEvents = "none";
+    pre.style.display = "none";
+  }
+  document.querySelector("[data-master-preloader]")?.remove();
+
+  try {
+    const lenis = (window as Window & { lenis?: { start?: () => void } }).lenis;
+    lenis?.start?.();
+  } catch {
+    /* ignore */
+  }
+}
+
+/** True when Slater has already set the preloader to display:none (ignoring hold CSS). */
+function slaterPreloaderFinished() {
+  const pre = document.querySelector<HTMLElement>("[data-preloader]");
+  if (!pre) return true;
+  // Inline style from GSAP, or computed without our hold class
+  if (pre.style.display === "none") return true;
+  if (!document.documentElement.classList.contains("adimi-boot-hold")) {
     return getComputedStyle(pre).display === "none";
-  };
+  }
+  return false;
+}
 
-  let released = false;
-  const release = () => {
-    if (released) return;
-    released = true;
-    html.classList.remove("adimi-boot-lock");
-    // Keep preloader dead even if index.html's display:block fights GSAP.
-    html.classList.add("adimi-preloader-done");
-    html.style.removeProperty("overflow");
-    document.body.style.removeProperty("overflow");
-    document.body.style.removeProperty("padding-right");
-    html.style.removeProperty("--scrollbar-width");
-
-    const pre = document.querySelector<HTMLElement>("[data-preloader]");
-    if (pre) {
-      pre.style.pointerEvents = "none";
-      pre.style.display = "none";
-    }
-    document.querySelector("[data-master-preloader]")?.remove();
-
-    // Slater unlockScroll() may have run while boot-lock still forced
-    // overflow:hidden — ensure Lenis is actually running again.
-    try {
-      const lenis = (window as Window & { lenis?: { start?: () => void } })
-        .lenis;
-      lenis?.start?.();
-    } catch {
-      /* ignore */
-    }
-  };
-
-  const tick = () => {
-    if (released) return;
-    if (preloaderGone()) {
-      // One frame after hide so GSAP display:none settles.
-      window.requestAnimationFrame(release);
+function waitForSlaterPreloaderFinished(timeoutMs = 5000) {
+  return new Promise<void>((resolve) => {
+    if (slaterPreloaderFinished()) {
+      resolve();
       return;
     }
-    window.requestAnimationFrame(tick);
-  };
-
-  // Warm hero decode in the background (does not gate interaction).
-  document
-    .querySelectorAll<HTMLImageElement>("#hero .hero-img, #hero img.img")
-    .forEach((img) => {
-      try {
-        if (!img.complete) void img.decode?.();
-      } catch {
-        /* ignore */
+    const started = Date.now();
+    const tick = () => {
+      if (slaterPreloaderFinished() || Date.now() - started > timeoutMs) {
+        resolve();
+        return;
       }
-    });
-
-  window.requestAnimationFrame(tick);
-  window.setTimeout(release, 4500);
+      window.requestAnimationFrame(tick);
+    };
+    window.requestAnimationFrame(tick);
+  });
 }
 
 /** Load classic libs in order, then Slater (same as the static extract). */
@@ -1508,12 +1542,22 @@ export async function loadMirrorRuntime() {
   started = true;
 
   preparePreloaderSession();
-  document.documentElement.classList.add("adimi-boot-lock");
+  document.documentElement.classList.add("adimi-boot-hold", "adimi-boot-lock");
   loadStylesheet(LENIS_CSS);
 
-  for (const src of SCRIPT_SRCS) {
-    await loadScript(src);
-  }
+  // Preserve plugin order requirements; parallelize only independent downloads.
+  await loadScript("/assets/vendor/jquery/jquery-3.5.1.min.js");
+  await loadScript("/assets/vendor/webflow/webflow.js");
+  await Promise.all([
+    loadScript("/assets/vendor/barba/barba-core.js"),
+    loadScript("/assets/vendor/gsap/gsap.min.js"),
+    loadScript("/assets/vendor/lenis/lenis.min.js"),
+  ]);
+  await Promise.all([
+    loadScript("/assets/vendor/gsap/ScrollTrigger.min.js"),
+    loadScript("/assets/vendor/gsap/SplitText.min.js"),
+    loadScript("/assets/vendor/gsap/CustomEase.min.js"),
+  ]);
 
   // Stub unused lottie global so animation bootstrap cannot throw if referenced.
   if (!window.lottie) {
@@ -1528,7 +1572,6 @@ export async function loadMirrorRuntime() {
   syncPreloaderDecorStroke(
     document.documentElement.dataset.adimiTheme === "light" ? "light" : "dark",
   );
-  hardenPreloaderHandoff();
   initGetInTouchFallback();
   initAdimiMenuBurger();
   initDualLineHoverButtons();
@@ -1540,8 +1583,12 @@ export async function loadMirrorRuntime() {
   initMobileHeaderLogoExit();
   initScrollBarMobile();
 
-  await i18nApi.applyWhenReady();
-  // Re-run after i18n so cloned swap lines pick up translated copy when needed.
+  // Apply language + hero theme behind the loader, then dismiss together.
+  await i18nApi.applyBehindLoader();
   initDualLineHoverButtons();
-  themeApi.syncAfterReady();
+  themeApi.syncBehindLoader();
+  await decodeActiveHeroImage();
+  await waitForSlaterPreloaderFinished(4500);
+  await waitFrames(1);
+  releasePreloaderHandoff();
 }
