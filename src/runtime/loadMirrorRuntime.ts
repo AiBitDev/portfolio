@@ -1396,11 +1396,7 @@ function initAdimiI18n() {
   };
 }
 
-/**
- * Always use Slater's short preloader path.
- * The long first-visit intro still targets removed template titles/artwork,
- * which left a broken empty loading screen on cold load.
- */
+/** Prefer Slater's short preloader (arch + Adimi mark/load only). */
 function preparePreloaderSession() {
   try {
     sessionStorage.setItem("hasVisited", "true");
