@@ -346,8 +346,43 @@ function initScrollBarMobile() {
 }
 
 /**
+ * WebKit SVG textPath does not apply Arabic joining — glyphs render isolated
+ * and often reversed (iPhone Safari). Use an HTML crown title instead.
+ */
+function webkitBreaksArabicTextPath() {
+  const ua = navigator.userAgent || "";
+  if (/iP(hone|ad|od)/i.test(ua)) return true;
+  // iPadOS 13+ reports as MacIntel with touch
+  if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) {
+    return true;
+  }
+  const isSafari =
+    /Safari/i.test(ua) && !/Chrome|Chromium|Edg|Android|CriOS|FxiOS/i.test(ua);
+  return isSafari;
+}
+
+function syncArchCirclePresentation(lang: AdimiLang) {
+  const useHtml = lang === "ar" && webkitBreaksArabicTextPath();
+  document.documentElement.dataset.adimiArchCircle = useHtml ? "html" : "svg";
+  const htmlTitle = document.querySelector<HTMLElement>(".adimi-arch-circle-html");
+  if (htmlTitle) {
+    htmlTitle.setAttribute("aria-hidden", useHtml ? "false" : "true");
+  }
+  // Letter/word-spacing scrub splits Arabic joining — freeze metrics on AR.
+  if (lang === "ar") {
+    const gsap = window.gsap;
+    const texts = document.querySelectorAll("[data-circle-text]");
+    if (gsap && texts.length) {
+      gsap.killTweensOf(Array.from(texts));
+      gsap.set(Array.from(texts), { wordSpacing: "0px", letterSpacing: "0px" });
+    }
+  }
+}
+
+/**
  * Replace Slater's arch scrub (0→10rem wordSpacing — huge unreadable gaps)
  * with a subtle px scrub on all breakpoints.
+ * Skip when Arabic — letter/word spacing breaks glyph joining.
  */
 function initArchCircleTextMobileScrub() {
   if (prefersReducedMotion()) return;
@@ -371,6 +406,12 @@ function initArchCircleTextMobileScrub() {
 
     slaterSts.forEach((st) => st.kill());
     gsap.killTweensOf(Array.from(texts));
+
+    const lang = document.documentElement.dataset.adimiLang;
+    if (lang === "ar") {
+      gsap.set(Array.from(texts), { wordSpacing: "0px", letterSpacing: "0px" });
+      return true;
+    }
 
     const mobile = window.matchMedia("(max-width: 991px)").matches;
     const endPx = mobile
@@ -1381,6 +1422,7 @@ function applyLanguage(lang: AdimiLang) {
     el.setAttribute("aria-label", dict[key]);
   });
 
+  syncArchCirclePresentation(lang);
   syncLangSwitcherUI(lang);
 
   try {
@@ -1430,6 +1472,7 @@ function initAdimiI18n() {
   const lang = readSavedLang();
   document.documentElement.lang = lang;
   document.documentElement.dataset.adimiLang = lang;
+  syncArchCirclePresentation(lang);
   syncLangSwitcherUI(lang);
 
   return {

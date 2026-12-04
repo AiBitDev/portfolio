@@ -424,6 +424,40 @@ html[data-adimi-reduce-motion="1"] .adimi-arch-bio__rule {
   fill: currentColor !important;
   opacity: 1 !important;
 }
+/* Arabic on WebKit: hide broken textPath; show HTML crown title instead */
+.adimi-arch-circle-html {
+  display: none;
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(42vw, 520px);
+  margin: 0;
+  padding: 0 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 36px);
+  line-height: 1.35;
+  letter-spacing: 0;
+  word-spacing: normal;
+  color: currentColor;
+  direction: rtl;
+  unicode-bidi: isolate;
+  z-index: 3;
+  pointer-events: none;
+}
+html[data-adimi-arch-circle="html"] .section.arch [data-circle-text] {
+  visibility: hidden !important;
+}
+html[data-adimi-arch-circle="html"] .adimi-arch-circle-html {
+  display: block;
+}
+html[data-adimi-lang="ar"] .section.arch [data-circle-text],
+html[data-adimi-lang="ar"] .section.arch [data-circle-text] textPath {
+  /* Spacing scrub / word-spacing splits Arabic joining even when path works */
+  letter-spacing: 0 !important;
+  word-spacing: 0 !important;
+}
 @media (min-width: 992px) {
   .section.arch .benefits-intro-s_title_svg.b-desk {
     display: block !important;
@@ -471,6 +505,15 @@ html[data-adimi-reduce-motion="1"] .adimi-arch-bio__rule {
     font-weight: 700 !important;
     letter-spacing: 0 !important;
     word-spacing: 0.1em !important;
+  }
+  /*
+   * iOS Safari / WebKit: SVG textPath cannot shape Arabic (isolated glyphs).
+   * HTML crown title is shown instead via [data-adimi-arch-circle="html"].
+   */
+  .adimi-arch-circle-html {
+    top: 5.5%;
+    width: min(82vw, 340px);
+    font-size: clamp(15px, 4.3vw, 19px);
   }
   .adimi-arch-bio {
     /* Extra top clearance under curved title — px so 1vw rem root can't crush it */
@@ -3154,7 +3197,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
   </defs>
   <text data-circle-text class="h4" text-anchor="middle" fill="currentColor"><textPath href="#circle-mob" startOffset="25%" data-i18n="arch.circle">The journey that shaped me</textPath></text>
 </svg>
-</div></div><div class="adimi-arch-bio" data-adimi-arch-bio>
+</div><p class="adimi-arch-circle-html h4" data-i18n="arch.circle" aria-hidden="true">The journey that shaped me</p></div><div class="adimi-arch-bio" data-adimi-arch-bio>
   <p class="adimi-arch-bio__eyebrow" data-i18n="arch.bio.eyebrow">About</p>
   <p class="adimi-arch-bio__lead" data-i18n="arch.bio.lead">Software engineer focused on mobile — Flutter, Kotlin, backend systems, and SaaS products.</p>
   <div class="adimi-arch-bio__rule" aria-hidden="true"></div>
