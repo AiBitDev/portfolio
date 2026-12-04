@@ -1396,15 +1396,20 @@ function initAdimiI18n() {
   };
 }
 
-/** Soften first visit for reduced-motion users — short Slater preloader path. */
-function prepareReducedMotionSession() {
-  if (!prefersReducedMotion()) return;
+/**
+ * Always use Slater's short preloader path.
+ * The long first-visit intro still targets removed template titles/artwork,
+ * which left a broken empty loading screen on cold load.
+ */
+function preparePreloaderSession() {
   try {
     sessionStorage.setItem("hasVisited", "true");
   } catch {
     /* ignore */
   }
-  document.documentElement.dataset.adimiReduceMotion = "1";
+  if (prefersReducedMotion()) {
+    document.documentElement.dataset.adimiReduceMotion = "1";
+  }
 }
 
 /** Keep preloader frame strokes on the theme CSS variable. */
@@ -1506,7 +1511,7 @@ export async function loadMirrorRuntime() {
   if (started) return;
   started = true;
 
-  prepareReducedMotionSession();
+  preparePreloaderSession();
   document.documentElement.classList.add("adimi-boot-lock");
   loadStylesheet(LENIS_CSS);
 
