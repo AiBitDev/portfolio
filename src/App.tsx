@@ -1,5 +1,5 @@
-import { EraMirrorPage } from "./components/EraMirrorPage";
+import { PortfolioPage } from "./components/PortfolioPage";
 
 export default function App() {
-  return <EraMirrorPage />;
+  return <PortfolioPage />;
 }

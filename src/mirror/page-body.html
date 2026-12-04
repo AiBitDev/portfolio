@@ -15,10 +15,10 @@ html, body.body {
   transition: background-color .45s ease, color .45s ease;
 }
 /* Prevent anonymous text/BOM nodes from creating a top gap above the hero */
-.era-mirror-host {
+.portfolio-host {
   display: flow-root;
 }
-.era-mirror-host > .transition-wrapper {
+.portfolio-host > .transition-wrapper {
   margin-top: 0 !important;
 }
 html[data-adimi-theme="light"],
@@ -228,10 +228,27 @@ html[data-adimi-theme="dark"] #journey {
   inset: 0 !important;
   pointer-events: none;
   overflow: visible !important;
+  display: block !important;
+  transform-origin: 50% 50% !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
 }
-.header-logo_bg svg,
+.header-logo_bg svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-origin: 50% 50% !important;
+  overflow: visible !important;
+}
 .header-logo_bg text {
   overflow: visible !important;
+}
+/* One ring only — never show a second desk/mob copy */
+.header-logo .header-logo_bg ~ .header-logo_bg {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .preloader .logo_symbol,
@@ -947,7 +964,7 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
   color: #fff !important;
 }
 
-/* Hide ERA pins / glowing dots */
+/* Hide unused map-pin overlays */
 .pins-cms,
 .pins-cms_list_item,
 .floating-tip,
@@ -1273,7 +1290,7 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
   font-size: 0.85rem;
 }
 
-/* Hide ERA copy; keep logo + progress for a real loading beat */
+/* Hide unused preloader titles; keep logo + progress */
 .preloader_title-l,
 .preloader_title-r,
 .preloader_logo,
@@ -1283,7 +1300,7 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
   opacity: 0 !important;
 }
 
-/* Plain preloader field — remove ERA script/bg artwork (keep arch cutout + frame lines) */
+/* Plain preloader field — keep arch cutout + frame lines only */
 .preloader_bg_a,
 .preloader_bg_a img {
   display: none !important;
@@ -1630,25 +1647,12 @@ body::-webkit-scrollbar,
   .header-logo.is-arch-hidden {
     pointer-events: none !important;
   }
-  /* Force mob ring visible — same GSAP spin as desktop (Slater / runtime guard) */
-  .header-logo .header-logo_bg.b-desk {
+  /* Single shared ring SVG — do not swap desk/mob copies */
+  .header-logo .header-logo_bg {
+    display: block !important;
+  }
+  .header-logo .header-logo_bg ~ .header-logo_bg {
     display: none !important;
-  }
-  .header-logo .header-logo_bg.b-mob {
-    display: block !important;
-    position: absolute !important;
-    inset: 0 !important;
-    transform-origin: 50% 50% !important;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    will-change: transform;
-  }
-  .header-logo .header-logo_bg.b-mob svg {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    transform-origin: 50% 50% !important;
-    overflow: visible !important;
   }
   .header-nav {
     top: 14px !important;
@@ -2048,11 +2052,11 @@ body::-webkit-scrollbar,
   .header-nav_list.f-mob {
     display: flex !important;
   }
-  .header-logo .header-logo_bg.b-desk {
-    display: none !important;
-  }
-  .header-logo .header-logo_bg.b-mob {
+  .header-logo .header-logo_bg {
     display: block !important;
+  }
+  .header-logo .header-logo_bg ~ .header-logo_bg {
+    display: none !important;
   }
   .header-logo {
     width: 104px !important;
@@ -3243,19 +3247,12 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
     stroke="var(--adimi-pl-line, #fff)"
     vector-effect="non-scaling-stroke"
   />
-</svg></div></div></div></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg b-desk w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div></div></div></div></div></div><main data-barba-namespace="home" data-barba="container" class="transition-container"><div class="theme_on-color"><a aria-label="Back to top" data-theme="" href="#hero" class="header-logo w-inline-block"><div data-modal-close="menu" aria-label="Adimi Aimen" class="logo_symbol header"><div class="logo w-embed"><span class="adimi-logo-stack"><img src="/assets/images/adimi-logo-white-c.webp" alt="Adimi Aimen" class="adimi-logo adimi-logo--white" /><img src="/assets/images/adimi-logo-orange-c.webp" alt="" class="adimi-logo adimi-logo--orange-light" aria-hidden="true" /></span></div></div><div class="header-logo_bg w-embed"><svg width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <path id="adimi-logo-circle-desk" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
+    <path id="adimi-logo-circle" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0" />
   </defs>
   <text font-size="11" letter-spacing="1.8" fill="currentColor" font-family="Maison Neue, sans-serif" font-weight="600">
-    <textPath href="#adimi-logo-circle-desk" startOffset="0%" textLength="289" lengthAdjust="spacing">Flutter · Android · Backend · Flutter · Android · Backend ·</textPath>
-  </text>
-</svg></div><div class="header-logo_bg b-mob w-embed"><svg width="100%" height="100%" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <path id="adimi-logo-circle-mob" d="M 40,40 m -31,0 a 31,31 0 1,1 62,0 a 31,31 0 1,1 -62,0" />
-  </defs>
-  <text font-size="8.4" letter-spacing="1.2" fill="currentColor" font-family="Maison Neue, sans-serif" font-weight="600">
-    <textPath href="#adimi-logo-circle-mob" startOffset="0%" textLength="195" lengthAdjust="spacing">Flutter · Android · Backend · Flutter · Android · Backend ·</textPath>
+    <textPath href="#adimi-logo-circle" startOffset="0%" textLength="289" lengthAdjust="spacing">Flutter · Android · Backend · Flutter · Android · Backend ·</textPath>
   </text>
 </svg></div></a><div data-theme="" class="header-nav"><div class="header-nav_list f-mob"><div hover-nav-item-l2-trigger="" data-modal-menu-btn="mob" class="btn-menu" data-adimi-burger><span class="adimi-burger-mid" aria-hidden="true"></span><div class="btn-menu_label is-active"><a hover-nav-item-l2="" aria-label="Menu" href="#" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l2" data-i18n="nav.menu">Menu</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l2" data-i18n="nav.menu">Menu</div></div></div></a></div><div class="btn-menu_label"><a hover-nav-item-l2="" aria-label="Close" href="#" class="nav-item w-inline-block"><div class="nav-item_label"><div hover="text" class="nav-item_label_text"><div class="l2" data-i18n="nav.close">Close</div></div><div hover="text" class="nav-item_label_text is-2"><div class="l2" data-i18n="nav.close">Close</div></div></div></a></div><div class="ico-24"><div class="ico"><div data-ico-menu="is-1" class="ico w-embed"><svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M13.5 19C13.5 19.8284 12.8284 20.5 12 20.5C11.1716 20.5 10.5 19.8284 10.5 19C10.5 18.1716 11.1716 17.5 12 17.5C12.8284 17.5 13.5 18.1716 13.5 19Z" fill="currentColor"/>

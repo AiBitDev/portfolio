@@ -9,7 +9,6 @@ const SCRIPT_SRCS = [
   "/assets/vendor/gsap/SplitText.min.js",
   "/assets/vendor/gsap/CustomEase.min.js",
   "/assets/vendor/lenis/lenis.min.js",
-  // Lottie only powered ERA .credits hover — omitted to cut ~300KB; Slater no-ops without .credits
 ] as const;
 
 const LENIS_CSS = "/assets/vendor/lenis/lenis.css";
@@ -213,25 +212,25 @@ function initMobileHeaderLogoExit() {
 }
 
 /**
- * Same spin logic as Slater desktop: GSAP ticker rotation on the visible
- * .header-logo_bg (b-desk on desktop, b-mob on mobile). No-op if already spinning.
+ * Same spin logic as Slater: GSAP ticker on the single .header-logo_bg ring.
+ * No-op if already spinning.
  */
 function initHeaderLogoSpinGuard() {
   if (prefersReducedMotion()) return;
 
   const attachSpin = (
-    visibleBg: HTMLElement,
+    ring: HTMLElement,
     gsap: NonNullable<Window["gsap"]>,
   ) => {
-    if (window.__adimiLogoSpin || visibleBg.dataset.adimiSpin === "1") return;
+    if (window.__adimiLogoSpin || ring.dataset.adimiSpin === "1") return;
     window.__adimiLogoSpin = true;
-    visibleBg.dataset.adimiSpin = "1";
+    ring.dataset.adimiSpin = "1";
     const speed = 30;
     let angle = 0;
     gsap.ticker.add((_t, delta) => {
       const dt = Math.min(delta, 100);
       angle += speed * (dt / 1000);
-      gsap.set(visibleBg, { rotation: angle, transformOrigin: "center center" });
+      gsap.set(ring, { rotation: angle, transformOrigin: "center center" });
     });
   };
 
@@ -240,22 +239,21 @@ function initHeaderLogoSpinGuard() {
     const root = document.querySelector(".header-logo");
     if (!gsap || !root) return false;
 
-    const visibleBg = [...root.querySelectorAll(".header-logo_bg")].find(
-      (el) => getComputedStyle(el).display !== "none",
-    ) as HTMLElement | undefined;
-    if (!visibleBg) return false;
-    if (window.__adimiLogoSpin || visibleBg.dataset.adimiSpin === "1") return true;
+    // Prefer the first ring only — extras (legacy desk/mob twins) stay unused.
+    const ring = root.querySelector<HTMLElement>(".header-logo_bg");
+    if (!ring) return false;
+    if (window.__adimiLogoSpin || ring.dataset.adimiSpin === "1") return true;
 
-    const before = getComputedStyle(visibleBg).transform;
+    const before = getComputedStyle(ring).transform;
     window.setTimeout(() => {
-      if (window.__adimiLogoSpin || visibleBg.dataset.adimiSpin === "1") return;
-      const after = getComputedStyle(visibleBg).transform;
+      if (window.__adimiLogoSpin || ring.dataset.adimiSpin === "1") return;
+      const after = getComputedStyle(ring).transform;
       if (before !== after && after !== "none") {
         window.__adimiLogoSpin = true;
-        visibleBg.dataset.adimiSpin = "1";
+        ring.dataset.adimiSpin = "1";
         return;
       }
-      attachSpin(visibleBg, gsap);
+      attachSpin(ring, gsap);
     }, 500);
     return true;
   };
@@ -1516,8 +1514,7 @@ export async function loadMirrorRuntime() {
     await loadScript(src);
   }
 
-  // Slater's initTFTLjson references global `lottie` only if .credits exists.
-  // Stub so a stray credits node cannot throw after we dropped the ~300KB lib.
+  // Stub unused lottie global so animation bootstrap cannot throw if referenced.
   if (!window.lottie) {
     window.lottie = {
       loadAnimation: () => ({ goToAndStop: () => undefined }),

@@ -7,8 +7,7 @@
     "dev": "vite --port 3040",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview --port 3040",
-    "sync-assets": "node ../_normalize-react-assets.mjs"
+    "preview": "vite preview --port 3040"
   },
   "dependencies": {
     "react": "^19.3.1",
