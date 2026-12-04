@@ -337,16 +337,21 @@ html[data-adimi-theme="dark"] #journey {
 .adimi-arch-bio__btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.95rem;
+  justify-content: center;
+  gap: 0;
+  padding: 0.7rem 1.35rem;
   border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
   border-radius: 8px; /* px — rem collapses under html{font-size:1vw} */
   color: inherit;
+  background: transparent;
   text-decoration: none;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font: inherit;
+  font-size: 14px !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
   transition: border-color .28s ease, background-color .28s ease, color .28s ease, transform .28s ease;
 }
 .adimi-arch-bio__btn:hover,
@@ -546,8 +551,8 @@ html[data-adimi-lang="ar"] .section.arch [data-circle-text] textPath {
     line-height: 1.6;
   }
   .adimi-arch-bio__btn {
-    padding: 0.5rem 0.8rem;
-    font-size: 11px;
+    padding: 0.65rem 1.1rem;
+    font-size: 13px !important;
   }
   .section.arch .benefits-intro-s {
     min-height: auto !important;
@@ -732,6 +737,13 @@ html[data-adimi-lang="ar"] .section.arch [data-circle-text] textPath {
   display: inline-flex !important;
   justify-content: center !important;
   width: max-content !important;
+}
+.header-nav_list.f-desk > .nav-item .l2,
+.header-nav_list.f-desk > .nav-item [data-i18n="nav.contact"] {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
 }
 .adimi-theme-toggle,
 .adimi-theme-toggle--pill {
@@ -1140,11 +1152,15 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
   transform-origin: center center;
 }
 .adimi-timeline__item.is-active .adimi-timeline__card {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, background-color 0.45s ease;
+  transform: translateY(-2px);
+}
+.adimi-timeline__item.is-active:not(.is-flagship) .adimi-timeline__card {
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+  background: color-mix(in srgb, currentColor 9%, transparent);
 }
 .adimi-timeline__item.is-active.is-flagship .adimi-timeline__card {
   border-color: color-mix(in srgb, var(--adimi-orange) 55%, transparent);
-  transform: translateY(-2px);
 }
 .adimi-timeline__item.is-active .adimi-timeline__kicker {
   letter-spacing: 0.22em;
@@ -1156,23 +1172,48 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
   gap: 0.35rem;
   padding-top: 0.2rem;
 }
+.adimi-timeline__meta .l1 {
+  /* px — html{font-size:1vw} crushes rem type */
+  font-size: 18px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
 .adimi-timeline__meta .l1:last-child {
   opacity: 0.9;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  /* Avoid rem/em crush under html{font-size:1vw} */
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15px !important;
+  font-weight: 700 !important;
   color: var(--adimi-orange) !important;
 }
 .adimi-timeline__kicker {
-  margin: 0 0 0.65rem;
-  letter-spacing: 0.18em;
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.9;
   color: var(--adimi-orange) !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
 }
-.adimi-timeline__card .h2 { margin: 0 0 1.1rem; }
+.adimi-timeline__loc {
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.78;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  font-weight: 600;
+  color: inherit;
+}
+.adimi-timeline__card .h2 {
+  margin: 0 0 1.1rem;
+  /* px — html{font-size:1vw} crushes rem type */
+  font-size: clamp(30px, 3.4vw, 44px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em;
+}
 .adimi-timeline__card .adimi-timeline__media,
 .adimi-timeline__card .adimi-timeline__gallery {
   margin: 0 0 1.25rem;
@@ -1181,12 +1222,38 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
   margin: 0;
   max-width: none;
   width: 100%;
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  letter-spacing: 0.01em;
 }
 .adimi-timeline__media,
 .adimi-timeline__gallery .adimi-timeline__shot {
   overflow: hidden;
   border-radius: 16px; /* px — rem collapses under html{font-size:1vw} */
   background: transparent;
+  cursor: zoom-in;
+  position: relative;
+}
+.adimi-timeline__media::after,
+.adimi-timeline__gallery .adimi-timeline__shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, #000 0%, transparent);
+  transition: background 0.28s ease;
+  pointer-events: none;
+}
+.adimi-timeline__media:hover::after,
+.adimi-timeline__gallery .adimi-timeline__shot:hover::after,
+.adimi-timeline__media:focus-visible::after,
+.adimi-timeline__gallery .adimi-timeline__shot:focus-visible::after {
+  background: color-mix(in srgb, #000 18%, transparent);
+}
+.adimi-timeline__media:focus-visible,
+.adimi-timeline__gallery .adimi-timeline__shot:focus-visible {
+  outline: 2px solid var(--adimi-orange);
+  outline-offset: 3px;
 }
 /* Fixed frame + cover crop — no letterbox grey; ~20% vertical overscan for parallax */
 .adimi-timeline__media {
@@ -1237,18 +1304,32 @@ html[data-adimi-theme="light"] .adimi-theme-toggle [data-when="light"] { display
 .adimi-timeline__gallery figcaption {
   margin: 1rem 0 0;
   padding-top: 0.15rem;
-  opacity: 0.7;
-  line-height: 1.45;
+  opacity: 0.78;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
   flex: 1;
   min-height: 3.2rem;
   position: relative;
   z-index: 1;
 }
-.adimi-timeline__item.is-flagship .adimi-timeline__card {
+/* Default: muted grey panel for non-flagship chapters */
+.adimi-timeline__card {
   padding: 1.25rem 1.35rem 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--adimi-orange) 28%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
   border-radius: 20px; /* px — rem collapses under html{font-size:1vw} */
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.adimi-timeline__item.is-flagship .adimi-timeline__card {
+  border-color: color-mix(in srgb, var(--adimi-orange) 28%, transparent);
   background: color-mix(in srgb, var(--adimi-orange) 8%, transparent);
+}
+html[data-adimi-theme="dark"] .adimi-timeline__item:not(.is-flagship) .adimi-timeline__card {
+  border-color: color-mix(in srgb, #fff 12%, transparent);
+  background: color-mix(in srgb, #fff 5.5%, transparent);
+}
+html[data-adimi-theme="light"] .adimi-timeline__item:not(.is-flagship) .adimi-timeline__card {
+  border-color: color-mix(in srgb, #101a2e 12%, transparent);
+  background: color-mix(in srgb, #101a2e 4.5%, transparent);
 }
 
 /* Site footer */
@@ -1507,6 +1588,7 @@ html[data-adimi-lang="ar"] body {
 html[data-adimi-lang="ar"] [data-i18n],
 html[data-adimi-lang="ar"] .adimi-timeline__card .p1,
 html[data-adimi-lang="ar"] .adimi-timeline__kicker,
+html[data-adimi-lang="ar"] .adimi-timeline__loc,
 html[data-adimi-lang="ar"] .adimi-contact-card__intro {
   unicode-bidi: plaintext;
 }
@@ -1683,25 +1765,45 @@ body::-webkit-scrollbar,
   }
   /* Months/years crushed by Webflow rem — hard px, readable on phone */
   .adimi-timeline__meta .l1 {
-    font-size: 17px !important;
+    font-size: 19px !important;
     line-height: 1.25 !important;
     letter-spacing: 0.02em !important;
     font-weight: 600 !important;
   }
   .adimi-timeline__meta .l1:last-child {
-    font-size: 15px !important;
+    font-size: 16px !important;
     letter-spacing: 0.06em !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
   }
   .adimi-timeline__kicker {
-    font-size: 11px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.12em !important;
+  }
+  .adimi-timeline__loc {
+    font-size: 14px !important;
+    margin-bottom: 0.65rem;
+  }
+  .adimi-timeline__card .h2 {
+    font-size: 26px !important;
+    line-height: 1.15 !important;
   }
   .adimi-timeline__card .p1 {
     max-width: none !important;
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
   }
-  .adimi-timeline__item.is-flagship .adimi-timeline__card {
+  .adimi-timeline__gallery figcaption {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .adimi-timeline__card {
     padding: 1rem 0.95rem 1.15rem !important;
+    border-radius: 10px !important;
+  }
+  .adimi-timeline__media,
+  .adimi-timeline__gallery .adimi-timeline__shot {
+    border-radius: 10px !important;
   }
   .adimi-arch-bio {
     width: 100% !important;
@@ -2492,6 +2594,100 @@ html[data-adimi-theme="light"] .adimi-contact-list a {
   display: block !important;
   flex-shrink: 0;
 }
+
+/* Timeline image lightbox */
+.adimi-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, 3vw);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.adimi-lightbox.is-active {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.adimi-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: color-mix(in srgb, #05070c 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: zoom-out;
+}
+.adimi-lightbox__stage {
+  position: relative;
+  z-index: 1;
+  max-width: min(1120px, 94vw);
+  max-height: min(86vh, 860px);
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.adimi-lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: min(86vh, 860px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 28px 80px color-mix(in srgb, #000 45%, transparent);
+  transform-origin: center center;
+}
+.adimi-lightbox__close {
+  position: absolute;
+  top: max(14px, 2.2vh);
+  right: max(14px, 2.2vw);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, #fff 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #10141c 72%, transparent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  appearance: none;
+}
+.adimi-lightbox__close:hover,
+.adimi-lightbox__close:focus-visible {
+  border-color: var(--adimi-orange);
+  color: var(--adimi-orange);
+  outline: none;
+}
+html.adimi-lightbox-open,
+html.adimi-lightbox-open body {
+  overflow: hidden !important;
+}
+@media (max-width: 991px) {
+  .adimi-lightbox {
+    padding: 12px;
+  }
+  .adimi-lightbox__img {
+    border-radius: 10px;
+    max-height: 78vh;
+  }
+  .adimi-lightbox__close {
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+  }
+}
 .adimi-contact-copy {
   display: grid !important;
   gap: 4px !important;
@@ -3214,15 +3410,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
     <p data-i18n="arch.bio.p1">I build across healthcare, food delivery, e-commerce, and more — owning work from implementation through delivery with international clients and teams.</p>
     <p data-i18n="arch.bio.p2">Through AIBITDEV I run an independent practice. Mechatronics Engineering shaped how I think about systems; years in game development sharpened client delivery. Fluent in Arabic, English, and French — open to collaborations.</p>
   </div>
-  <div class="adimi-arch-bio__social" role="list">
-    <a class="adimi-arch-bio__btn adimi-arch-bio__btn--primary" role="listitem" href="https://www.linkedin.com/in/aimen-abderrahmane-adimi/" target="_blank" rel="noopener noreferrer">
-      <span class="adimi-arch-bio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M6.94 8.5H4.25V19.1h2.69V8.5zM5.6 4.1a1.56 1.56 0 1 0 0 3.12 1.56 1.56 0 0 0 0-3.12zM19.75 19.1h-2.68v-5.16c0-1.23-.02-2.81-1.71-2.81-1.71 0-1.97 1.34-1.97 2.72v5.25H10.7V8.5h2.58v1.45h.04c.36-.68 1.24-1.4 2.55-1.4 2.73 0 3.23 1.8 3.23 4.13V19.1z" fill="currentColor"/></svg></span>
-      <span data-i18n="arch.social.linkedin">LinkedIn</span>
-    </a>
-    <a class="adimi-arch-bio__btn" role="listitem" href="https://wa.me/213553781225" target="_blank" rel="noopener noreferrer">
-      <span class="adimi-arch-bio__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M12.04 2c-5.5 0-9.96 4.45-9.96 9.93 0 1.75.46 3.45 1.34 4.95L2 22l5.3-1.38a10 10 0 0 0 4.74 1.2h.01c5.5 0 9.96-4.45 9.96-9.93C22.01 6.45 17.55 2 12.04 2zm5.78 14.24c-.24.68-1.4 1.25-1.94 1.33-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.51c.24-.4.53-.5.73-.5h.53c.17 0 .4-.06.62.47.24.58.8 2 .87 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.28.29-.12.56.16.28.7 1.15 1.5 1.86 1.03.91 1.9 1.2 2.17 1.33.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.19-.28.37-.23.62-.14.26.1 1.63.77 1.91.91.28.14.47.21.54.33.07.12.07.68-.17 1.36z" fill="currentColor"/></svg></span>
-      <span data-i18n="arch.social.whatsapp">WhatsApp</span>
-    </a>
+  <div class="adimi-arch-bio__social">
+    <button type="button" class="adimi-arch-bio__btn adimi-arch-bio__btn--primary" data-modal-cta-btn="book-a-call">
+      <span data-i18n="arch.social.contact">Get in touch</span>
+    </button>
   </div>
 </div></div></div></div></section>
 <section data-bg="light" class="section z-2 theme_on-brand" id="journey">
@@ -3237,9 +3428,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2026</span><span class="l1" data-i18n="month.oct">October</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.aibitdev.kicker">Independent practice</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.aibitdev.loc">Algeria</p>
           <h3 class="h2"><a class="adimi-ext-link" href="https://www.aibitdev.com/" target="_blank" rel="noopener noreferrer">AIBITDEV</a></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/aibitdev-opt.webp" alt="AIBITDEV brand and product surfaces" class="img" loading="lazy" decoding="async" /></div>
-          <p class="p1"><span data-i18n="tl.aibitdev.body">The idea took shape in 2025 — the same year I registered as an Algerian auto-entrepreneur. Early 2026, AIBITDEV became an INAPI-registered brand for my independent software engineering practice. Still an auto-entrepreneur; the brand is how I present the work.</span></p>
+          <p class="p1"><span data-i18n="tl.aibitdev.body">The idea took shape in 2025 — the same year I registered as an Algerian auto-entrepreneur. Early 2026, AIBITDEV became an INAPI-registered brand for my independent practice. In October 2026 I re-executed that vision: rebuilt the website end to end, and built local software that rebrands ready-made templates (desktop and web), then deploys them to chosen targets — pick a template, enter the client brand and platform, and ship in one click. Alongside that, a growing set of local tools helps me deliver client work faster at a fair price.</span></p>
         </div>
       </article>
 
@@ -3247,6 +3439,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2026</span><span class="l1" data-i18n="month.jun">June</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.tcg.kicker">Mobile Application Development</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.tcg.loc">Remote · International</p>
           <h3 class="h2">TCG Maker</h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/tcg-maker-opt.webp" alt="TCG Maker multi-game trading card creator — Yu-Gi-Oh! and Pokémon editions" class="img" loading="lazy" decoding="async" /></div>
           <p class="p1"><span data-i18n="tl.tcg.body">TCG Maker was a multi-game trading card creation project for an international client — two editions (Yu-Gi-Oh! Card Maker and Pokémon Card Maker) on a shared foundation with game-specific customization. I built the interactive card editor (layouts, artwork, borders, attributes, abilities, attacks), plus card management, quick actions, and JSON import. The Yu-Gi-Oh! edition shipped on Google Play; Pokémon followed as a second flavour. Vision: an all-in-one TCG platform spanning multiple games and anime universes.</span></p>
@@ -3257,9 +3450,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2026</span><span class="l1" data-i18n="month.feb">February</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.clinyxa.kicker">Healthcare SaaS</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.clinyxa.loc">Algeria</p>
           <h3 class="h2"><a class="adimi-ext-link" href="https://www.clinyxa.com/" target="_blank" rel="noopener noreferrer">Clinyxa</a></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/clinyxa-opt.webp" alt="Clinyxa coming soon" class="img" loading="lazy" decoding="async" /></div>
-          <p class="p1"><span data-i18n="tl.clinyxa.body">A medical services and appointments platform for Algeria — patient Flutter app, doctor web platform, nursing home-consultation platform, medical records, reminders, blood-donation features, document sharing, and safety-related capabilities. Delivered in roughly four months. Preparing for launch while paperwork is completed.</span></p>
+          <p class="p1"><span data-i18n="tl.clinyxa.body">A medical services and appointments platform for Algeria — patient Flutter app, doctor web platform, nursing home-consultation platform, medical records, reminders, blood-donation features, document sharing, and safety-related capabilities. Delivered in roughly four months. Preparing for launch while administrative steps are finalized.</span></p>
         </div>
       </article>
 
@@ -3267,6 +3461,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2025</span><span class="l1" data-i18n="month.mar">March</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.auto.kicker">Professional structure</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.auto.loc">Algeria</p>
           <h3 class="h2"><span data-i18n="tl.auto.title">Auto-entrepreneur</span></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/auto-entrepreneur-opt.webp" alt="Independent professional workspace" class="img" loading="lazy" decoding="async" /></div>
           <p class="p1"><span data-i18n="tl.auto.body">Registered as an Algerian auto-entrepreneur and treated independent software engineering more seriously — cross-platform Flutter, web, backend, and product delivery with a clearer professional frame. This is also when the AIBITDEV idea began.</span></p>
@@ -3277,6 +3472,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2023–2025</span><span class="l1" data-i18n="month.apr">April</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.exp.kicker">Expansion years</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.exp.loc">Algeria</p>
           <h3 class="h2"><span data-i18n="tl.exp.title">Broadening the toolbox</span></h3>
           <div class="adimi-timeline__gallery">
             <figure>
@@ -3298,7 +3494,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
               <figcaption class="l1"><span data-i18n="tl.exp.cap3">Flutter and mobile experiments alongside web delivery.</span></figcaption>
             </figure>
           </div>
-          <p class="p1"><span data-i18n="tl.exp.body">Web, React, Flutter, HTML/CSS/JS projects, freeCodeCamp certificates, a first personal portfolio, and client websites — including Electro Team. Breadth over a dump of every experiment.</span></p>
+          <p class="p1"><span data-i18n="tl.exp.body">Web, React, Flutter, HTML/CSS/JS projects, freeCodeCamp certificates, a first personal portfolio, and client websites — including Electro Team. Focused on breadth and shipped client work rather than listing every experiment.</span></p>
         </div>
       </article>
 
@@ -3306,9 +3502,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2023</span><span class="l1" data-i18n="month.may">May</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.swima.kicker">Food-delivery SaaS</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.swima.loc">Algeria</p>
           <h3 class="h2">SWIMA</h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/swima-opt.webp" alt="SWIMA food delivery application" class="img" loading="lazy" decoding="async" /></div>
-          <p class="p1"><span data-i18n="tl.swima.body">Food-delivery SaaS for a local Algerian client — mobile app, web app, OpenStreetMap, Cloudflare Workers, serverless APIs. Engineering delivery completed; the client was ultimately unable to market it successfully.</span></p>
+          <p class="p1"><span data-i18n="tl.swima.body">Food-delivery SaaS for a local Algerian client — mobile app, web app, OpenStreetMap, Cloudflare Workers, and serverless APIs. Full engineering delivery across the stack; the product later wound down after the build phase.</span></p>
         </div>
       </article>
 
@@ -3316,9 +3513,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2022–2023</span><span class="l1" data-i18n="month.jun">June</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.kom.kicker">Professional Android</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.kom.loc">Northern Cyprus (KKTC)</p>
           <h3 class="h2">KOMSAKOM</h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/komsakom-opt.webp" alt="KOMSAKOM marketplace application" class="img" loading="lazy" decoding="async" /></div>
-          <p class="p1"><span data-i18n="tl.kom.body">SaaS marketplace in KKTC (Sahibinden-class ambition). Joined as junior Android developer (Kotlin), took greater ownership after the senior developer’s departure, was promoted, and worked internationally under a company-arranged work permit. Project later discontinued due to poor management.</span></p>
+          <p class="p1"><span data-i18n="tl.kom.body">SaaS marketplace in Northern Cyprus (KKTC), aiming at a Sahibinden-class classifieds experience. Joined as junior Android developer (Kotlin), took on broader ownership as the team evolved, was promoted, and worked internationally under a company-arranged work permit. The product was later discontinued.</span></p>
         </div>
       </article>
 
@@ -3326,6 +3524,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2022</span><span class="l1" data-i18n="month.jul">July</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.grad.kicker">Graduation</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.grad.loc">Algeria</p>
           <h3 class="h2"><span data-i18n="tl.grad.title">Mechatronics Engineering</span></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/mechatronics-fyp-opt.webp" alt="Industrial engineering context" class="img" loading="lazy" decoding="async" /></div>
           <p class="p1"><span data-i18n="tl.grad.body">Graduated in Mechatronics Engineering. Final-year project: design of an industrial liquid mixing machine with a boiled-water self-cleaning system — including selecting machines and components, and programming the system (that part done alone). The degree sits alongside years of independent software work already underway.</span></p>
@@ -3336,9 +3535,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">~2021–2022</span><span class="l1" data-i18n="month.aug">August</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.contracts.kicker">Larger contracts</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.contracts.loc">Remote</p>
           <h3 class="h2"><span data-i18n="tl.contracts.title">Beyond freelance platforms</span></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/miner-land-opt.webp" alt="Miner Land game" class="img" loading="lazy" decoding="async" /></div>
-          <p class="p1"><span data-i18n="tl.contracts.body">External contracts beyond Fiverr — including online multiplayer and simulation game work such as Miner Land. Eventually stepped away from an engagement when the project direction no longer aligned with personal values.</span></p>
+          <p class="p1"><span data-i18n="tl.contracts.body">External contracts beyond Fiverr — including online multiplayer and simulation game work such as Miner Land. Later moved on to focus on longer-term product and engineering work.</span></p>
         </div>
       </article>
 
@@ -3346,6 +3546,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">~2020–2021</span><span class="l1" data-i18n="month.sep">September</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.fiverr.kicker">Freelance at scale</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.fiverr.loc">Remote</p>
           <h3 class="h2"><span data-i18n="tl.fiverr.title">Godot delivery on Fiverr</span></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/fiverr-godot-opt.webp" alt="Fiverr Godot seller milestone" class="img" loading="lazy" decoding="async" /></div>
           <p class="p1"><span data-i18n="tl.fiverr.body">Serious Fiverr work: roughly 40 games delivered, 35 reviews, and returning clients. At that time, second-best seller in the Godot niche worldwide. A milestone in consistency and trust — part of the path into software engineering, not the destination.</span></p>
@@ -3356,9 +3557,10 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2020</span><span class="l1" data-i18n="month.oct">October</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.comm.kicker">First paid work</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.comm.loc">Algeria · Remote</p>
           <h3 class="h2"><span data-i18n="tl.comm.title">Commissioned creative work</span></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/commissioned-creative-opt.webp" alt="Creative workstation" class="img" loading="lazy" decoding="async" /></div>
-          <p class="p1"><span data-i18n="tl.comm.body">Hobby creative work began attracting commissions and client relationships — including an engagement with a project founder that did not have funding to continue. The important shift: learning to deliver for someone else.</span></p>
+          <p class="p1"><span data-i18n="tl.comm.body">Hobby creative work began attracting commissions and client relationships. Some early collaborations were short-lived; the important shift was learning to deliver for someone else.</span></p>
         </div>
       </article>
 
@@ -3366,6 +3568,7 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
         <div class="adimi-timeline__meta"><span class="l1">2018</span><span class="l1" data-i18n="month.nov">November</span></div>
         <div class="adimi-timeline__card">
           <p class="l1 adimi-timeline__kicker"><span data-i18n="tl.spark.kicker">The spark</span></p>
+          <p class="l1 adimi-timeline__loc" data-i18n="tl.spark.loc">Algeria</p>
           <h3 class="h2"><span data-i18n="tl.spark.title">University &amp; independent learning</span></h3>
           <div class="adimi-timeline__media"><img src="/assets/images/timeline/godot-learning-opt.webp" alt="Learning to code" class="img" loading="lazy" decoding="async" /></div>
           <p class="p1"><span data-i18n="tl.spark.body">While studying Mechatronics Engineering, began learning software and Godot independently — itch.io contests and challenges as a testing ground. Not a side hobby forever: the beginning of actively pursuing the field.</span></p>
@@ -3401,6 +3604,16 @@ html[data-adimi-theme="light"] .landscape-cover_bg {
     <span><span data-i18n="footer.built">Built with intention · AIBITDEV</span></span>
   </div>
 </footer>
+
+<div class="adimi-lightbox" data-adimi-lightbox hidden aria-hidden="true">
+  <button type="button" class="adimi-lightbox__backdrop" data-adimi-lightbox-close aria-label="Close" data-i18n-aria="lightbox.close"></button>
+  <button type="button" class="adimi-lightbox__close" data-adimi-lightbox-close aria-label="Close" data-i18n-aria="lightbox.close">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M11.53 3.53a.75.75 0 0 1 0 1.06L8.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L7 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L5.94 8 2.47 4.59a.75.75 0 0 1 1.06-1.06L7 6.94l3.47-3.41a.75.75 0 0 1 1.06 0z" fill="currentColor"/></svg>
+  </button>
+  <div class="adimi-lightbox__stage" role="dialog" aria-modal="true" aria-label="Image preview" data-i18n-aria="lightbox.title">
+    <img class="adimi-lightbox__img" alt="" decoding="async" />
+  </div>
+</div>
 
 <div data-modal-cta="book-a-call" class="modal adimi-contact-modal" hidden>
   <button type="button" class="adimi-contact-modal__backdrop" data-modal-close aria-label="Close" data-i18n-aria="contact.close"></button>

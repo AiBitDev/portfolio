@@ -34,49 +34,61 @@ export const messages: Record<AdimiLang, Record<string, string>> = {
     "arch.social.whatsapp": "WhatsApp",
     "arch.social.contact": "Get in touch",
     "tl.tcg.kicker": "Mobile Application Development",
+    "tl.tcg.loc": "Remote · International",
     "tl.tcg.body":
       "TCG Maker was a multi-game trading card creation project for an international client — two editions (Yu-Gi-Oh! Card Maker and Pokémon Card Maker) on a shared foundation with game-specific customization. I built the interactive card editor (layouts, artwork, borders, attributes, abilities, attacks), plus card management, quick actions, and JSON import. The Yu-Gi-Oh! edition shipped on Google Play; Pokémon followed as a second flavour. Vision: an all-in-one TCG platform spanning multiple games and anime universes.",
     "tl.aibitdev.kicker": "Independent practice",
+    "tl.aibitdev.loc": "Algeria",
     "tl.aibitdev.body":
-      "The idea took shape in 2025 — the same year I registered as an Algerian auto-entrepreneur. Early 2026, AIBITDEV became an INAPI-registered brand for my independent software engineering practice. Still an auto-entrepreneur; the brand is how I present the work.",
+      "The idea took shape in 2025 — the same year I registered as an Algerian auto-entrepreneur. Early 2026, AIBITDEV became an INAPI-registered brand for my independent practice. In October 2026 I re-executed that vision: rebuilt the website end to end, and built local software that rebrands ready-made templates (desktop and web), then deploys them to chosen targets — pick a template, enter the client brand and platform, and ship in one click. Alongside that, a growing set of local tools helps me deliver client work faster at a fair price.",
     "tl.clinyxa.kicker": "Healthcare SaaS",
+    "tl.clinyxa.loc": "Algeria",
     "tl.clinyxa.body":
-      "A medical services and appointments platform for Algeria — patient Flutter app, doctor web platform, nursing home-consultation platform, medical records, reminders, blood-donation features, document sharing, and safety-related capabilities. Delivered in roughly four months. Preparing for launch while paperwork is completed.",
+      "A medical services and appointments platform for Algeria — patient Flutter app, doctor web platform, nursing home-consultation platform, medical records, reminders, blood-donation features, document sharing, and safety-related capabilities. Delivered in roughly four months. Preparing for launch while administrative steps are finalized.",
     "tl.auto.kicker": "Professional structure",
+    "tl.auto.loc": "Algeria",
     "tl.auto.title": "Auto-entrepreneur",
     "tl.auto.body":
       "Registered as an Algerian auto-entrepreneur and treated independent software engineering more seriously — cross-platform Flutter, web, backend, and product delivery with a clearer professional frame. This is also when the AIBITDEV idea began.",
     "tl.exp.kicker": "Expansion years",
+    "tl.exp.loc": "Algeria",
     "tl.exp.title": "Broadening the toolbox",
     "tl.exp.body":
-      "Web, React, Flutter, HTML/CSS/JS projects, freeCodeCamp certificates, a first personal portfolio, and client websites — including Electro Team. Breadth over a dump of every experiment.",
+      "Web, React, Flutter, HTML/CSS/JS projects, freeCodeCamp certificates, a first personal portfolio, and client websites — including Electro Team. Focused on breadth and shipped client work rather than listing every experiment.",
     "tl.exp.cap1":
       "SBN Store — car spare parts e-commerce; up to ~4,000 products, ~2,000 updates from a single Excel invoice.",
     "tl.exp.cap2": "Web / React product work and client sites (incl. Electro Team).",
     "tl.exp.cap3": "Flutter and mobile experiments alongside web delivery.",
     "tl.swima.kicker": "Food-delivery SaaS",
+    "tl.swima.loc": "Algeria",
     "tl.swima.body":
-      "Food-delivery SaaS for a local Algerian client — mobile app, web app, OpenStreetMap, Cloudflare Workers, serverless APIs. Engineering delivery completed; the client was ultimately unable to market it successfully.",
+      "Food-delivery SaaS for a local Algerian client — mobile app, web app, OpenStreetMap, Cloudflare Workers, and serverless APIs. Full engineering delivery across the stack; the product later wound down after the build phase.",
     "tl.kom.kicker": "Professional Android",
+    "tl.kom.loc": "Northern Cyprus (KKTC)",
     "tl.kom.body":
-      "SaaS marketplace in KKTC (Sahibinden-class ambition). Joined as junior Android developer (Kotlin), took greater ownership after the senior developer’s departure, was promoted, and worked internationally under a company-arranged work permit. Project later discontinued due to poor management.",
+      "SaaS marketplace in Northern Cyprus (KKTC), aiming at a Sahibinden-class classifieds experience. Joined as junior Android developer (Kotlin), took on broader ownership as the team evolved, was promoted, and worked internationally under a company-arranged work permit. The product was later discontinued.",
     "tl.grad.kicker": "Graduation",
+    "tl.grad.loc": "Algeria",
     "tl.grad.title": "Mechatronics Engineering",
     "tl.grad.body":
       "Graduated in Mechatronics Engineering. Final-year project: design of an industrial liquid mixing machine with a boiled-water self-cleaning system — including selecting machines and components, and programming the system (that part done alone). The degree sits alongside years of independent software work already underway.",
     "tl.contracts.kicker": "Larger contracts",
+    "tl.contracts.loc": "Remote",
     "tl.contracts.title": "Beyond freelance platforms",
     "tl.contracts.body":
-      "External contracts beyond Fiverr — including online multiplayer and simulation game work such as Miner Land. Eventually stepped away from an engagement when the project direction no longer aligned with personal values.",
+      "External contracts beyond Fiverr — including online multiplayer and simulation game work such as Miner Land. Later moved on to focus on longer-term product and engineering work.",
     "tl.fiverr.kicker": "Freelance at scale",
+    "tl.fiverr.loc": "Remote",
     "tl.fiverr.title": "Godot delivery on Fiverr",
     "tl.fiverr.body":
       "Serious Fiverr work: roughly 40 games delivered, 35 reviews, and returning clients. At that time, second-best seller in the Godot niche worldwide. A milestone in consistency and trust — part of the path into software engineering, not the destination.",
     "tl.comm.kicker": "First paid work",
+    "tl.comm.loc": "Algeria · Remote",
     "tl.comm.title": "Commissioned creative work",
     "tl.comm.body":
-      "Hobby creative work began attracting commissions and client relationships — including an engagement with a project founder that did not have funding to continue. The important shift: learning to deliver for someone else.",
+      "Hobby creative work began attracting commissions and client relationships. Some early collaborations were short-lived; the important shift was learning to deliver for someone else.",
     "tl.spark.kicker": "The spark",
+    "tl.spark.loc": "Algeria",
     "tl.spark.title": "University & independent learning",
     "tl.spark.body":
       "While studying Mechatronics Engineering, began learning software and Godot independently — itch.io contests and challenges as a testing ground. Not a side hobby forever: the beginning of actively pursuing the field.",
@@ -85,6 +97,9 @@ export const messages: Record<AdimiLang, Record<string, string>> = {
     "contact.phone": "WhatsApp",
     "contact.email": "Email",
     "contact.linkedin": "LinkedIn",
+    "lightbox.close": "Close",
+    "lightbox.title": "Image preview",
+    "lightbox.open": "Open image preview",
     "footer.role":
       "Software Engineer | Native & Cross-Platform Mobile Development | Flutter · Android · Backend",
     "footer.copy":
@@ -141,49 +156,61 @@ export const messages: Record<AdimiLang, Record<string, string>> = {
     "arch.social.whatsapp": "WhatsApp",
     "arch.social.contact": "Me contacter",
     "tl.tcg.kicker": "Développement d’applications mobiles",
+    "tl.tcg.loc": "À distance · International",
     "tl.tcg.body":
       "TCG Maker était un projet de création de cartes à collectionner multi-jeux pour un client international — deux éditions (Yu-Gi-Oh! Card Maker et Pokémon Card Maker) sur une base commune avec des personnalisations spécifiques. J’ai construit l’éditeur interactif (mises en page, illustrations, bordures, attributs, capacités, attaques), la gestion des cartes, les actions rapides et l’import JSON. L’édition Yu-Gi-Oh! a été publiée sur Google Play ; Pokémon a suivi comme second flavour. Vision : une plateforme TCG unifiée pour plusieurs jeux et univers.",
     "tl.aibitdev.kicker": "Pratique indépendante",
+    "tl.aibitdev.loc": "Algérie",
     "tl.aibitdev.body":
-      "L’idée a pris forme en 2025 — la même année où je me suis enregistré comme auto-entrepreneur en Algérie. Début 2026, AIBITDEV est devenue une marque déposée INAPI pour ma pratique d’ingénierie logicielle indépendante. Toujours auto-entrepreneur ; la marque est la façon dont je présente le travail.",
+      "L’idée a pris forme en 2025 — la même année où je me suis enregistré comme auto-entrepreneur en Algérie. Début 2026, AIBITDEV est devenue une marque déposée INAPI pour ma pratique indépendante. En octobre 2026, j’ai réexécuté cette vision : refonte complète du site, et un logiciel local qui rebrande des templates prêts à l’emploi (desktop et web) puis les déploie vers les cibles choisies — choisir un template, saisir la marque client et la plateforme, et publier en un clic. Autour de cela, d’autres outils locaux m’aident à livrer plus vite, à un prix juste.",
     "tl.clinyxa.kicker": "SaaS santé",
+    "tl.clinyxa.loc": "Algérie",
     "tl.clinyxa.body":
-      "Une plateforme de services médicaux et de rendez-vous pour l’Algérie — app patient Flutter, plateforme web médecins, consultations à domicile pour le personnel infirmier, dossiers médicaux, rappels, don de sang, partage de documents et fonctions liées à la sécurité. Livré en environ quatre mois. Préparation du lancement pendant la finalisation des démarches.",
+      "Une plateforme de services médicaux et de rendez-vous pour l’Algérie — app patient Flutter, plateforme web médecins, consultations à domicile pour le personnel infirmier, dossiers médicaux, rappels, don de sang, partage de documents et fonctions liées à la sécurité. Livré en environ quatre mois. Préparation du lancement pendant la finalisation des démarches administratives.",
     "tl.auto.kicker": "Cadre professionnel",
+    "tl.auto.loc": "Algérie",
     "tl.auto.title": "Auto-entrepreneur",
     "tl.auto.body":
       "Enregistré comme auto-entrepreneur en Algérie et engagé plus sérieusement dans l’ingénierie logicielle indépendante — Flutter multiplateforme, web, backend et livraison produit dans un cadre plus clair. C’est aussi le moment où l’idée AIBITDEV a commencé.",
     "tl.exp.kicker": "Années d’expansion",
+    "tl.exp.loc": "Algérie",
     "tl.exp.title": "Élargir la boîte à outils",
     "tl.exp.body":
-      "Projets web, React, Flutter, HTML/CSS/JS, certificats freeCodeCamp, un premier portfolio personnel et des sites clients — dont Electro Team. La largeur plutôt qu’une liste de chaque expérience.",
+      "Projets web, React, Flutter, HTML/CSS/JS, certificats freeCodeCamp, un premier portfolio personnel et des sites clients — dont Electro Team. Accent sur la largeur et le travail client livré, plutôt qu’une liste de chaque expérience.",
     "tl.exp.cap1":
       "SBN Store — e-commerce de pièces auto ; jusqu’à ~4 000 produits, ~2 000 mises à jour depuis une seule facture Excel.",
     "tl.exp.cap2": "Travail produit web / React et sites clients (dont Electro Team).",
     "tl.exp.cap3": "Expérimentations Flutter et mobile aux côtés du web.",
     "tl.swima.kicker": "SaaS livraison de repas",
+    "tl.swima.loc": "Algérie",
     "tl.swima.body":
-      "SaaS de livraison de repas pour un client algérien — app mobile, web, OpenStreetMap, Cloudflare Workers, APIs serverless. Livraison technique terminée ; le client n’a pas réussi à le commercialiser.",
+      "SaaS de livraison de repas pour un client algérien — app mobile, web, OpenStreetMap, Cloudflare Workers et APIs serverless. Livraison technique complète sur toute la stack ; le produit s’est ensuite arrêté après la phase de construction.",
     "tl.kom.kicker": "Android professionnel",
+    "tl.kom.loc": "Chypre du Nord (KKTC)",
     "tl.kom.body":
-      "Marketplace SaaS à Chypre du Nord (ambition type Sahibinden). Arrivé comme développeur Android junior (Kotlin), reprise plus large après le départ du senior, promotion, et travail international avec un permis arrangé par l’entreprise. Projet arrêté plus tard à cause d’une mauvaise gestion.",
+      "Marketplace SaaS à Chypre du Nord (KKTC), avec l’ambition d’une expérience type Sahibinden. Arrivé comme développeur Android junior (Kotlin), responsabilités élargies au fil de l’évolution de l’équipe, promotion, et travail international avec un permis arrangé par l’entreprise. Le produit a ensuite été arrêté.",
     "tl.grad.kicker": "Diplôme",
+    "tl.grad.loc": "Algérie",
     "tl.grad.title": "Génie mécatronique",
     "tl.grad.body":
       "Diplômé en génie mécatronique. Projet de fin d’études : conception d’une machine industrielle de mélange de liquides avec nettoyage automatique à l’eau bouillante — choix des machines et composants, et programmation du système (cette partie seule). Le diplôme s’ajoute à des années de travail logiciel indépendant déjà en cours.",
     "tl.contracts.kicker": "Contrats plus larges",
+    "tl.contracts.loc": "À distance",
     "tl.contracts.title": "Au-delà des plateformes freelance",
     "tl.contracts.body":
-      "Contrats externes hors Fiverr — dont jeux multijoueur et de simulation en ligne comme Miner Land. Éloignement d’un engagement lorsque la direction du projet n’était plus alignée avec mes valeurs.",
+      "Contrats externes hors Fiverr — dont jeux multijoueur et de simulation en ligne comme Miner Land. Puis orientation vers un travail produit et d’ingénierie sur le plus long terme.",
     "tl.fiverr.kicker": "Freelance à l’échelle",
+    "tl.fiverr.loc": "À distance",
     "tl.fiverr.title": "Livraisons Godot sur Fiverr",
     "tl.fiverr.body":
       "Travail Fiverr sérieux : environ 40 jeux livrés, 35 avis, clients récurrents. À l’époque, second meilleur vendeur Godot au monde. Une étape de constance et de confiance — une partie du chemin vers l’ingénierie logicielle, pas la destination.",
     "tl.comm.kicker": "Premiers travaux payés",
+    "tl.comm.loc": "Algérie · À distance",
     "tl.comm.title": "Commandes créatives",
     "tl.comm.body":
-      "Le travail créatif amateur a commencé à attirer des commandes et des relations clients — dont un engagement avec un fondateur de projet sans financement pour continuer. Le vrai changement : apprendre à livrer pour quelqu’un d’autre.",
+      "Le travail créatif amateur a commencé à attirer des commandes et des relations clients. Certaines collaborations précoces ont été brèves ; le vrai changement a été d’apprendre à livrer pour quelqu’un d’autre.",
     "tl.spark.kicker": "L’étincelle",
+    "tl.spark.loc": "Algérie",
     "tl.spark.title": "Université & apprentissage indépendant",
     "tl.spark.body":
       "Pendant les études de mécatronique, apprentissage autonome du logiciel et de Godot — concours itch.io comme terrain d’essai. Pas un hobby de côté pour toujours : le début d’une poursuite active du domaine.",
@@ -192,6 +219,9 @@ export const messages: Record<AdimiLang, Record<string, string>> = {
     "contact.phone": "WhatsApp",
     "contact.email": "E-mail",
     "contact.linkedin": "LinkedIn",
+    "lightbox.close": "Fermer",
+    "lightbox.title": "Aperçu de l’image",
+    "lightbox.open": "Ouvrir l’aperçu de l’image",
     "footer.role":
       "Ingénieur logiciel | Développement mobile natif & multiplateforme | Flutter · Android · Backend",
     "footer.copy":
@@ -242,54 +272,66 @@ export const messages: Record<AdimiLang, Record<string, string>> = {
       "أعمل عبر الرعاية الصحية وتوصيل الطعام والتجارة الإلكترونية وغيرها — وأتحمّل المسؤولية من التنفيذ حتى التسليم مع عملاء وفرق دولية.",
     "arch.bio.p2":
       "عبر AIBITDEV أدير ممارسة مستقلة. هندسة الميكاترونيكس شكّلت طريقتي في التفكير بالأنظمة؛ وسنوات تطوير الألعاب صقلت تسليم العمل للعملاء. أجيد العربية والإنجليزية والفرنسية — ومنفتح على التعاون.",
-    "arch.social.linkedin": "LinkedIn",
+    "arch.social.linkedin": "لينكدإن",
     "arch.social.site": "aibitdev.com",
     "arch.social.whatsapp": "واتساب",
     "arch.social.contact": "تواصل معي",
     "tl.tcg.kicker": "تطوير تطبيقات الجوال",
+    "tl.tcg.loc": "عن بُعد · دولي",
     "tl.tcg.body":
       "TCG Maker مشروع لإنشاء بطاقات تداول متعددة الألعاب لعميل دولي — إصداران (Yu-Gi-Oh! Card Maker وPokémon Card Maker) على أساس مشترك مع تخصيص حسب اللعبة. بنيت محرر البطاقات التفاعلي (التخطيطات والرسوم والحدود والخصائص والقدرات والهجمات) وإدارة البطاقات والإجراءات السريعة واستيراد JSON. نُشر إصدار Yu-Gi-Oh! على Google Play، وتبعه إصدار Pokémon كنكهة ثانية. الرؤية: منصة TCG موحّدة لعدة ألعاب وعوالم أنمي.",
     "tl.aibitdev.kicker": "ممارسة مستقلة",
+    "tl.aibitdev.loc": "الجزائر",
     "tl.aibitdev.body":
-      "تشكّلت الفكرة سنة 2025 — نفس سنة تسجيلي كرائد أعمال ذاتي في الجزائر. مطلع 2026 أصبحت AIBITDEV علامة مسجّلة لدى INAPI لممارستي المستقلة في هندسة البرمجيات. ما زلت رائد أعمال ذاتي؛ العلامة هي طريقة تقديم العمل.",
+      "تشكّلت الفكرة سنة 2025 — نفس سنة تسجيلي كرائد أعمال ذاتي في الجزائر. مطلع 2026 أصبحت AIBITDEV علامة مسجّلة لدى INAPI لممارستي المستقلة. في أكتوبر 2026 أعدت تنفيذ هذه الرؤية: إعادة بناء الموقع بالكامل، وبناء برنامج محلي يعيد تسمية قوالب جاهزة (سطح المكتب والويب) ثم ينشرها إلى الوجهات المختارة — اختيار القالب، إدخال هوية العميل والمنصة، والنشر بنقرة واحدة. إلى جانب ذلك، مجموعة أدوات محلية أخرى تساعدني على تقديم خدمات أسرع بسعر مناسب.",
     "tl.clinyxa.kicker": "SaaS للرعاية الصحية",
+    "tl.clinyxa.loc": "الجزائر",
     "tl.clinyxa.body":
-      "منصة خدمات طبية ومواعيد للجزائر — تطبيق مرضى Flutter، منصة ويب للأطباء، استشارات منزلية للتمريض، سجلات طبية، تذكيرات، تبرع بالدم، مشاركة مستندات وقدرات مرتبطة بالسلامة. أُنجزت في نحو أربعة أشهر. التحضير للإطلاق جارٍ مع استكمال الإجراءات.",
+      "منصة خدمات طبية ومواعيد للجزائر — تطبيق مرضى Flutter، منصة ويب للأطباء، استشارات منزلية للتمريض، سجلات طبية، تذكيرات، تبرع بالدم، مشاركة مستندات وقدرات مرتبطة بالسلامة. أُنجزت في نحو أربعة أشهر. التحضير للإطلاق جارٍ مع استكمال الخطوات الإدارية.",
     "tl.auto.kicker": "إطار مهني",
+    "tl.auto.loc": "الجزائر",
     "tl.auto.title": "رائد أعمال ذاتي",
     "tl.auto.body":
       "التسجيل كرائد أعمال ذاتي في الجزائر والتعامل مع هندسة البرمجيات المستقلة بجدية أكبر — Flutter عبر المنصات، الويب، الخلفية وتسليم المنتجات بإطار أوضح. هنا أيضاً بدأت فكرة AIBITDEV.",
     "tl.exp.kicker": "سنوات التوسع",
+    "tl.exp.loc": "الجزائر",
     "tl.exp.title": "توسيع الأدوات",
     "tl.exp.body":
-      "مشاريع ويب وReact وFlutter وHTML/CSS/JS، شهادات freeCodeCamp، أول معرض شخصي ومواقع عملاء — بما فيها Electro Team. الاتساع بدل سرد كل تجربة.",
+      "مشاريع ويب وReact وFlutter وHTML/CSS/JS، شهادات freeCodeCamp، أول معرض شخصي ومواقع عملاء — بما فيها Electro Team. التركيز على الاتساع والعمل المسلّم للعملاء بدل سرد كل تجربة.",
     "tl.exp.cap1":
       "SBN Store — تجارة قطع غيار سيارات؛ حتى نحو 4000 منتج، ونحو 2000 تحديث من فاتورة Excel واحدة.",
     "tl.exp.cap2": "عمل منتج ويب / React ومواقع عملاء (بما فيها Electro Team).",
     "tl.exp.cap3": "تجارب Flutter والجوال إلى جانب الويب.",
     "tl.swima.kicker": "SaaS لتوصيل الطعام",
+    "tl.swima.loc": "الجزائر",
     "tl.swima.body":
-      "SaaS لتوصيل الطعام لعميل جزائري — تطبيق جوال، ويب، OpenStreetMap، Cloudflare Workers وواجهات serverless. اكتمل التسليم التقني؛ العميل لم ينجح في تسويقه.",
+      "SaaS لتوصيل الطعام لعميل جزائري — تطبيق جوال، ويب، OpenStreetMap، Cloudflare Workers وواجهات serverless. اكتمل التسليم التقني عبر المكدس؛ توقف المنتج لاحقاً بعد مرحلة البناء.",
     "tl.kom.kicker": "Android احترافي",
+    "tl.kom.loc": "شمال قبرص (KKTC)",
     "tl.kom.body":
-      "سوق SaaS في شمال قبرص (طموح بمستوى Sahibinden). انضممت كمطور Android مبتدئ (Kotlin)، ثم تحملت مسؤولية أكبر بعد مغادرة المطور الأقدم، وترقيت، وعملت دولياً بتصريح عمل رتّبته الشركة. توقف المشروع لاحقاً بسبب سوء الإدارة.",
+      "سوق SaaS في شمال قبرص (KKTC) بطموح تجربة إعلانات بمستوى Sahibinden. انضممت كمطور Android مبتدئ (Kotlin)، ثم توسّعت مسؤوليتي مع تطوّر الفريق، وترقيت، وعملت دولياً بتصريح عمل رتّبته الشركة. توقّف المنتج لاحقاً.",
     "tl.grad.kicker": "التخرج",
+    "tl.grad.loc": "الجزائر",
     "tl.grad.title": "هندسة الميكاترونيكس",
     "tl.grad.body":
       "تخرجت في هندسة الميكاترونيكس. مشروع التخرج: تصميم آلة صناعية لخلط السوائل بنظام تنظيف ذاتي بالماء المغلي — اختيار الآلات والمكوّنات وبرمجة النظام (هذا الجزء بمفردي). الشهادة توازي سنوات من العمل البرمجي المستقل الذي كان جارياً أصلاً.",
     "tl.contracts.kicker": "عقود أكبر",
+    "tl.contracts.loc": "عن بُعد",
     "tl.contracts.title": "ما بعد منصات العمل الحر",
     "tl.contracts.body":
-      "عقود خارج Fiverr — بما فيها ألعاب متعددة اللاعبين ومحاكاة أونلاين مثل Miner Land. ابتعدت لاحقاً عندما لم يعد اتجاه المشروع متوافقاً مع قيمي.",
+      "عقود خارج Fiverr — بما فيها ألعاب متعددة اللاعبين ومحاكاة أونلاين مثل Miner Land. ثم الانتقال للتركيز على عمل منتج وهندسة على مدى أطول.",
     "tl.fiverr.kicker": "عمل حر على نطاق واسع",
+    "tl.fiverr.loc": "عن بُعد",
     "tl.fiverr.title": "تسليم Godot على Fiverr",
     "tl.fiverr.body":
       "عمل جاد على Fiverr: نحو 40 لعبة مسلّمة، 35 تقييماً وعملاء عائدون. في ذلك الوقت، ثاني أفضل بائع في مجال Godot عالمياً. مرحلة من الثبات والثقة — جزء من الطريق إلى هندسة البرمجيات، وليست الوجهة.",
     "tl.comm.kicker": "أول عمل مدفوع",
+    "tl.comm.loc": "الجزائر · عن بُعد",
     "tl.comm.title": "أعمال إبداعية بتكليف",
     "tl.comm.body":
-      "بدأ العمل الإبداعي كهواية يجذب تكليفات وعلاقات عملاء — بما فيها تعاون مع مؤسس مشروع بلا تمويل للاستمرار. التحول المهم: تعلّم التسليم لشخص آخر.",
+      "بدأ العمل الإبداعي كهواية يجذب تكليفات وعلاقات عملاء. بعض التعاونات المبكرة كانت قصيرة؛ التحول المهم كان تعلّم التسليم لشخص آخر.",
     "tl.spark.kicker": "الشرارة",
+    "tl.spark.loc": "الجزائر",
     "tl.spark.title": "الجامعة والتعلّم المستقل",
     "tl.spark.body":
       "أثناء دراسة الميكاترونيكس، بدأت تعلّم البرمجيات وGodot بشكل مستقل — مسابقات itch.io كميدان تجربة. لم تبقَ هواية جانبية إلى الأبد: بداية السعي الجاد في المجال.",
@@ -297,7 +339,10 @@ export const messages: Record<AdimiLang, Record<string, string>> = {
     "contact.intro": "تواصل معي مباشرة — واتساب أو البريد أو LinkedIn.",
     "contact.phone": "واتساب",
     "contact.email": "البريد",
-    "contact.linkedin": "LinkedIn",
+    "contact.linkedin": "لينكدإن",
+    "lightbox.close": "إغلاق",
+    "lightbox.title": "معاينة الصورة",
+    "lightbox.open": "فتح معاينة الصورة",
     "footer.role":
       "مهندس برمجيات | تطوير الجوال الأصلي وعبر المنصات | Flutter · Android · Backend",
     "footer.copy":

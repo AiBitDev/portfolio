@@ -710,6 +710,7 @@ function initAdimiTimeline() {
     items.forEach((item, index) => {
       const meta = item.querySelectorAll(".adimi-timeline__meta .l1");
       const kicker = item.querySelector(".adimi-timeline__kicker");
+      const loc = item.querySelector(".adimi-timeline__loc");
       const title = item.querySelector(".adimi-timeline__card .h2");
       const body = item.querySelector(".adimi-timeline__card .p1");
       const mediaWraps = item.querySelectorAll<HTMLElement>(
@@ -737,6 +738,7 @@ function initAdimiTimeline() {
           y: 16,
           clipPath: "inset(0 100% 0 0)",
         });
+      if (loc) gsap.set(loc, { opacity: 0, y: 12 });
       if (title) {
         gsap.set(title, {
           opacity: 0,
@@ -813,6 +815,14 @@ function initAdimiTimeline() {
             duration: 0.5,
           },
           0.08,
+        );
+      }
+      if (loc) {
+        enter.fromTo(
+          loc,
+          { opacity: 0, y: 12 },
+          { opacity: 0.72, y: 0, duration: 0.4 },
+          0.12,
         );
       }
       if (title) {
@@ -1320,6 +1330,143 @@ function initAdimiMenuBurger() {
   sync();
 }
 
+function initTimelineLightbox() {
+  const root = document.querySelector<HTMLElement>("[data-adimi-lightbox]");
+  const img = root?.querySelector<HTMLImageElement>(".adimi-lightbox__img");
+  const stage = root?.querySelector<HTMLElement>(".adimi-lightbox__stage");
+  if (!root || !img || !stage) return;
+
+  let busy = false;
+  let prevFocus: HTMLElement | null = null;
+  const reduced = prefersReducedMotion();
+
+  const setOpen = (open: boolean) => {
+    root.hidden = !open;
+    root.classList.toggle("is-active", open);
+    root.setAttribute("aria-hidden", open ? "false" : "true");
+    root.style.display = open ? "flex" : "none";
+    root.style.visibility = open ? "visible" : "hidden";
+    root.style.opacity = open ? "1" : "0";
+    root.style.pointerEvents = open ? "auto" : "none";
+    document.documentElement.classList.toggle("adimi-lightbox-open", open);
+  };
+
+  const close = () => {
+    if (busy || !root.classList.contains("is-active")) return;
+    busy = true;
+    const gsap = window.gsap;
+    const finish = () => {
+      setOpen(false);
+      img.removeAttribute("src");
+      img.alt = "";
+      busy = false;
+      prevFocus?.focus?.({ preventScroll: true });
+      prevFocus = null;
+    };
+
+    if (!gsap || reduced) {
+      finish();
+      return;
+    }
+
+    gsap
+      .timeline({ onComplete: finish })
+      .to(img, { opacity: 0, scale: 0.94, duration: 0.28, ease: "power2.in" }, 0)
+      .to(root, { opacity: 0, duration: 0.28, ease: "power2.in" }, 0);
+  };
+
+  const open = (source: HTMLImageElement) => {
+    if (busy) return;
+    const src = source.currentSrc || source.src;
+    if (!src) return;
+
+    busy = true;
+    prevFocus = document.activeElement as HTMLElement | null;
+    img.src = src;
+    img.alt = source.alt || "";
+    setOpen(true);
+
+    const gsap = window.gsap;
+    if (!gsap || reduced) {
+      img.style.opacity = "1";
+      img.style.transform = "none";
+      busy = false;
+      root.querySelector<HTMLElement>("[data-adimi-lightbox-close]")?.focus({
+        preventScroll: true,
+      });
+      return;
+    }
+
+    gsap.set(root, { opacity: 0 });
+    gsap.set(img, { opacity: 0, scale: 0.92 });
+    gsap
+      .timeline({
+        onComplete: () => {
+          busy = false;
+          root
+            .querySelector<HTMLElement>(".adimi-lightbox__close")
+            ?.focus({ preventScroll: true });
+        },
+      })
+      .to(root, { opacity: 1, duration: 0.32, ease: "power2.out" }, 0)
+      .to(
+        img,
+        { opacity: 1, scale: 1, duration: 0.46, ease: "power3.out" },
+        0.04,
+      );
+  };
+
+  document.querySelectorAll<HTMLElement>(
+    ".adimi-timeline__media, .adimi-timeline__gallery .adimi-timeline__shot",
+  ).forEach((wrap) => {
+    if (wrap.dataset.adimiLightboxBound === "1") return;
+    wrap.dataset.adimiLightboxBound = "1";
+    wrap.setAttribute("role", "button");
+    wrap.setAttribute("tabindex", "0");
+    wrap.setAttribute("data-i18n-aria", "lightbox.open");
+    wrap.setAttribute(
+      "aria-label",
+      messages[document.documentElement.dataset.adimiLang as AdimiLang]
+        ?.["lightbox.open"] || "Open image preview",
+    );
+
+    const trigger = () => {
+      const source = wrap.querySelector("img");
+      if (source) open(source);
+    };
+
+    wrap.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      trigger();
+    });
+    wrap.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      trigger();
+    });
+  });
+
+  root.querySelectorAll("[data-adimi-lightbox-close]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    });
+  });
+
+  stage.addEventListener("click", (event) => {
+    // Clicks on the image itself shouldn't close; backdrop/close handle that.
+    event.stopPropagation();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && root.classList.contains("is-active")) {
+      close();
+    }
+  });
+}
+
 function initGetInTouchFallback() {
   const modal = getContactModal();
   if (!modal) return;
@@ -1760,6 +1907,7 @@ export async function loadMirrorRuntime() {
     document.documentElement.dataset.adimiTheme === "light" ? "light" : "dark",
   );
   initGetInTouchFallback();
+  initTimelineLightbox();
   initAdimiMenuBurger();
   initDualLineHoverButtons();
   const i18nApi = initAdimiI18n();
